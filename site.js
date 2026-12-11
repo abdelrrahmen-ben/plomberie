@@ -58,3 +58,46 @@ async function notifyArtisan(demande) {
     form.reset(); form.hidden = true; c.hidden = false; c.focus({ preventScroll: true });
   });
 })();
+
+/* ---------- Motion design ----------
+   Rien n'est masqué dans le HTML : c'est ce script qui pose les classes d'animation.
+   Sans JavaScript, ou si le visiteur demande moins de mouvement, tout reste affiché tel quel. */
+(function () {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("js-anime");
+
+  // Apparition au scroll : fondu et 16 px vers le haut, une seule fois.
+  // Dans une même liste, chaque élément part 60 ms après le précédent.
+  const listes = ".confiance li, .liste-prix li, .grille > *, .avis-liste li, .galerie li, .faq-liste details, .communes li";
+  const blocs = "main .tete, .titre-page .large, .texte, .service, .plan, .coord, .panneau, .cta .large > *, .legal > *, .lien-suite, .note, .pied-grille > *";
+  const elements = [];
+  document.querySelectorAll(listes).forEach((n) => {
+    n.style.setProperty("--rang", Math.min([...n.parentElement.children].indexOf(n), 8));
+    elements.push(n);
+  });
+  document.querySelectorAll(blocs).forEach((n) => { if (!elements.includes(n)) elements.push(n); });
+  const voir = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("vu");
+    voir.unobserve(e.target);
+  }), { rootMargin: "0px 0px -6% 0px" });
+  elements.forEach((n) => { n.classList.add("apparait"); voir.observe(n); });
+
+  // Compteurs : de 0 à la valeur écrite dans le HTML, quand le chiffre devient visible.
+  const compter = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+    if (!e.isIntersecting) return;
+    compter.unobserve(e.target);
+    const n = e.target, final = n.textContent, m = final.match(/\d[\d\s ]*/);
+    if (!m) return;
+    const cible = Number(m[0].replace(/\D/g, "")), avant = final.slice(0, m.index), apres = final.slice(m.index + m[0].length).trimStart();
+    const espace = /\s$/.test(m[0]) ? " " : "";
+    if (!cible) return;
+    const debut = performance.now(), duree = 1100;
+    (function pas(t) {
+      const k = Math.min(1, (t - debut) / duree), v = Math.round(cible * (1 - Math.pow(1 - k, 3)));
+      n.textContent = k < 1 ? avant + v + espace + apres : final;
+      if (k < 1) requestAnimationFrame(pas);
+    })(debut);
+  }), { threshold: .6 });
+  document.querySelectorAll(".chiffre, .confiance b").forEach((n) => compter.observe(n));
+})();

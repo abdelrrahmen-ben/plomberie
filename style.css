@@ -2,18 +2,19 @@
 :root{
   --fond:#fff; --alt:#F4F6F8; --encre:#14212B; --doux:#52626E; --filet:#DDE3E8;
   --petrole:#1F4E5F; --petrole-fonce:#163B49; --appel:#C4572B; --appel-fonce:#A94822;
-  --rayon:8px; --marge:1.25rem; --haut:4rem;
+  --rayon:8px; --marge:1.25rem; --haut:calc(3.5rem - 1px); --nav-bas:4.25rem;
+  --doux-ease:cubic-bezier(.16,1,.3,1);
   --police:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:8rem}
-body{margin:0;font:400 1rem/1.6 var(--police);color:var(--encre);background:var(--fond);padding-bottom:4.5rem;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;scroll-padding:4.5rem 0 calc(var(--nav-bas) + 1rem)}
+body{margin:0;font:400 1rem/1.6 var(--police);color:var(--encre);background:var(--fond);padding-bottom:calc(var(--nav-bas) + env(safe-area-inset-bottom));overflow-x:hidden}
 h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}
 ul{list-style:none}
 img{display:block;max-width:100%}
 a{color:var(--petrole)}
 h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.015em}
-h1{font-size:clamp(1.75rem,4.2vw,2.75rem)}
+h1{font-size:1.625rem}
 h2{font-size:clamp(1.375rem,2.6vw,1.875rem)}
 h3{font-size:1.125rem}
 :focus-visible{outline:3px solid var(--petrole);outline-offset:2px}
@@ -23,7 +24,7 @@ h3{font-size:1.125rem}
 .evitement:focus{top:.5rem}
 
 /* Boutons */
-.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.5rem 1.25rem;border:2px solid var(--petrole);border-radius:var(--rayon);background:transparent;color:var(--petrole);font:600 1rem/1.2 var(--police);text-decoration:none;text-align:center;cursor:pointer;touch-action:manipulation}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;transition:transform .15s,background-color .15s,color .15s,border-color .15s;padding:.5rem 1.25rem;border:2px solid var(--petrole);border-radius:var(--rayon);background:transparent;color:var(--petrole);font:600 1rem/1.2 var(--police);text-decoration:none;text-align:center;cursor:pointer;touch-action:manipulation}
 .bouton:hover{background:var(--petrole);color:#fff}
 .bouton-appel{background:var(--appel);border-color:var(--appel);color:#fff}
 .bouton-appel:hover{background:var(--appel-fonce);border-color:var(--appel-fonce)}
@@ -31,36 +32,42 @@ h3{font-size:1.125rem}
 .bouton-plein:hover{background:var(--petrole-fonce);border-color:var(--petrole-fonce)}
 .bouton-clair{border-color:#fff;color:#fff}
 .bouton-clair:hover{background:#fff;color:var(--petrole)}
+.bouton:active,.menu a:active,.onglets a:active{transform:scale(.97)}
 
 /* En-tête : simple, blanc, jamais de couleur de fond qui change */
 .entete{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--filet)}
 .entete .large{display:flex;align-items:center;gap:.75rem;min-height:var(--haut)}
 .logo{font-weight:700;font-size:1.125rem;letter-spacing:-.01em;color:var(--petrole);text-decoration:none;margin-right:auto;white-space:nowrap}
-.entete .bouton{min-height:2.75rem;padding:.4rem 1rem;font-size:.9375rem}
+.entete .bouton{min-height:3rem;padding:.4rem 1.1rem;font-size:.9375rem}
 .entete-tel{display:none}
-.entete .large{flex-wrap:wrap;column-gap:.75rem;row-gap:0}
-/* Onglets de navigation : toujours visibles. Sur téléphone, une rangée sous le logo qui défile à l'horizontale si elle dépasse. */
-.menu{order:1;flex:0 0 calc(100% + 2 * var(--marge));display:flex;gap:.5rem;margin-inline:calc(-1 * var(--marge));padding:0 var(--marge) .75rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.menu::-webkit-scrollbar{display:none}
-.menu a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding-inline:1rem;border-radius:999px;background:#F4F6F8;color:#14212B;text-decoration:none;font-weight:500;white-space:nowrap}
-.menu a[aria-current=page]{background:#1F4E5F;color:#fff;font-weight:600}
+/* Téléphone : pas d'onglets en haut, la navigation est dans la barre du bas */
+.menu{display:none}
+.menu a{transition:transform .15s,background-color .15s,color .15s}
 
-/* Bandeau fixe mobile */
-.bandeau{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:3fr 2fr;gap:.5rem;padding:.5rem var(--marge) calc(.5rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--filet)}
+/* Barre de navigation du bas (téléphone), façon application */
+.onglets{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--filet);view-transition-name:onglets}
+.onglets a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:var(--nav-bas);padding:.35rem .15rem;color:#52626E;text-decoration:none;font-size:.6875rem;font-weight:500;line-height:1.15;text-align:center;-webkit-tap-highlight-color:transparent;transition:transform .15s,color .2s}
+.onglets svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:fill .2s}
+.onglets a[aria-current=page]{color:#1F4E5F;font-weight:700}
+.onglets a[aria-current=page] .f{fill:currentColor}
+.onglets a[aria-current=page] .d{stroke:#fff}
+/* La pastille glisse d'une page à l'autre grâce à la transition de vue */
+.pastille{position:absolute;top:0;left:calc(var(--i) * 20% + 10% - 14px);width:28px;height:3px;border-radius:0 0 3px 3px;background:#1F4E5F;view-transition-name:pastille}
 
 /* Sections */
-section{padding-block:3rem}
+section{padding-block:2.5rem}
 .alt{background:var(--alt)}
 .tete{max-width:40rem;margin-bottom:1.75rem}
 .tete p{margin-top:.6rem;color:var(--doux)}
 .surtitre{display:block;margin-bottom:.5rem;font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--petrole)}
 
 /* Accueil : hero */
-.hero{padding-block:2rem 2.5rem}
-.hero .large{display:grid;gap:1.75rem}
+.hero{padding-block:0 2.5rem}
+.hero .large{display:grid;gap:1.5rem}
+.hero .actions .bouton{width:100%}
 .hero p.sous{margin-top:.9rem;font-size:1.0625rem;color:var(--doux);max-width:32rem}
 .actions{display:grid;gap:.6rem;margin-top:1.4rem}
-.hero-photo{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--petrole)}
+.hero-photo{order:-1;aspect-ratio:4/3;margin-inline:calc(-1 * var(--marge));overflow:hidden;background:var(--petrole)}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
 .urgence{margin-top:1.1rem;font-size:.9375rem;color:var(--doux)}
 .urgence strong{color:var(--encre)}
@@ -112,9 +119,12 @@ section{padding-block:3rem}
 .service:first-child{padding-top:0}
 .service-photo{aspect-ratio:16/10;border-radius:var(--rayon);overflow:hidden;background:var(--brume,#DCE7EB)}
 .service-photo img{width:100%;height:100%;object-fit:cover}
-.service .prix{font-weight:700;color:var(--petrole)}
+.service > div:last-child{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:baseline}
+.service > div:last-child > :not(h2,.prix){grid-column:1/-1}
+.service .prix{font-weight:700;color:var(--petrole);white-space:nowrap;text-align:right}
 .service p{color:var(--doux);margin-top:.35rem;max-width:36rem}
-.service .prix small{font-weight:400;color:var(--doux);margin-right:.3rem}
+.service .prix small{display:block;font-weight:400;font-size:.8125rem;color:var(--doux)}
+.chiffre,.confiance b{font-variant-numeric:tabular-nums}
 
 /* Réalisations */
 .galerie{display:grid;gap:1.25rem}
@@ -158,10 +168,13 @@ section{padding-block:3rem}
 /* FAQ */
 .faq-liste{border-top:2px solid var(--encre);max-width:46rem}
 .faq details{border-bottom:1px solid var(--filet)}
-.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.5rem;padding-block:.7rem;cursor:pointer;list-style:none;font-weight:600}
+.faq summary{position:relative;display:flex;align-items:center;min-height:3.5rem;padding-block:.7rem;padding-right:2.5rem;cursor:pointer;list-style:none;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--petrole)}
-.faq details[open] summary::after{content:"\2212"}
+.faq summary::before,.faq summary::after{content:"";position:absolute;right:.25rem;top:50%;width:16px;height:2px;margin-top:-1px;border-radius:2px;background:var(--petrole);transition:transform .3s var(--doux-ease)}
+.faq summary::after{transform:rotate(90deg)}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details::details-content{block-size:0;overflow:clip;transition:block-size .35s var(--doux-ease),content-visibility .35s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
 .faq details p{padding-bottom:1.1rem;color:var(--doux);max-width:40rem}
 
 /* Pied de page */
@@ -186,12 +199,16 @@ section{padding-block:3rem}
 @media(min-width:60rem){
   :root{--marge:2rem}
   body{padding-bottom:0}
+  h1{font-size:clamp(1.75rem,4.2vw,2.75rem)}
+  .onglets{display:none}
   section{padding-block:4.5rem}
   html{scroll-padding-top:5rem}
-  .bandeau{display:none}
+  :root{--haut:4rem}
+  .entete .bouton{min-height:2.75rem}
+  .menu{display:flex}
   .entete .large{gap:1.5rem;flex-wrap:nowrap}
   .menu{order:0;flex:0 1 auto;margin-inline:0;padding:0;overflow:visible;gap:.25rem}
-  .menu a{min-height:2.75rem;padding-inline:.8rem;border-radius:var(--rayon);background:none;color:var(--encre);font-size:.9375rem}
+  .menu a{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;font-weight:500;min-height:2.75rem;padding-inline:.8rem;border-radius:var(--rayon);background:none;color:var(--encre);font-size:.9375rem}
   .menu a:hover{background:var(--alt)}
   .menu a[aria-current=page]{color:var(--petrole);font-weight:700;background:#F4F6F8}
   .logo{margin-right:0}
@@ -199,13 +216,17 @@ section{padding-block:3rem}
   .menu{margin-left:auto}
   .entete-tel{display:inline-block;font-weight:700;font-size:1.0625rem;color:var(--encre);text-decoration:none;white-space:nowrap}
   .hero{padding-block:3.5rem 4rem}
+  .hero .actions .bouton{width:auto}
   .hero .large{grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
-  .hero-photo{aspect-ratio:5/4}
+  .hero-photo{order:0;aspect-ratio:5/4;margin-inline:0;border-radius:12px}
   .grille.q4{grid-template-columns:repeat(4,1fr)}
   .grille.q3{grid-template-columns:repeat(3,1fr)}
   .deux{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
   .service{grid-template-columns:20rem 1fr;gap:2rem;align-items:center}
   .service-photo{aspect-ratio:4/3}
+  .service > div:last-child{display:block}
+  .service .prix{text-align:left;margin-top:.35rem}
+  .service .prix small{display:inline;margin-right:.3rem;font-size:inherit}
   .galerie{grid-template-columns:repeat(3,1fr)}
   .contact{grid-template-columns:5fr 6fr;gap:4rem;align-items:start}
   .panneau{padding:2rem}
@@ -213,4 +234,27 @@ section{padding-block:3rem}
   .pied-grille{grid-template-columns:4fr 3fr 3fr 3fr}
   .plan{height:24rem}
 }
-@media print{.bandeau,.entete,.plan,.panneau{display:none}}
+@media print{.onglets,.entete,.plan,.panneau{display:none}}
+
+/* ---------- Motion design ----------
+   Les classes d'animation sont posées par site.js : sans JavaScript, tout est visible.
+   Seuls transform et opacity bougent (et la hauteur de la FAQ). */
+:root{interpolate-size:allow-keywords}
+.js-anime .apparait{opacity:0;transform:translateY(16px)}
+.js-anime .apparait.vu{opacity:1;transform:none;transition:opacity .5s var(--doux-ease),transform .5s var(--doux-ease);transition-delay:calc(var(--rang,0) * 60ms)}
+/* Hero : titre, sous-titre et boutons l'un après l'autre, photo en fondu avec léger zoom */
+@keyframes monte{from{opacity:0;transform:translateY(16px)}}
+@keyframes devoile{from{opacity:0;transform:scale(1.04)}}
+.js-anime .hero h1,.js-anime .hero .sous,.js-anime .hero .actions,.js-anime .hero .urgence{animation:monte .42s var(--doux-ease) both}
+.js-anime .hero .sous{animation-delay:60ms}
+.js-anime .hero .actions{animation-delay:120ms}
+.js-anime .hero .urgence{animation-delay:180ms}
+.js-anime .hero-photo img{animation:devoile .6s var(--doux-ease) both}
+/* Fondu de 200 ms entre deux pages */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-group(pastille){animation-duration:.3s;animation-timing-function:var(--doux-ease)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}
+  .js-anime .apparait{opacity:1;transform:none}
+}
