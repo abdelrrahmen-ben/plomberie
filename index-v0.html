@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- SEO : le titre et la description sont écrits ici en dur pour les moteurs de recherche.
+     Si vous changez d'artisan, modifiez-les ici ET dans SITE.seo (en haut du script). -->
+<title>Plombier chauffagiste Metz – Plomberie Duval | Dépannage et devis gratuit</title>
+<meta name="description" content="Plombier-chauffagiste à Metz et 30 km autour : fuite, chaudière, débouchage, salle de bain. Intervention sous 24 h, devis écrit gratuit. 03 87 00 00 00.">
+<!-- Site de démonstration mis en ligne ? Décommentez pour qu'il ne sorte pas dans Google :
+<meta name="robots" content="noindex"> -->
+<meta name="theme-color" content="#F7F4EF">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+
+<style>
+/* ---------- Réglages ---------- */
+:root {
+  --fond: #F7F4EF;
+  --encre: #1C1C1A;
+  --petrole: #1F4E5F;
+  --appel: #C4572B;        /* réservé aux boutons d'appel, nulle part ailleurs */
+  --appel-fonce: #A94822;  /* survol des boutons d'appel */
+  --gris: #D9D5CC;         /* photo absente */
+  --filet: #CFC9BD;
+  --doux: #55534D;         /* texte secondaire */
+  --titre: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --texte: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --marge: 1.25rem;
+  --rayon: 4px;
+  --barre: 4.75rem;        /* hauteur du bandeau fixe mobile */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  padding-bottom: calc(var(--barre) + env(safe-area-inset-bottom));
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 1.125rem/1.55 var(--texte);
+}
+h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: var(--petrole); text-underline-offset: .18em; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+
+.large { max-width: 75rem; margin-inline: auto; padding-inline: var(--marge); }
+.tel { white-space: nowrap; }
+.evitement {
+  position: absolute; left: var(--marge); top: -6rem; z-index: 30;
+  padding: .75rem 1rem; background: var(--encre); color: #fff;
+}
+.evitement:focus { top: .5rem; }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.5rem; padding: .5rem 1.4rem;
+  border: 2px solid var(--petrole); border-radius: var(--rayon);
+  background: transparent; color: var(--petrole);
+  font: 700 1.375rem/1.1 var(--titre); letter-spacing: .01em;
+  text-decoration: none; text-align: center; cursor: pointer;
+  touch-action: manipulation;
+}
+.bouton:hover { background: var(--petrole); color: #fff; }
+.bouton-appel { background: var(--appel); border-color: var(--appel); color: #fff; }
+.bouton-appel:hover { background: var(--appel-fonce); border-color: var(--appel-fonce); }
+.bouton-plein { background: var(--petrole); color: #fff; }
+.bouton-plein:hover { background: var(--encre); border-color: var(--encre); }
+
+/* ---------- Photos (et bloc gris si le fichier manque) ---------- */
+.cadre { position: relative; overflow: hidden; background: var(--gris); }
+.cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cadre-vide {
+  position: absolute; inset: 0; display: flex; align-items: flex-end;
+  padding: 1rem; font-size: 1rem; line-height: 1.35;
+}
+.photo-absente figcaption { visibility: hidden; } /* légende déjà dans le bloc gris ; la place est gardée pour ne pas décaler la page */
+
+/* ---------- 1. Barre du haut ---------- */
+.haut { background: var(--fond); border-bottom: 1px solid var(--filet); }
+.haut .large {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-block: .6rem;
+}
+.marque { display: flex; flex-direction: column; }
+.logo {
+  color: var(--petrole); text-decoration: none; white-space: nowrap;
+  font: 700 1.65rem/1 var(--titre);
+}
+.haut .tel {
+  padding-block: .2rem; color: var(--encre); text-decoration: none;
+  font-weight: 600; font-size: 1.0625rem; line-height: 1.3;
+}
+.haut .tel:hover { text-decoration: underline; }
+.haut .bouton { min-height: 3rem; padding-inline: 1.1rem; }
+
+/* ---------- Bandeau fixe mobile ---------- */
+.bandeau {
+  position: fixed; inset: auto 0 0; z-index: 20;
+  display: grid; grid-template-columns: 3fr 2fr; gap: .6rem;
+  padding: .6rem var(--marge) calc(.6rem + env(safe-area-inset-bottom));
+  background: var(--fond); border-top: 1px solid var(--filet);
+}
+
+/* ---------- 2. Hero ---------- */
+.hero-texte { padding: 1.75rem var(--marge) 1.75rem; }
+h1 { font-size: clamp(2.3rem, 10.6vw, 3.4rem); line-height: .98; }
+h1 span { display: block; }
+h1 span + span { color: var(--petrole); }
+.hero-sous { margin-top: 1rem; max-width: 32em; font-size: 1.1875rem; line-height: 1.45; }
+.hero-actions { display: grid; gap: .7rem; margin-top: 1.35rem; }
+.hero-actions .bouton-appel { min-height: 4rem; font-size: 1.6rem; }
+.urgence {
+  margin-top: 1.1rem; padding: .85rem 1.1rem;
+  background: var(--petrole); color: #fff; border-radius: var(--rayon);
+  font-size: 1.125rem; line-height: 1.35;
+}
+.urgence strong { font-weight: 600; }
+.hero-photo .cadre { aspect-ratio: 4 / 3; }
+
+/* ---------- 3. Services : présentés comme les lignes d'un devis ---------- */
+.services { padding-block: 4rem 4.5rem; }
+.services-intro { margin-top: 1rem; max-width: 34em; }
+.devis { margin-top: 2rem; border-top: 3px solid var(--encre); }
+.devis li {
+  display: grid; grid-template-columns: 1fr auto; gap: .35rem 1.25rem; align-items: baseline;
+  padding-block: 1.1rem; border-bottom: 1px solid var(--filet);
+}
+.devis h3 { font-size: 1.5rem; line-height: 1.08; }
+.devis p { grid-column: 1 / -1; max-width: 36em; }
+.devis .prix { text-align: right; line-height: 1.1; color: var(--petrole); }
+.prix small { display: block; font-size: .9375rem; color: var(--doux); margin-bottom: .15rem; }
+.prix b { font: 700 1.6rem/1 var(--titre); white-space: nowrap; }
+.deplacement { margin-top: 1.5rem; max-width: 40em; }
+
+/* ---------- 4. Pourquoi nous ---------- */
+.pourquoi { background: #fff; }
+.pourquoi .cadre { aspect-ratio: 5 / 4; }
+.pourquoi-texte { padding: 2.75rem var(--marge) 3.5rem; }
+.raisons { margin-top: 1.75rem; }
+.raisons dt { font: 700 1.5rem/1.1 var(--titre); color: var(--petrole); }
+.raisons dd { margin-top: .3rem; max-width: 33em; }
+.raisons dd + dt { margin-top: 1.5rem; }
+
+/* ---------- 5. Réalisations ---------- */
+.chantiers { padding-block: 5rem 4rem; }
+.galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem .9rem; margin-top: 2rem; }
+.galerie li:nth-child(3n + 1) { grid-column: 1 / -1; }
+.galerie .cadre { height: 12rem; border-radius: var(--rayon); }
+.galerie li:nth-child(3n + 1) .cadre { height: 17rem; }
+.galerie figcaption { margin-top: .5rem; font-size: 1.0625rem; line-height: 1.35; }
+
+/* ---------- 6. Avis ---------- */
+.avis { padding-block: 1rem 5rem; }
+.avis-liste { display: grid; gap: 2.25rem; margin-top: 2rem; }
+.avis blockquote { font-size: 1.1875rem; }
+.avis figcaption { margin-top: .6rem; font-weight: 600; color: var(--petrole); }
+.avis li:first-child blockquote { font: 600 1.85rem/1.15 var(--titre); }
+
+/* ---------- 7. Zone ---------- */
+.zone { background: #fff; }
+.zone-texte { padding: 3.5rem var(--marge) 2rem; }
+.zone-texte > p { margin-top: 1rem; max-width: 32em; }
+.communes { columns: 2; column-gap: 1.5rem; margin-top: 1.5rem; }
+.communes li { break-inside: avoid; padding-block: .3rem; line-height: 1.25; font-weight: 600; }
+.communes span { display: block; font-weight: 400; font-size: 1rem; color: var(--doux); }
+.carte { height: 20rem; background: var(--gris); }
+.carte iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---------- 8. Formulaire ---------- */
+.demande { background: var(--petrole); color: #fff; padding-block: 3.75rem 4rem; }
+.demande .numero {
+  display: block; margin-top: .4rem; color: #fff; text-decoration: none; white-space: nowrap;
+  /* le numéro en très grand, comme sur le flanc d'un camion */
+  font: 700 clamp(3.1rem, 16.4vw, 7rem)/.95 var(--titre);
+}
+.demande .numero:hover { text-decoration: underline; text-decoration-thickness: .05em; }
+.demande .appel-direct { margin-top: 1.5rem; }
+.demande .horaires-form { margin-top: 1rem; }
+.demande a:focus-visible { outline-color: #fff; }
+.panneau {
+  margin-top: 2rem; padding: 1.5rem 1.15rem 1.75rem;
+  background: var(--fond); color: var(--encre); border-radius: 6px;
+}
+.champ + .champ { margin-top: 1.15rem; }
+.champ label { display: block; font-weight: 600; }
+.champ .aide { font-weight: 400; color: var(--doux); }
+.champ p.aide { margin-top: .35rem; font-size: 1.0625rem; line-height: 1.35; }
+.champ input:not([type=checkbox]), .champ select, .champ textarea {
+  display: block; width: 100%; min-height: 3.25rem; margin-top: .3rem; padding: .7rem .8rem;
+  border: 1px solid #77736A; border-radius: var(--rayon);
+  background-color: #fff; color: var(--encre); font: inherit;
+}
+.champ textarea { min-height: 6.5rem; resize: vertical; }
+.champ :is(input, select, textarea):focus-visible { outline: 3px solid var(--petrole); outline-offset: 1px; }
+.champ [aria-invalid=true]:not([type=checkbox]) { border: 2px solid var(--encre); }
+.erreur { margin-top: .4rem; padding-left: .7rem; border-left: 4px solid var(--encre); font-weight: 600; line-height: 1.35; }
+.erreur[hidden] { display: none; }
+.champ .accord { display: flex; gap: .8rem; align-items: flex-start; font-weight: 400; font-size: 1.0625rem; line-height: 1.4; cursor: pointer; }
+.accord input { flex: none; width: 1.75rem; height: 1.75rem; margin: 0; accent-color: var(--petrole); }
+.panneau .bouton { width: 100%; margin-top: 1.5rem; }
+.confirmation:focus { outline: none; }
+.confirmation h3 { font-size: 2rem; }
+.confirmation p { margin-top: .8rem; }
+
+/* ---------- 9. FAQ ---------- */
+.faq { padding-block: 4.5rem 5rem; }
+.faq-liste { margin-top: 1.75rem; border-top: 3px solid var(--encre); }
+.faq details { border-bottom: 1px solid var(--filet); }
+.faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 1.25rem;
+  min-height: 3.75rem; padding-block: .8rem; cursor: pointer; list-style: none;
+  font: 600 1.4rem/1.15 var(--titre);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 1.25rem; text-align: center; font-size: 1.9rem; line-height: 1; color: var(--petrole); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:hover { color: var(--petrole); }
+.faq details p { padding-bottom: 1.35rem; max-width: 38em; }
+
+/* ---------- 10. Pied de page ---------- */
+.pied { background: var(--encre); color: #E9E5DC; padding-block: 3.25rem 2rem; font-size: 1.0625rem; }
+.pied a { color: #fff; }
+.pied :focus-visible { outline-color: #fff; }
+.pied h2 { font-size: 1.5rem; color: #fff; }
+.pied-haut, .pied-legal { display: grid; gap: 2.25rem; }
+.pied-haut h2 + *, .pied-legal h2 + * { margin-top: .7rem; }
+.pied-haut a { display: inline-block; padding-block: .2rem; }
+.pied-horaires { display: grid; grid-template-columns: auto 1fr; gap: .15rem 1.25rem; }
+.pied-horaires + p { margin-top: .6rem; }
+.pied-legal { margin-top: 2.5rem; padding-top: 2.25rem; border-top: 1px solid #55534D; font-size: 1rem; }
+.pied-legal p + p { margin-top: .7rem; }
+.demo { margin-top: 2.5rem; font-size: .9375rem; color: #BDB8AD; }
+.sans-js { padding: 1rem var(--marge); background: #fff; }
+
+/* ---------- Tablette et ordinateur ---------- */
+@media (min-width: 40rem) {
+  .hero-actions { display: flex; flex-wrap: wrap; }
+  .hero-actions .bouton { min-height: 4rem; }
+  .galerie .cadre { height: 16rem; }
+  .galerie li:nth-child(3n + 1) .cadre { height: 24rem; }
+  .communes { max-width: 30rem; }
+}
+
+@media (min-width: 60rem) {
+  :root { --marge: 2.5rem; }
+  html { scroll-padding-top: 6rem; }
+  body { padding-bottom: 0; }
+  .bandeau { display: none; }
+
+  .haut { position: sticky; top: 0; z-index: 10; }
+  .marque { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .logo { font-size: 2rem; }
+  .haut .tel { font: 700 1.75rem/1 var(--titre); }
+
+  /* Le texte suit la grille de 75rem, la photo file jusqu'au bord droit */
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .hero-texte {
+    padding: 4.5rem 3rem 4rem max(var(--marge), calc((100vw - 75rem) / 2 + var(--marge)));
+  }
+  h1 { font-size: clamp(3.5rem, 5.6vw, 5.5rem); line-height: .94; }
+  .hero-sous { margin-top: 1.5rem; font-size: 1.3125rem; }
+  .hero-actions { margin-top: 2rem; }
+  .urgence { position: relative; z-index: 1; width: fit-content; margin: 3rem -7rem 0 0; margin-left: auto; padding: 1.1rem 1.5rem; font-size: 1.25rem; }
+  .hero-photo, .hero-photo figure { height: 100%; }
+  .hero-photo .cadre { aspect-ratio: auto; height: 100%; min-height: 36rem; }
+
+  .services { padding-block: 7rem 6rem; }
+  .services .large { display: grid; grid-template-columns: 4fr 8fr; gap: 0 4rem; }
+  .services-tete { position: sticky; top: 7rem; align-self: start; }
+  .devis { margin-top: .4rem; }
+  .devis li { grid-template-columns: 1fr 9rem; padding-block: 1.4rem; }
+  .devis h3 { font-size: 1.75rem; }
+  .devis p { grid-column: 1; }
+  .devis .prix { grid-column: 2; grid-row: 1 / span 2; }
+  .prix b { font-size: 1.9rem; }
+
+  .pourquoi { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .pourquoi figure { height: 100%; }
+  .pourquoi .cadre { aspect-ratio: auto; height: 100%; min-height: 38rem; }
+  .pourquoi-texte { padding: 5rem var(--marge) 5rem 4.5rem; }
+  .raisons dt { font-size: 1.75rem; }
+
+  .chantiers { padding-block: 8rem 5rem; }
+  .galerie { grid-template-columns: repeat(12, 1fr); gap: 2.75rem 1.5rem; margin-top: 2.75rem; }
+  .galerie li:nth-child(n) { grid-column: span 5; }
+  .galerie li:nth-child(1) { grid-column: span 7; }
+  .galerie li:nth-child(3) { grid-column: span 4; }
+  .galerie li:nth-child(4) { grid-column: span 8; }
+  .galerie li:nth-child(5) { grid-column: 2 / span 5; }
+  .galerie li:nth-child(6) { grid-column: span 6; }
+  .galerie li:nth-child(n) .cadre { height: 25rem; }
+  .galerie li:nth-child(n + 3) .cadre { height: 21rem; }
+  .galerie li:nth-child(n + 5) .cadre { height: 18rem; }
+
+  .avis { padding-block: 3rem 8rem; }
+  .avis-liste { grid-template-columns: 7fr 4fr; gap: 2.5rem 6rem; margin-top: 2.5rem; }
+  .avis li:first-child { grid-row: 1 / span 2; }
+  .avis li:first-child blockquote { font-size: 2.9rem; line-height: 1.08; }
+
+  .zone { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .zone-texte { padding: 5rem 3rem 5rem max(var(--marge), calc((100vw - 75rem) / 2 + var(--marge))); }
+  .carte { height: auto; min-height: 34rem; }
+
+  .demande { padding-block: 6rem; }
+  .demande .large { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; }
+  .demande .numero { font-size: clamp(4.5rem, 8.1vw, 6.6rem); }
+  .demande .appel-direct { margin-top: 3rem; font-size: 1.25rem; }
+  .panneau { margin-top: 0; padding: 2.25rem 2.25rem 2.5rem; }
+
+  .faq { padding-block: 6.5rem 7rem; }
+  .faq .large { display: grid; grid-template-columns: 4fr 8fr; gap: 4rem; }
+  .faq-liste { margin-top: .4rem; }
+  .faq summary { font-size: 1.6rem; }
+
+  .pied { padding-top: 4.5rem; }
+  .pied-haut { grid-template-columns: 5fr 4fr 3fr; }
+  .pied-legal { grid-template-columns: 5fr 7fr; gap: 4rem; }
+}
+
+/* ---------- Léger fondu à l'apparition (CSS seul) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @keyframes fondu { from { opacity: 0; } to { opacity: 1; } }
+  .hero-photo { animation: fondu .6s ease-out both; }
+  @supports (animation-timeline: view()) {
+    .galerie li, .avis li, .raisons {
+      animation: fondu linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@media print { .bandeau, .carte, .demande form { display: none; } }
+</style>
+</head>
+
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- Les attributs data-… sont remplis par le script à partir de l'objet SITE.
+     data-site="x"  : le texte est remplacé par SITE.x
+     data-tel       : le lien appelle le numéro de SITE.telephone
+     data-whatsapp  : le lien ouvre WhatsApp -->
+
+<!-- 1. BARRE DU HAUT -->
+<header class="haut">
+  <div class="large">
+    <div class="marque">
+      <a class="logo" href="#contenu" data-site="nom">Plomberie Duval</a>
+      <a class="tel" href="tel:+33387000000" data-tel data-site="telephone">03 87 00 00 00</a>
+    </div>
+    <a class="bouton bouton-appel" href="tel:+33387000000" data-tel>Appeler</a>
+  </div>
+</header>
+
+<noscript><p class="sans-js">Pour nous joindre : <a href="tel:+33387000000">03 87 00 00 00</a>. Le reste de la page a besoin de JavaScript pour s'afficher.</p></noscript>
+
+<main id="contenu" tabindex="-1">
+
+  <!-- 2. HERO -->
+  <section class="hero">
+    <div class="hero-texte">
+      <h1><span data-site="hero.titre">Plombier-chauffagiste à Metz.</span> <span data-site="hero.titreSuite">Dépannage rapide, devis gratuit.</span></h1>
+      <p class="hero-sous" data-site="hero.sousTitre">Intervention le jour même selon disponibilité, du lundi au samedi.</p>
+      <div class="hero-actions">
+        <a class="bouton bouton-appel" href="tel:+33387000000" data-tel>Appeler le&nbsp;<span class="tel" data-site="telephone">03 87 00 00 00</span></a>
+        <a class="bouton" href="#demande" data-rappel>Demander un rappel</a>
+      </div>
+      <p class="urgence"><strong data-site="hero.urgence">Dépannage urgent 7j/7&nbsp;:</strong> <span data-site="hero.urgenceSuite">appelez directement</span></p>
+    </div>
+    <div class="hero-photo" data-photo="hero"></div>
+  </section>
+
+  <!-- 3. SERVICES -->
+  <section class="services" id="services">
+    <div class="large">
+      <div class="services-tete">
+        <h2>Ce qu'on fait, et à quel prix</h2>
+        <p class="services-intro" data-site="servicesIntro"></p>
+      </div>
+      <div>
+        <ul class="devis" id="liste-services"></ul>
+        <p class="deplacement" data-site="deplacement"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. POURQUOI NOUS CHOISIR -->
+  <section class="pourquoi" id="pourquoi">
+    <div data-photo="equipe"></div>
+    <div class="pourquoi-texte">
+      <h2>Pourquoi nous choisir</h2>
+      <dl class="raisons" id="liste-raisons"></dl>
+    </div>
+  </section>
+
+  <!-- 5. RÉALISATIONS -->
+  <section class="chantiers" id="realisations">
+    <div class="large">
+      <h2>Chantiers récents</h2>
+      <ul class="galerie" id="liste-chantiers"></ul>
+    </div>
+  </section>
+
+  <!-- 6. AVIS -->
+  <section class="avis" id="avis">
+    <div class="large">
+      <h2>Ce qu'en disent les clients</h2>
+      <ul class="avis-liste" id="liste-avis"></ul>
+    </div>
+  </section>
+
+  <!-- 7. ZONE D'INTERVENTION -->
+  <section class="zone" id="zone">
+    <div class="zone-texte">
+      <h2 data-site="zone.titre"></h2>
+      <p data-site="zone.texte"></p>
+      <ul class="communes" id="liste-communes"></ul>
+    </div>
+    <div class="carte" id="carte"></div>
+  </section>
+
+  <!-- 8. FORMULAIRE -->
+  <section class="demande" id="demande">
+    <div class="large">
+      <div>
+        <h2>Demander un devis ou un rappel</h2>
+        <p class="appel-direct">Plus rapide, on décroche au</p>
+        <a class="numero" href="tel:+33387000000" data-tel data-site="telephone">03 87 00 00 00</a>
+        <p class="horaires-form" data-site="noteHoraires"></p>
+      </div>
+
+      <div class="panneau">
+        <form id="formulaire" novalidate>
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required aria-describedby="nom-erreur">
+            <p class="erreur" id="nom-erreur" hidden></p>
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="telephone-erreur">
+            <p class="erreur" id="telephone-erreur" hidden></p>
+          </div>
+          <div class="champ">
+            <label for="ville">Ville</label>
+            <input id="ville" name="ville" type="text" autocomplete="address-level2" required aria-describedby="ville-erreur">
+            <p class="erreur" id="ville-erreur" hidden></p>
+          </div>
+          <div class="champ">
+            <label for="besoin">Type de besoin</label>
+            <select id="besoin" name="besoin" required aria-describedby="besoin-erreur">
+              <option value="">Choisir dans la liste</option>
+            </select>
+            <p class="erreur" id="besoin-erreur" hidden></p>
+          </div>
+          <div class="champ">
+            <label for="message">Message <span class="aide">(facultatif)</span></label>
+            <textarea id="message" name="message" rows="3" maxlength="1500" aria-describedby="message-aide"></textarea>
+            <p class="aide" id="message-aide">La panne, la marque de la chaudière, l'étage…</p>
+          </div>
+          <div class="champ">
+            <label class="accord" for="consentement">
+              <input id="consentement" name="consentement" type="checkbox" required aria-describedby="consentement-erreur">
+              <span>J'accepte que ces informations servent à me recontacter pour ma demande. <a href="#confidentialite">Politique de confidentialité</a></span>
+            </label>
+            <p class="erreur" id="consentement-erreur" hidden></p>
+          </div>
+          <button class="bouton bouton-plein" type="submit">Envoyer ma demande</button>
+          <p class="erreur" id="envoi-erreur" role="alert" hidden></p>
+        </form>
+        <div class="confirmation" id="confirmation" tabindex="-1" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="faq" id="faq">
+    <div class="large">
+      <h2>Questions fréquentes</h2>
+      <div class="faq-liste" id="liste-faq"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. PIED DE PAGE -->
+<footer class="pied">
+  <div class="large">
+    <div class="pied-haut">
+      <div>
+        <h2 data-site="nom">Plomberie Duval</h2>
+        <p id="pied-adresse"></p>
+        <p><a class="tel" href="tel:+33387000000" data-tel data-site="telephone">03 87 00 00 00</a><br><a id="pied-email" href="#"></a></p>
+      </div>
+      <div>
+        <h2>Horaires</h2>
+        <dl class="pied-horaires" id="pied-horaires"></dl>
+        <p data-site="horairesUrgence"></p>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <p>SIRET <span data-site="siret"></span><br><a href="#mentions">Mentions légales</a><br><a href="#confidentialite">Politique de confidentialité</a></p>
+      </div>
+    </div>
+    <div class="pied-legal">
+      <section id="mentions"><h2>Mentions légales</h2><div id="texte-mentions"></div></section>
+      <section id="confidentialite"><h2>Politique de confidentialité</h2><div id="texte-confidentialite"></div></section>
+    </div>
+    <p class="demo" data-site="mentionDemo">Site de démonstration – entreprise fictive</p>
+  </div>
+</footer>
+
+<!-- BANDEAU FIXE (mobile) -->
+<nav class="bandeau" aria-label="Contact rapide">
+  <a class="bouton bouton-appel" href="tel:+33387000000" data-tel>Appeler</a>
+  <a class="bouton" href="#demande" data-whatsapp>WhatsApp</a>
+</nav>
+
+<script>
+"use strict";
+
+/* ==========================================================================
+   CONTENU DU SITE : tout ce qui se modifie est ici.
+   Pour un autre artisan : changez les textes entre guillemets, gardez les
+   virgules. Pensez aussi au <title>, à la <meta description>, au H1 et au
+   numéro en haut du fichier HTML (ils y sont en dur pour Google et pour les
+   visiteurs sans JavaScript ; le script les remplace par les valeurs d'ici).
+   ========================================================================== */
+const SITE = {
+
+  // --- Identité -----------------------------------------------------------
+  nom: "Plomberie Duval",
+  metier: "artisan plombier-chauffagiste",
+  depuis: 2009,
+  siret: "123 456 789 00012 (fictif)",
+  mentionDemo: "Site de démonstration – entreprise fictive", // "" pour la retirer
+
+  // --- Contact ------------------------------------------------------------
+  telephone: "03 87 00 00 00",     // format français, avec espaces
+  whatsapp: "06 39 98 00 57",      // un mobile (numéro réservé à la fiction par l'Arcep)
+  whatsappMessage: "Bonjour, j'ai besoin d'un plombier. Voici mon problème : ",
+  email: "contact@plomberie-duval.example",
+  adresse: { rue: "12 rue de l'Exemple", codePostal: "57000", ville: "Metz", region: "Grand Est" },
+  siteWeb: "",                     // ex. "https://www.mon-site.fr/" une fois en ligne
+
+  // --- Référencement ------------------------------------------------------
+  seo: {
+    titre: "Plombier chauffagiste Metz – Plomberie Duval | Dépannage et devis gratuit",
+    description: "Plombier-chauffagiste à Metz et 30 km autour : fuite, chaudière, débouchage, salle de bain. Intervention sous 24 h, devis écrit gratuit. 03 87 00 00 00."
+  },
+
+  // --- Haut de page -------------------------------------------------------
+  hero: {
+    titre: "Plombier-chauffagiste à Metz.",
+    titreSuite: "Dépannage rapide, devis gratuit.",
+    sousTitre: "Intervention le jour même selon disponibilité, du lundi au samedi.",
+    urgence: "Dépannage urgent 7j/7 :",
+    urgenceSuite: "appelez directement"
+  },
+
+  // --- Horaires -----------------------------------------------------------
+  // "jours" sert à l'affichage, "codes" aux données Google (Mo Tu We Th Fr Sa Su)
+  horaires: [
+    { jours: "Lundi au vendredi", codes: ["Mo", "Tu", "We", "Th", "Fr"], ouvre: "07:30", ferme: "18:30" },
+    { jours: "Samedi",            codes: ["Sa"],                         ouvre: "08:00", ferme: "16:00" }
+  ],
+  horairesUrgence: "Dimanche et soir : urgences seulement, par téléphone.",
+  noteHoraires: "Du lundi au vendredi de 7h30 à 18h30, le samedi de 8h à 16h. Pour une urgence, 7j/7.",
+
+  // --- Services -----------------------------------------------------------
+  // "prix" : montant affiché sous "à partir de". Mettre "" pour "Sur devis".
+  servicesIntro: "Prix TTC, main-d'œuvre comprise. Le montant exact est écrit sur le devis, et vous le signez avant qu'on commence.",
+  services: [
+    { nom: "Dépannage fuite et canalisation",           prix: "90 €",    texte: "Joint, raccord, tuyau percé, chasse d'eau qui coule. On coupe, on répare, on remet en eau." },
+    { nom: "Installation et remplacement de chaudière", prix: "3 400 €", texte: "Dépose de l'ancienne, pose, mise en service et réglages. Comptez une journée sans chauffage." },
+    { nom: "Entretien annuel chaudière",                prix: "125 €",   texte: "Nettoyage du brûleur, contrôle des fumées, attestation remise pour votre assurance ou votre bailleur." },
+    { nom: "Salle de bain",                             prix: "",        texte: "Douche à la place de la baignoire, WC, lavabo, robinetterie. Deux à huit jours selon le chantier." },
+    { nom: "Débouchage",                                prix: "110 €",   texte: "Évier, douche, WC ou évacuation principale, au furet ou à la haute pression." },
+    { nom: "Recherche de fuite",                        prix: "190 €",   texte: "Caméra thermique et gaz traceur, sans casser au hasard. Rapport fourni pour l'assurance." }
+  ],
+  deplacement: "Déplacement pour un dépannage : 39 € à Metz, 55 € jusqu'à 30 km. Pour un devis, on se déplace gratuitement.",
+
+  // --- Pourquoi nous choisir ----------------------------------------------
+  raisons: [
+    { titre: "À Metz depuis 2009",             texte: "L'atelier est en ville, le stock de pièces aussi. C'est la même équipe qui fait le devis et le chantier." },
+    { titre: "Devis écrit et gratuit",         texte: "Chaque ligne est détaillée : pièces, heures, TVA. Le prix ne bouge pas sans votre accord écrit." },
+    { titre: "Chez vous sous 24 h",            texte: "Du lundi au samedi, pour une fuite ou une panne de chauffage. Souvent le jour même si vous appelez avant 10h." },
+    { titre: "Travaux garantis",               texte: "Garantie décennale sur les installations, deux ans sur les équipements posés. L'attestation d'assurance est jointe au devis." }
+  ],
+
+  // --- Photos -------------------------------------------------------------
+  // Fichiers à déposer dans le dossier "images/". Paysage, 1600 px de large
+  // environ, moins de 300 Ko. Photo absente : bloc gris avec la légende.
+  photos: {
+    hero:   { fichier: "images/hero-chaudiere.jpg", alt: "Plombier-chauffagiste en intervention sur une chaudière murale à Metz", legende: "Réglage d'une chaudière murale, Metz" },
+    equipe: { fichier: "images/equipe.jpg",         alt: "L'équipe de Plomberie Duval devant son camion d'intervention",          legende: "L'équipe devant l'atelier, Metz" }
+  },
+  chantiers: [
+    { fichier: "images/chantier-1.jpg", alt: "Chaudière gaz murale neuve posée dans une buanderie",           legende: "Remplacement chaudière gaz, Montigny-lès-Metz, 1 jour" },
+    { fichier: "images/chantier-2.jpg", alt: "Douche de plain-pied installée à la place d'une baignoire",     legende: "Baignoire remplacée par une douche, Woippy, 5 jours" },
+    { fichier: "images/chantier-3.jpg", alt: "Tuyau de cuivre percé mis à nu sous un carrelage",              legende: "Fuite sous carrelage, Metz-Sablon, une demi-journée" },
+    { fichier: "images/chantier-4.jpg", alt: "Nourrice de distribution d'eau avec départs repérés",           legende: "Réseau d'eau refait dans une maison de 1962, Marly, 3 jours" },
+    { fichier: "images/chantier-5.jpg", alt: "Descente d'évacuation en PVC remplaçant une colonne en fonte",  legende: "Colonne en fonte remplacée, Metz Nouvelle Ville, 2 jours" },
+    { fichier: "images/chantier-6.jpg", alt: "Chauffe-eau de 200 litres posé sur trépied dans un garage",     legende: "Chauffe-eau 200 litres, Ars-sur-Moselle, une demi-journée" }
+  ],
+
+  // --- Avis ---------------------------------------------------------------
+  // ATTENTION : EXEMPLES FICTIFS, écrits pour la démonstration.
+  // À remplacer par de vrais avis avant toute mise en ligne pour un vrai
+  // artisan : publier de faux avis clients est interdit (Code de la consommation).
+  avis: [
+    { prenom: "Nathalie", ville: "Montigny-lès-Metz", texte: "Plus de chauffage un mardi matin, appelé à 8h, réparé à 14h. Il m'a montré la pièce et la facture correspondait au prix annoncé." },
+    { prenom: "Karim",    ville: "Woippy",            texte: "Douche refaite en cinq jours comme prévu. Chantier balayé tous les soirs." },
+    { prenom: "Sylvie",   ville: "Marly",             texte: "Fuite trouvée sans casser toute la cuisine. Le rapport a suffi à l'assurance." }
+  ],
+
+  // --- Zone ---------------------------------------------------------------
+  zone: {
+    titre: "Metz et 30 km autour",
+    texte: "Votre commune n'est pas dans la liste ? Appelez, on vous dit tout de suite si on peut venir.",
+    rayonKm: 30,
+    latitude: 49.1193, longitude: 6.1757,   // centre de la zone
+    carte: "https://www.google.com/maps?q=Metz,+Moselle&z=10&hl=fr&output=embed"
+  },
+  communes: [
+    { nom: "Montigny-lès-Metz",   codePostal: "57950" },
+    { nom: "Woippy",              codePostal: "57140" },
+    { nom: "Longeville-lès-Metz", codePostal: "57050" },
+    { nom: "Marly",               codePostal: "57155" },
+    { nom: "Ars-sur-Moselle",     codePostal: "57130" },
+    { nom: "Maizières-lès-Metz",  codePostal: "57280" },
+    { nom: "Hagondange",          codePostal: "57300" },
+    { nom: "Thionville",          codePostal: "57100" }
+  ],
+
+  // --- Formulaire ---------------------------------------------------------
+  // Le premier choix est présélectionné par le bouton "Demander un rappel".
+  besoins: ["Être rappelé", "Fuite ou canalisation", "Panne de chauffage", "Chaudière : installation ou remplacement", "Entretien de chaudière", "Salle de bain", "Débouchage", "Recherche de fuite", "Autre"],
+  delaiRappel: "dans les deux heures pendant nos horaires d'ouverture",
+
+  // --- FAQ ----------------------------------------------------------------
+  faq: [
+    { question: "En combien de temps pouvez-vous venir ?", reponse: "Sous 24 h du lundi au samedi pour une fuite ou une panne de chauffage, souvent le jour même si vous appelez avant 10h. Pour un chantier prévu, comptez une à trois semaines." },
+    { question: "Le devis est-il vraiment gratuit ?",      reponse: "Oui, déplacement compris, et il ne vous engage à rien. Seul le dépannage est facturé : 39 € de déplacement à Metz, 55 € jusqu'à 30 km, plus la réparation. Le prix est annoncé avant de commencer." },
+    { question: "Comment peut-on payer ?",                 reponse: "Carte bancaire sur place, virement, chèque ou espèces. Pour un dépannage, on règle à la fin. Pour un chantier, 30 % à la commande et le solde à la réception des travaux." },
+    { question: "Est-ce que vous venez chez moi ?",        reponse: "On travaille à Metz et dans un rayon de 30 km, jusqu'à Thionville au nord. Un doute ? Donnez-nous votre commune au téléphone." },
+    { question: "Et si ça fuit un dimanche ?",             reponse: "Fermez l'arrivée d'eau générale, puis appelez. On prend les urgences le week-end et les jours fériés, avec une majoration de 50 % sur la main-d'œuvre, annoncée au téléphone avant de partir." }
+  ],
+
+  // --- Textes légaux (un paragraphe par ligne) ------------------------------
+  mentionsLegales: [
+    "Éditeur : Plomberie Duval, entreprise individuelle, 12 rue de l'Exemple, 57000 Metz. SIRET 123 456 789 00012 (fictif). Responsable de la publication : M. Duval.",
+    "Hébergeur : nom, adresse et téléphone à compléter à la mise en ligne.",
+    "Assurance décennale et médiateur de la consommation : références à compléter à la mise en ligne."
+  ],
+  confidentialite: [
+    "Le formulaire demande votre nom, votre téléphone, votre ville et votre besoin. Ces informations servent uniquement à vous recontacter. Elles ne sont ni vendues ni transmises, et sont effacées au bout de 12 mois si aucun chantier ne suit.",
+    "Pour les consulter, les corriger ou les faire supprimer, écrivez à contact@plomberie-duval.example. Vous pouvez aussi saisir la CNIL (cnil.fr).",
+    "Ce site n'a pas d'outil de mesure d'audience. La carte et les polices de caractères viennent de Google, qui reçoit votre adresse IP à leur chargement et peut déposer des cookies avec la carte."
+  ]
+};
+
+
+/* ==========================================================================
+   ENVOI DE LA DEMANDE À L'ARTISAN : À BRANCHER
+   --------------------------------------------------------------------------
+   Appelée une fois le formulaire validé. Vide pour l'instant : AUCUNE demande
+   n'est transmise, le visiteur voit seulement le message de confirmation.
+
+   "demande" contient :
+     { nom, telephone, ville, besoin, message, consentement, date }
+
+   Pour brancher l'email ou WhatsApp, appelez ici votre service, par exemple :
+     const reponse = await fetch("https://votre-service/…", {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify(demande)
+     });
+     if (!reponse.ok) throw new Error("Envoi refusé");
+
+   Si la fonction lève une erreur, le visiteur est invité à appeler et garde
+   ce qu'il a saisi. Ne mettez jamais de clé secrète ici : ce code est public.
+   ========================================================================== */
+async function notifyArtisan(demande) {
+  // À compléter.
+}
+
+
+/* ==========================================================================
+   FONCTIONNEMENT DE LA PAGE : rien à modifier en dessous.
+   ========================================================================== */
+
+/* --- Outils --- */
+const $ = (id) => document.getElementById(id);
+
+// Espaces insécables à la française (avant : ; ? ! € % et dans « 24 h », « 30 km »)
+const typo = (t) => String(t)
+  .replace(/ ([:;?!€%»])/g, " $1")
+  .replace(/(\d) (\d{3}|h|km|ans|jours?)(?![\p{L}\d])/gu, "$1 $2");
+
+// Crée un élément. Le texte passe par textContent : aucun HTML injecté.
+function el(balise, attributs = {}, ...enfants) {
+  const noeud = document.createElement(balise);
+  for (const [cle, valeur] of Object.entries(attributs)) noeud.setAttribute(cle, valeur);
+  noeud.append(...enfants.map((e) => (typeof e === "string" ? typo(e) : e)));
+  return noeud;
+}
+
+const lire = (chemin) => chemin.split(".").reduce((objet, cle) => objet?.[cle], SITE);
+const international = (numero) => "+33" + numero.replace(/\D/g, "").replace(/^0/, "");
+const heure = (hhmm) => { const [h, m] = hhmm.split(":"); return Number(h) + "h" + (m === "00" ? "" : m); };
+
+/* --- Photos, avec bloc gris de même taille si le fichier manque --- */
+function photo({ fichier, alt, legende }, { prioritaire = false, avecLegende = false } = {}) {
+  const cadre = el("div", { class: "cadre" });
+  const figure = el("figure", {}, cadre);
+  if (avecLegende) figure.append(el("figcaption", {}, legende));
+
+  const img = el("img", { alt, decoding: "async", loading: prioritaire ? "eager" : "lazy" });
+  if (prioritaire) img.setAttribute("fetchpriority", "high");
+  img.addEventListener("error", () => {
+    img.replaceWith(el("div", { class: "cadre-vide" }, legende));
+    figure.classList.add("photo-absente");
+  });
+  cadre.append(img);
+  img.src = fichier;
+  return figure;
+}
+
+/* --- Remplissage de la page --- */
+function remplirPage() {
+  document.title = SITE.seo.titre;
+  document.querySelector('meta[name="description"]').content = SITE.seo.description;
+
+  document.querySelectorAll("[data-site]").forEach((n) => { n.textContent = typo(lire(n.dataset.site) ?? ""); });
+  document.querySelectorAll("[data-tel]").forEach((a) => { a.href = "tel:" + international(SITE.telephone); });
+  document.querySelectorAll("[data-whatsapp]").forEach((a) => {
+    a.href = "https://wa.me/" + international(SITE.whatsapp).slice(1) + "?text=" + encodeURIComponent(SITE.whatsappMessage);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  document.querySelector('[data-photo="hero"]').append(photo(SITE.photos.hero, { prioritaire: true }));
+  document.querySelector('[data-photo="equipe"]').append(photo(SITE.photos.equipe));
+
+  $("liste-services").append(...SITE.services.map((s) => el("li", {},
+    el("h3", {}, s.nom),
+    el("div", { class: "prix" }, ...(s.prix ? [el("small", {}, "à partir de"), el("b", {}, s.prix)] : [el("b", {}, "Sur devis")])),
+    el("p", {}, s.texte)
+  )));
+
+  $("liste-raisons").append(...SITE.raisons.flatMap((r) => [el("dt", {}, r.titre), el("dd", {}, r.texte)]));
+  $("liste-chantiers").append(...SITE.chantiers.map((c) => el("li", {}, photo(c, { avecLegende: true }))));
+
+  $("liste-avis").append(...SITE.avis.map((a) => el("li", {}, el("figure", {},
+    el("blockquote", {}, "« " + a.texte + " »"),
+    el("figcaption", {}, a.prenom + ", " + a.ville)
+  ))));
+
+  $("liste-communes").append(...SITE.communes.map((c) => el("li", {}, c.nom, el("span", {}, c.codePostal))));
+  $("carte").append(el("iframe", {
+    src: SITE.zone.carte, title: "Carte Google Maps : " + SITE.zone.titre,
+    loading: "lazy", referrerpolicy: "no-referrer-when-downgrade", allowfullscreen: ""
+  }));
+
+  $("besoin").append(...SITE.besoins.map((b) => el("option", { value: b }, b)));
+
+  $("liste-faq").append(...SITE.faq.map((f) => el("details", {}, el("summary", {}, f.question), el("p", {}, f.reponse))));
+
+  const { rue, codePostal, ville } = SITE.adresse;
+  $("pied-adresse").append(rue, el("br"), codePostal + " " + ville);
+  $("pied-email").href = "mailto:" + SITE.email;
+  $("pied-email").textContent = SITE.email;
+  $("pied-horaires").append(...SITE.horaires.flatMap((h) => [el("dt", {}, h.jours), el("dd", {}, heure(h.ouvre) + " – " + heure(h.ferme))]));
+  $("texte-mentions").append(...SITE.mentionsLegales.map((t) => el("p", {}, t)));
+  $("texte-confidentialite").append(...SITE.confidentialite.map((t) => el("p", {}, t)));
+}
+
+/* --- Données structurées pour Google (JSON-LD) --- */
+function ajouterDonneesStructurees() {
+  const jours = { Mo: "Monday", Tu: "Tuesday", We: "Wednesday", Th: "Thursday", Fr: "Friday", Sa: "Saturday", Su: "Sunday" };
+  const { latitude, longitude, rayonKm } = SITE.zone;
+  const donnees = {
+    "@context": "https://schema.org",
+    "@type": ["Plumber", "LocalBusiness"],
+    name: SITE.nom,
+    description: SITE.seo.description,
+    telephone: international(SITE.telephone),
+    email: SITE.email,
+    foundingDate: String(SITE.depuis),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE.adresse.rue, postalCode: SITE.adresse.codePostal,
+      addressLocality: SITE.adresse.ville, addressRegion: SITE.adresse.region, addressCountry: "FR"
+    },
+    openingHoursSpecification: SITE.horaires.map((h) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: h.codes.map((c) => jours[c]), opens: h.ouvre, closes: h.ferme
+    })),
+    areaServed: [
+      { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", latitude, longitude }, geoRadius: rayonKm * 1000 },
+      ...[SITE.adresse.ville, ...SITE.communes.map((c) => c.nom)].map((name) => ({ "@type": "City", name }))
+    ]
+  };
+  if (SITE.siteWeb) {
+    donnees.url = SITE.siteWeb;
+    donnees.image = new URL(SITE.photos.hero.fichier, SITE.siteWeb).href;
+  }
+  const script = el("script", { type: "application/ld+json" });
+  script.textContent = JSON.stringify(donnees);
+  document.head.append(script);
+}
+
+/* --- Formulaire --- */
+function activerFormulaire() {
+  const form = $("formulaire");
+
+  // Chaque règle renvoie un message d'erreur, ou "" si le champ est bon
+  const regles = {
+    nom: (c) => c.value.trim().length >= 2 ? "" : "Indiquez votre nom.",
+    telephone: (c) => {
+      const n = c.value.replace(/\(0\)/g, "").replace(/[\s.\-()/]/g, "").replace(/^00/, "+");
+      if (!n) return "Indiquez un numéro pour qu'on puisse vous rappeler.";
+      // Français (10 chiffres ou +33), ou étranger avec indicatif (Luxembourg, Allemagne…)
+      const valide = n.startsWith("+33") ? /^\+33[1-9]\d{8}$/.test(n) : /^(0[1-9]\d{8}|\+[1-9]\d{7,14})$/.test(n);
+      return valide ? "" : "Ce numéro semble incomplet. Il faut 10 chiffres, par exemple 06 39 98 12 34.";
+    },
+    ville: (c) => c.value.trim().length >= 2 ? "" : "Indiquez la ville de l'intervention.",
+    besoin: (c) => c.value ? "" : "Choisissez un type de besoin dans la liste.",
+    consentement: (c) => c.checked ? "" : "Cochez cette case pour qu'on ait le droit de vous recontacter."
+  };
+
+  function verifier(nom) {
+    const champ = form.elements[nom];
+    const message = regles[nom](champ);
+    const zone = $(nom + "-erreur");
+    zone.textContent = typo(message);
+    zone.hidden = !message;
+    if (message) champ.setAttribute("aria-invalid", "true"); else champ.removeAttribute("aria-invalid");
+    return !message;
+  }
+
+  // Une erreur affichée disparaît dès que le champ est corrigé
+  for (const nom of Object.keys(regles)) {
+    form.elements[nom].addEventListener(nom === "consentement" || nom === "besoin" ? "change" : "input", () => {
+      if (form.elements[nom].hasAttribute("aria-invalid")) verifier(nom);
+    });
+  }
+
+  form.addEventListener("submit", async (evenement) => {
+    evenement.preventDefault();
+    const enErreur = Object.keys(regles).filter((nom) => !verifier(nom));
+    if (enErreur.length) { form.elements[enErreur[0]].focus(); return; }
+
+    const valeur = (nom) => form.elements[nom].value.trim();
+    const demande = {
+      nom: valeur("nom"), telephone: valeur("telephone"), ville: valeur("ville"),
+      besoin: valeur("besoin"), message: valeur("message"),
+      consentement: true, date: new Date().toISOString()
+    };
+
+    const bouton = form.querySelector("button");
+    bouton.disabled = true;
+    $("envoi-erreur").hidden = true;
+    try {
+      await notifyArtisan(demande);
+    } catch (erreur) {
+      console.error(erreur);
+      $("envoi-erreur").textContent = typo("La demande n'est pas partie. Réessayez, ou appelez le " + SITE.telephone + ".");
+      $("envoi-erreur").hidden = false;
+      return;
+    } finally {
+      bouton.disabled = false;
+    }
+
+    const confirmation = $("confirmation");
+    confirmation.replaceChildren(
+      el("h3", {}, "Demande envoyée"),
+      el("p", {}, "Merci " + demande.nom + ". On vous rappelle au " + demande.telephone + " " + SITE.delaiRappel + "."),
+      el("p", {}, "Si l'eau coule ou si vous n'avez plus de chauffage, n'attendez pas :"),
+      el("a", { class: "bouton bouton-appel", href: "tel:" + international(SITE.telephone) }, "Appeler le " + SITE.telephone)
+    );
+    form.reset();
+    form.hidden = true;
+    confirmation.hidden = false;
+    confirmation.focus({ preventScroll: true });
+    confirmation.parentElement.scrollIntoView({ block: "center" });
+  });
+
+  // "Demander un rappel" : va au formulaire, présélectionne le besoin, place le curseur
+  document.querySelectorAll("[data-rappel]").forEach((lien) => lien.addEventListener("click", (evenement) => {
+    if (form.hidden) return; // demande déjà envoyée : simple lien vers la section
+    evenement.preventDefault();
+    if (!form.elements.besoin.value) form.elements.besoin.value = SITE.besoins[0];
+    form.elements.nom.focus({ preventScroll: true });
+    form.parentElement.scrollIntoView({ block: "start" });
+  }));
+}
+
+remplirPage();
+ajouterDonneesStructurees();
+activerFormulaire();
+</script>
+</body>
+</html>
