@@ -12,25 +12,30 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E5F'/%3E%3Cpath d='M16 5c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..800&family=Inter:wght@400;500;600;700&display=swap">
+<script>/* Avant le premier affichage : les animations n'existent que si le mouvement est accepté. Sans JavaScript, tout reste visible. */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anime");</script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "En combien de temps pouvez-vous venir ?", "acceptedAnswer": {"@type": "Answer", "text": "Sous 24 h du lundi au samedi pour une fuite ou une panne de chauffage, souvent le jour même si vous appelez avant 10 h. Pour un chantier prévu, comptez une à trois semaines."}}, {"@type": "Question", "name": "Le devis est-il vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, déplacement compris, et il ne vous engage à rien. Seul le dépannage est facturé : 39 € de déplacement à Metz, 55 € jusqu'à 30 km, plus la réparation. Le prix est annoncé avant de commencer."}}, {"@type": "Question", "name": "Comment peut-on payer ?", "acceptedAnswer": {"@type": "Answer", "text": "Carte bancaire sur place, virement, chèque ou espèces. Pour un dépannage, on règle à la fin. Pour un chantier, 30 % à la commande et le solde à la réception des travaux."}}, {"@type": "Question", "name": "Est-ce que vous venez chez moi ?", "acceptedAnswer": {"@type": "Answer", "text": "On travaille à Metz et dans un rayon de 30 km, jusqu'à Thionville au nord. Un doute ? Donnez-nous votre commune au téléphone."}}, {"@type": "Question", "name": "Et si ça fuit un dimanche ?", "acceptedAnswer": {"@type": "Answer", "text": "Fermez l'arrivée d'eau générale, puis appelez. On prend les urgences le week-end et les jours fériés, avec une majoration de 50 % sur la main-d'œuvre, annoncée au téléphone avant de partir."}}]}</script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="entete">
+<header class="entete" id="entete">
   <div class="large">
-    <a class="logo" href="index.html">Plomberie Duval</a>
+    <div class="marque"><a class="logo" href="index.html"><svg class="logo-symbole" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#1F4E5F"/><path d="M16 5.2c4.7 6.2 7.6 9.7 7.6 13.5a7.6 7.6 0 0 1-15.2 0c0-3.8 2.9-7.3 7.6-13.5z" fill="#fff"/><path d="M8.6 19.2h14.8" stroke="#1F4E5F" stroke-width="2.4"/><circle cx="20.4" cy="19.2" r="1.3" fill="#1F4E5F"/></svg><span class="logo-nom">Plomberie Duval</span></a><p class="statut statut-mobile" data-statut hidden></p></div>
     <nav class="menu" id="menu" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="realisations.html">Réalisations</a><a href="a-propos.html">À propos</a><a href="contact.html" aria-current="page">Contact</a></nav>
-    <a class="entete-tel tel" href="tel:+33387000000">03 87 00 00 00</a>
-    <a class="bouton bouton-appel" href="tel:+33387000000">Appeler</a>
+    <div class="entete-droite">
+      <p class="statut statut-large" data-statut hidden></p>
+      <a class="entete-tel tel" href="tel:+33387000000">03 87 00 00 00</a>
+      <a class="bouton bouton-appel bouton-pulse" href="tel:+33387000000">Appeler</a>
+    </div>
   </div>
 </header>
 <main id="contenu" tabindex="-1">
 <div class="titre-page"><div class="large"><p class="fil"><a href="index.html">Accueil</a> / Contact</p><h1>Contact et devis gratuit</h1><p>Le plus rapide : appelez. Sinon, laissez vos coordonnées, on vous rappelle.</p></div></div>
 <section><div class="large"><div class="contact">
   <dl class="coord">
-    <dt>Téléphone</dt><dd><a class="gros-tel tel" href="tel:+33387000000">03 87 00 00 00</a></dd>
+    <dt>Téléphone</dt><dd><a class="gros-tel tel" href="tel:+33387000000">03 87 00 00 00</a><p class="statut" data-statut hidden></p></dd>
     <dt>Horaires</dt><dd><dl class="horaires"><dt style="margin:0;text-transform:none;letter-spacing:0;font-size:1rem;color:inherit">Lundi au vendredi</dt><dd>7h30 – 18h30</dd><dt style="margin:0;text-transform:none;letter-spacing:0;font-size:1rem;color:inherit">Samedi</dt><dd>8h – 16h</dd></dl>Urgences 7j/7 par téléphone.</dd>
     <dt>Adresse</dt><dd>12 rue de l'Exemple, 57000 Metz</dd>
     <dt>E-mail</dt><dd><a href="mailto:contact@plomberie-duval.example">contact@plomberie-duval.example</a></dd>

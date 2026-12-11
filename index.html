@@ -12,46 +12,53 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E5F'/%3E%3Cpath d='M16 5c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..800&family=Inter:wght@400;500;600;700&display=swap">
+<script>/* Avant le premier affichage : les animations n'existent que si le mouvement est accepté. Sans JavaScript, tout reste visible. */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anime");</script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Plumber", "LocalBusiness"], "name": "Plomberie Duval", "description": "Plombier-chauffagiste à Metz et 30 km autour.", "telephone": "+33387000000", "email": "contact@plomberie-duval.example", "foundingDate": "2009", "address": {"@type": "PostalAddress", "streetAddress": "12 rue de l'Exemple", "postalCode": "57000", "addressLocality": "Metz", "addressRegion": "Grand Est", "addressCountry": "FR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "08:00", "closes": "16:00"}], "areaServed": [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 49.1193, "longitude": 6.1757}, "geoRadius": 30000}, {"@type": "City", "name": "Montigny-lès-Metz"}, {"@type": "City", "name": "Woippy"}, {"@type": "City", "name": "Longeville-lès-Metz"}, {"@type": "City", "name": "Marly"}, {"@type": "City", "name": "Ars-sur-Moselle"}, {"@type": "City", "name": "Maizières-lès-Metz"}, {"@type": "City", "name": "Hagondange"}, {"@type": "City", "name": "Thionville"}]}</script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="entete">
+<header class="entete" id="entete">
   <div class="large">
-    <a class="logo" href="index.html">Plomberie Duval</a>
+    <div class="marque"><a class="logo" href="index.html"><svg class="logo-symbole" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#1F4E5F"/><path d="M16 5.2c4.7 6.2 7.6 9.7 7.6 13.5a7.6 7.6 0 0 1-15.2 0c0-3.8 2.9-7.3 7.6-13.5z" fill="#fff"/><path d="M8.6 19.2h14.8" stroke="#1F4E5F" stroke-width="2.4"/><circle cx="20.4" cy="19.2" r="1.3" fill="#1F4E5F"/></svg><span class="logo-nom">Plomberie Duval</span></a><p class="statut statut-mobile" data-statut hidden></p></div>
     <nav class="menu" id="menu" aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a><a href="services.html">Services</a><a href="realisations.html">Réalisations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></nav>
-    <a class="entete-tel tel" href="tel:+33387000000">03 87 00 00 00</a>
-    <a class="bouton bouton-appel" href="tel:+33387000000">Appeler</a>
+    <div class="entete-droite">
+      <p class="statut statut-large" data-statut hidden></p>
+      <a class="entete-tel tel" href="tel:+33387000000">03 87 00 00 00</a>
+      <a class="bouton bouton-appel bouton-pulse" href="tel:+33387000000">Appeler</a>
+    </div>
   </div>
 </header>
 <main id="contenu" tabindex="-1">
 <section class="hero"><div class="large">
   <div>
-    <h1>Plombier-chauffagiste à Metz. Dépannage rapide, devis gratuit.</h1>
+    <h1 aria-label="Plombier-chauffagiste à Metz. Dépannage rapide, devis gratuit."><span class="mot"><span style="--n:0">Plombier-</span></span><wbr><span class="mot"><span style="--n:1">chauffagiste</span></span> <span class="mot"><span style="--n:2">à</span></span> <span class="mot"><span style="--n:3">Metz.</span></span> <span class="mot"><span style="--n:4">Dépannage</span></span> <span class="mot"><span style="--n:5">rapide,</span></span> <span class="mot"><span style="--n:6">devis</span></span> <span class="mot"><span style="--n:7">gratuit.</span></span></h1>
     <p class="sous">Intervention le jour même selon disponibilité, du lundi au samedi. Un plombier de Metz décroche, vous donne un prix, et vient avec les pièces.</p>
     <div class="actions"><a class="bouton bouton-appel" href="tel:+33387000000">Appeler le 03 87 00 00 00</a><a class="bouton" href="contact.html">Demander un rappel</a></div>
     <p class="urgence"><strong>Dépannage urgent 7j/7</strong> : appelez directement.</p>
   </div>
+  <svg class="goutte" viewBox="0 0 60 90" aria-hidden="true" focusable="false"><path class="goutte-eau" d="M30 6c6 8 10 13 10 18a10 10 0 0 1-20 0c0-5 4-10 10-18z"/><ellipse class="rond r1" cx="30" cy="80" rx="26" ry="6"/><ellipse class="rond r2" cx="30" cy="80" rx="26" ry="6"/></svg>
   <div class="hero-photo"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&q=68&w=1200" srcset="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&q=68&w=480 480w, https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&q=68&w=800 800w, https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&q=68&w=1200 1200w" sizes="(min-width:60rem) 33vw, 100vw" alt="Plombier resserrant un siphon sous un évier" width="1600" height="1067" fetchpriority="high" decoding="async"></div>
 </div></section>
 <div class="confiance"><div class="large"><ul>
   <li><b>Depuis 2009</b><span>à Metz</span></li><li><b>Sous 24 h</b><span>du lundi au samedi</span></li><li><b>Devis gratuit</b><span>écrit et détaillé</span></li><li><b>Garantie 10 ans</b><span>décennale incluse</span></li></ul></div></div>
 <section><div class="large">
-  <div class="tete"><span class="surtitre">Nos services</span><h2>Ce qu'on fait, et à quel prix</h2><p>Prix TTC, main-d'œuvre comprise. Le montant exact est écrit sur le devis, et vous le signez avant qu'on commence.</p></div>
+  <div class="tete"><h2>Ce qu'on fait, et à quel prix</h2><p>Prix TTC, main-d'œuvre comprise. Le montant exact est écrit sur le devis, et vous le signez avant qu'on commence.</p></div>
   <ul class="liste-prix"><li><a href="services.html#fuite">Dépannage fuite et canalisation</a><span class="prix">dès 90 €</span><small>Joint, raccord, tuyau percé, chasse d'eau qui coule. On coupe, on répare, on remet en eau.</small></li><li><a href="services.html#chaudiere">Installation et remplacement de chaudière</a><span class="prix">dès 3 400 €</span><small>Dépose de l'ancienne, pose, mise en service et réglages. Comptez une journée sans chauffage.</small></li><li><a href="services.html#entretien">Entretien annuel de chaudière</a><span class="prix">dès 125 €</span><small>Nettoyage du brûleur, contrôle des fumées, attestation remise pour votre assurance ou votre bailleur.</small></li><li><a href="services.html#salle-de-bain">Salle de bain</a><span class="prix">Sur devis</span><small>Douche à la place de la baignoire, WC, lavabo, robinetterie. Deux à huit jours selon le chantier.</small></li><li><a href="services.html#debouchage">Débouchage</a><span class="prix">dès 110 €</span><small>Évier, douche, WC ou évacuation principale, au furet ou à la haute pression.</small></li><li><a href="services.html#recherche-de-fuite">Recherche de fuite</a><span class="prix">dès 190 €</span><small>Caméra thermique et gaz traceur, sans casser au hasard. Rapport fourni pour l'assurance.</small></li></ul>
-  <a class="lien-suite" href="services.html">Voir le détail des services →</a>
+  <a class="lien-suite" href="services.html">Voir le détail des services</a>
 </div></section>
 <section class="alt"><div class="large">
-  <div class="tete"><span class="surtitre">Pourquoi nous</span><h2>Pourquoi nous choisir</h2></div>
+  <div class="tete"><h2>Pourquoi nous choisir</h2></div>
   <div class="grille q4"><div class="raison"><div class="chiffre">2009</div><h3>À Metz depuis 2009</h3><p>L'atelier est en ville, le stock de pièces aussi. La même équipe fait le devis et le chantier.</p></div><div class="raison"><div class="chiffre">0 €</div><h3>Devis écrit et gratuit</h3><p>Chaque ligne est détaillée : pièces, heures, TVA. Le prix ne bouge pas sans votre accord.</p></div><div class="raison"><div class="chiffre">24 h</div><h3>Chez vous sous 24 h</h3><p>Du lundi au samedi, souvent le jour même si vous appelez avant 10 h.</p></div><div class="raison"><div class="chiffre">10 ans</div><h3>Travaux garantis</h3><p>Garantie décennale sur les installations, deux ans sur les équipements posés.</p></div></div>
 </div></section>
 <section><div class="large">
-  <div class="tete"><span class="surtitre">Avis</span><h2>Ce qu'en disent les clients</h2></div>
+  <div class="tete"><h2>Ce qu'en disent les clients</h2></div>
   <ul class="avis-liste"><li><figure><div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>« Plus de chauffage un mardi matin, appelé à 8 h, réparé à 14 h. Il m'a montré la pièce et la facture correspondait au prix annoncé. »</blockquote><figcaption>Nathalie, Montigny-lès-Metz</figcaption></figure></li><li><figure><div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>« Douche refaite en cinq jours comme prévu. Chantier balayé tous les soirs. »</blockquote><figcaption>Karim, Woippy</figcaption></figure></li><li><figure><div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>« Fuite trouvée sans casser toute la cuisine. Le rapport a suffi à l'assurance. »</blockquote><figcaption>Sylvie, Marly</figcaption></figure></li></ul>
   <p class="note">Avis fictifs écrits pour la démonstration. À remplacer par de vrais avis Google avant toute mise en ligne : publier de faux avis est interdit.</p>
 </div></section>
+<section class="zone-accueil alt"><div class="large"><div class="texte"><h2>Metz et 30 km autour</h2><p>Votre commune n'est pas dans la liste ? Appelez, on vous dit tout de suite si on peut venir.</p><ul class="communes"><li>Montigny-lès-Metz<span>57950</span></li><li>Woippy<span>57140</span></li><li>Longeville-lès-Metz<span>57050</span></li><li>Marly<span>57155</span></li><li>Ars-sur-Moselle<span>57130</span></li><li>Maizières-lès-Metz<span>57280</span></li><li>Hagondange<span>57300</span></li><li>Thionville<span>57100</span></li></ul></div></div></section>
 <section class="cta"><div class="large"><div><h2>Un problème ? Appelez, on décroche.</h2><p>Devis écrit et gratuit, intervention sous 24 h du lundi au samedi, urgences 7j/7.</p></div>
 <div class="actions"><a class="bouton bouton-appel" href="tel:+33387000000">Appeler le 03 87 00 00 00</a><a class="bouton bouton-clair" href="contact.html">Demander un rappel</a></div></div></section>
 </main>
