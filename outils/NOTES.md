@@ -19,3 +19,6 @@ Choix faits sans poser de question, quand le brief laissait un point ouvert. Le 
 - **Orange #F26A1B** : texte blanc gras en 19 px minimum (contraste 3,07:1, seuil AA pour le gros texte gras).
 - **Menu ordinateur** : il s'affiche à partir de 1200 px de large. En dessous, c'est l'en-tête mobile avec le bouton « Menu ».
 - **Carrousel des réalisations** : défilement au doigt (`scroll-snap`), boutons Précédent / Suivant, avance automatique lente mise en pause au survol, au toucher et au focus, coupée si le visiteur demande moins de mouvement.
+- **Adresse du site** : `SITE.siteWeb` est vide (l'adresse Vercel n'est pas connue ici). En attendant, le sitemap, robots.txt et le JSON-LD utilisent `https://plomberie-duval.example`, et les balises canonical sont en commentaire. Renseigner `siteWeb` puis relancer `python3 outils/build.py` corrige tout d'un coup.
+- **JSON-LD** : Plumber/LocalBusiness sur chaque page, Service sur les pages services, FAQPage seulement là où la FAQ est affichée (accueil et pages services), Article sur les articles du blog, BreadcrumbList partout sauf l'accueil. Pas de note agrégée.
+- **Contrôles du générateur** : il refuse un title de plus de 60 caractères, une description de plus de 155, ou un doublon.

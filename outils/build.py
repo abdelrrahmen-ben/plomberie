@@ -703,7 +703,28 @@ def toutes_les_pages():
 
 ETAPES = [accueil, toutes_les_pages]
 
+def sitemap_robots():
+    """Génère sitemap.xml et robots.txt avec l'adresse BASE (SITE.siteWeb, ou l'adresse d'exemple tant qu'il est vide)."""
+    jour = datetime.date.today().isoformat()
+    urls = "".join(f"  <url><loc>{BASE}/{'' if f == 'index.html' else f}</loc><lastmod>{jour}</lastmod></url>\n" for f in PAGES)
+    with open(RACINE / "sitemap.xml", "w", encoding="utf-8") as fh:
+        fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    with open(RACINE / "robots.txt", "w", encoding="utf-8") as fh:
+        fh.write(f"User-agent: *\nAllow: /\nDisallow: /archive/\nDisallow: /outils/\n\nSitemap: {BASE}/sitemap.xml\n")
+
+
+def controles():
+    """Titres et descriptions uniques, dans les limites."""
+    for cle in ("title", "description"):
+        vus = {}
+        for f, v in PAGES.items():
+            assert v[cle] not in vus, f"{cle} en double : {f} et {vus[v[cle]]}"
+            vus[v[cle]] = f
+
+
 if __name__ == "__main__":
     for f in ETAPES:
         f()
+    controles()
+    sitemap_robots()
     print(f"{len(PAGES)} page(s) générée(s) : {', '.join(PAGES)}")

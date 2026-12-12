@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /archive/
+Disallow: /outils/
+
+Sitemap: https://plomberie-duval.example/sitemap.xml
