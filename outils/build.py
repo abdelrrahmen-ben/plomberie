@@ -51,27 +51,36 @@ def unsplash(pid, w):
 
 
 def image(pid, alt, sizes="100vw", lazy=True, prioritaire=False):
-    """Image Unsplash responsive : srcset, dimensions réservées, chargement différé sauf pour le hero."""
-    srcset = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (480, 800, 1200, 1600))
+    """Image Unsplash responsive : dimensions réservées, chargement différé sauf pour le hero.
+    Sur téléphone (moins de 48rem), 480 ou 800 px de large au plus, même sur un écran très dense."""
+    mobile = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (480, 800))
+    grand = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (480, 800, 1200, 1600))
     attrs = ' loading="lazy"' if lazy else ""
     if prioritaire:
         attrs += ' fetchpriority="high"'
-    return (f'<img src="{unsplash(pid, 1200)}" srcset="{srcset}" sizes="{sizes}" alt="{E(alt)}" '
-            f'width="1600" height="1067" decoding="async"{attrs}>')
+    return (f'<picture><source media="(max-width: 47.99rem)" srcset="{mobile}" sizes="{sizes}">'
+            f'<img src="{unsplash(pid, 800)}" srcset="{grand}" sizes="{sizes}" alt="{E(alt)}" '
+            f'width="1600" height="1067" decoding="async"{attrs}></picture>')
 
 
-def bouton_appel(texte=None, classe="", pulse=False):
+def bouton_appel(texte=None, classe=""):
     t = texte or f"Appeler le {TEL}"
-    return f'<a class="bouton bouton-appel{" pulse" if pulse else ""} {classe}" href="{TEL_LIEN}">{E(t)}</a>'
+    return f'<a class="bouton bouton-appel{" " + classe if classe else ""}" href="{TEL_LIEN}">{E(t)}</a>'
 
 
 def service(id_):
     return next(s for s in SITE["services"] if s["id"] == id_)
 
 
-LOGO_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0B4F8A"/>'
-            '<path d="M16 5.5c4.6 6 7.4 9.4 7.4 13.1a7.4 7.4 0 0 1-14.8 0c0-3.7 2.8-7.1 7.4-13.1z" fill="#fff"/>'
-            '<path d="M12.2 19.4a3.9 3.9 0 0 0 3.8 3.4" stroke="#19A7CE" stroke-width="2" fill="none" stroke-linecap="round"/></svg>')
+# Couleurs du logo : classes, la palette est dans style.css (:root).
+# Seules exceptions, hors CSS par nature : theme-color et l'icône d'onglet, tirées de la même palette.
+COULEUR_MARINE, COULEUR_BLEU = "#0B1F3A", "#1E6BFF"
+LOGO_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="logo-fond" width="32" height="32" rx="8"/>'
+            '<path class="logo-goutte" d="M16 5.5c4.6 6 7.4 9.4 7.4 13.1a7.4 7.4 0 0 1-14.8 0c0-3.7 2.8-7.1 7.4-13.1z"/>'
+            '<path class="logo-reflet" d="M12.2 19.4a3.9 3.9 0 0 0 3.8 3.4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>')
+GOUTTE_SVG = ('<svg class="goutte" viewBox="0 0 40 56" aria-hidden="true" focusable="false">'
+              '<path d="M20 4c5.5 7.6 8.4 12 8.4 16.4a8.4 8.4 0 0 1-16.8 0C11.6 16 14.5 11.6 20 4z"/>'
+              '<ellipse cx="20" cy="50" rx="18" ry="4.5"/><ellipse cx="20" cy="50" rx="11" ry="3"/></svg>')
 
 
 def logo(classe=""):
@@ -142,12 +151,12 @@ def pied():
   <div class="conteneur">
     <div class="pied-grille">
       <div>{logo()}<p>Plombier chauffagiste installé à Metz depuis {SITE["creation"]}. Dépannage, chauffage et salles de bain, à Metz et {SITE["geo"]["rayonKm"]} km autour.</p>
-        <p style="margin-top:1rem"><a class="numero-pied tel" href="{TEL_LIEN}">{TEL}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
-        <p style="margin-top:.75rem">{E(a["rue"])}, {a["cp"]} {E(a["ville"])}</p></div>
+        <p class="pied-contact"><a class="numero-pied tel" href="{TEL_LIEN}">{TEL}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
+        <p class="pied-adresse">{E(a["rue"])}, {a["cp"]} {E(a["ville"])}</p></div>
       <nav aria-label="Services"><h2>Services</h2><ul>{serv}</ul></nav>
       <nav aria-label="Zones d'intervention"><h2>Zones</h2><ul>{zon}</ul></nav>
-      <div><h2>Contact et horaires</h2><dl class="horaires">{hor}</dl><p style="margin-top:.5rem">{E(SITE["urgences"])}.</p>
-        <ul class="liens" style="margin-top:1rem"><li><a href="contact.html">Contact et devis</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="blog.html">Conseils</a></li></ul></div>
+      <div><h2>Contact et horaires</h2><dl class="horaires">{hor}</dl><p class="pied-urgences">{E(SITE["urgences"])}.</p>
+        <ul class="liens"><li><a href="contact.html">Contact et devis</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="blog.html">Conseils</a></li></ul></div>
     </div>
     <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET {E(SITE["siret"])}</span><span>Site de démonstration – entreprise fictive. Photos d'illustration Unsplash.</span></div>
   </div>
@@ -180,15 +189,17 @@ def formulaire(titre="Demande de devis gratuit", choix=None):
                 f'<p class="erreur" id="e-{nom}" data-erreur="{nom}" hidden></p></div>')
     return f"""<div class="panneau-devis" id="devis">
   <h3>{E(titre)}</h3>
-  <p style="margin-top:.4rem;color:var(--doux)">Réponse sous 2 h ouvrées. Pour une urgence, appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a>.</p>
+  <p class="devis-intro">Réponse sous 2 h ouvrées. Pour une urgence, appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a>.</p>
   <form class="devis" novalidate>
     <div class="champs">
       {champ("nom", "Nom", "text", "name")}
       {champ("telephone", "Téléphone", "tel", "tel", ' inputmode="tel"')}
-      {champ("email", "E-mail", "email", "email", facult=True)}
+      <div class="champ"><label for="f-intervention">Type d'intervention</label><select id="f-intervention" name="intervention" required aria-describedby="e-intervention">{"".join(options)}</select><p class="erreur" id="e-intervention" data-erreur="intervention" hidden></p></div>
       {champ("cp", "Code postal", "text", "postal-code", ' inputmode="numeric" maxlength="10"')}
-      <div class="champ large"><label for="f-intervention">Type d'intervention</label><select id="f-intervention" name="intervention" required aria-describedby="e-intervention">{"".join(options)}</select><p class="erreur" id="e-intervention" data-erreur="intervention" hidden></p></div>
+      <details class="precisions"><summary>Ajouter des précisions (e-mail, message)</summary><div class="champs">
+      {champ("email", "E-mail", "email", "email", ' inputmode="email"', facult=True)}
       <div class="champ large"><label for="f-message">Votre demande <span class="facultatif">(facultatif)</span></label><textarea id="f-message" name="message" rows="3" maxlength="1500"></textarea></div>
+      </div></details>
       <div class="piege" aria-hidden="true"><label for="f-site_web">Ne pas remplir ce champ</label><input id="f-site_web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="champ large"><label class="accord" for="f-consentement"><input id="f-consentement" name="consentement" type="checkbox" required aria-describedby="e-consentement"><span>J'accepte que ces informations servent à me recontacter pour ma demande. <a href="mentions-legales.html#confidentialite">Politique de confidentialité</a></span></label><p class="erreur" id="e-consentement" data-erreur="consentement" hidden></p></div>
     </div>
@@ -272,7 +283,7 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), de
 <title>{E(title)}</title>
 <meta name="description" content="{E(description)}">
 {canon}
-<meta name="theme-color" content="#0B4F8A">
+<meta name="theme-color" content="{COULEUR_MARINE}">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="{"article" if fichier.startswith("blog-") else "website"}">
 <meta property="og:locale" content="fr_FR">
@@ -285,11 +296,11 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), de
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(description)}">
 <meta name="twitter:image" content="{unsplash(og_image, 1200)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4F8A'/%3E%3Cpath d='M16 5.5c4.6 6 7.4 9.4 7.4 13.1a7.4 7.4 0 0 1-14.8 0c0-3.7 2.8-7.1 7.4-13.1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23{COULEUR_BLEU[1:]}'/%3E%3Cpath d='M16 5.5c4.6 6 7.4 9.4 7.4 13.1a7.4 7.4 0 0 1-14.8 0c0-3.7 2.8-7.1 7.4-13.1z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>/* Animations seulement si le visiteur ne demande pas moins de mouvement. Sans JavaScript, tout reste visible. */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anime");</script>
@@ -319,7 +330,7 @@ def cartes_services(ids=None):
         if ids and s["id"] not in ids:
             continue
         prix = "Sur devis" if s["prix"] is None else f'À partir de <b>{prix_txt(s["prix"])}</b>'
-        out.append(f"""<li class="carte revele">
+        out.append(f"""<li class="carte">
   <div class="carte-photo">{image(s["photo"], s["alt"], "(min-width:64rem) 30vw, (min-width:40rem) 45vw, 100vw")}<span class="etiquette">{E(s["etiquette"])}</span></div>
   <div class="carte-corps"><h3>{E(s["nom"])}</h3><p>{E(s["court"])}</p><p class="carte-prix">{prix}</p>
   <a class="bouton bouton-bleu" href="{s["page"]}">Voir plus<span class="visuellement-cache"> : {E(s["nom"])}</span></a></div>
@@ -328,9 +339,9 @@ def cartes_services(ids=None):
 
 
 def bloc_urgence(titre="Besoin d'une intervention urgente ?"):
-    return f"""<div class="urgence-bloc revele">
+    return f"""<div class="urgence-bloc">
   <div><span class="trait-jaune" aria-hidden="true"></span><h3>{E(titre)}</h3><p>Fuite, plus d'eau chaude, WC bouché : un plombier décroche jour et nuit, vous donne un prix au téléphone et part avec les pièces. À Metz, il est chez vous en {SITE["confiance"]["delaiMetz"]} environ.</p></div>
-  <div><a class="gros-numero tel" href="{TEL_LIEN}">{TEL}</a><div style="margin-top:1rem">{bouton_appel("Appeler maintenant", pulse=True)}</div></div>
+  <div class="urgence-actions"><a class="gros-numero tel" href="{TEL_LIEN}">{TEL}</a>{bouton_appel("Appeler maintenant")}</div>
 </div>"""
 
 
@@ -356,13 +367,14 @@ def liste_communes():
 def accueil():
     conf = SITE["confiance"]
     real = "".join(f'<li><figure><div class="vue">{image(r["photo"], r["alt"], "(min-width:64rem) 31vw, (min-width:40rem) 46vw, 82vw")}</div><figcaption><b>{E(r["titre"])}</b>{E(r["legende"])}</figcaption></figure></li>' for r in C.REALISATIONS)
-    avis = "".join(f'<li class="revele"><figure><div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>« {E(a["texte"])} »</blockquote><figcaption>{E(a["auteur"])}</figcaption></figure></li>' for a in C.AVIS)
+    avis = "".join(f'<li><figure><div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>« {E(a["texte"])} »</blockquote><figcaption>{E(a["auteur"])}</figcaption></figure></li>' for a in C.AVIS)
     corps = f"""<section class="hero">
   <div class="hero-photo">{image("photo-1676210134188-4c05dd172f89", "Plombier resserrant un siphon sous un évier", "100vw", lazy=False, prioritaire=True)}</div>
   <div class="conteneur">
+    {GOUTTE_SVG}
     <h1>Plombier chauffagiste à Metz, dépannage 24h/24 · 7j/7</h1>
-    <p class="sous-titre">Intervention en 1 h environ à Metz, devis gratuit avant chaque travail, artisan assuré en décennale. Un plombier décroche, vous donne un prix et vient avec les pièces.</p>
-    <div class="actions"><a class="bouton bouton-appel bouton-double pulse" href="{TEL_LIEN}"><span>Appel d'urgence</span><span class="tel">{TEL}</span></a><a class="bouton bouton-blanc" href="#devis">Devis gratuit</a></div>
+    <p class="sous-titre">Intervention en 1 h environ à Metz, devis gratuit avant chaque travail, artisan assuré en décennale.<span class="suite"> Un plombier décroche, vous donne un prix et vient avec les pièces.</span></p>
+    <div class="actions"><a class="bouton bouton-appel bouton-double" href="{TEL_LIEN}"><span>Appel d'urgence</span><span class="tel">{TEL}</span></a><a class="bouton bouton-blanc" href="#devis">Devis gratuit</a></div>
     <ul class="mentions"><li>Devis écrit et gratuit</li><li>Paiement après intervention</li><li>Garantie décennale</li></ul>
   </div>
 </section>
@@ -389,8 +401,8 @@ def accueil():
 
 <section class="section fond-clair" id="a-propos">
   <div class="conteneur apropos">
-    <div class="apropos-photo revele">{image("photo-1676210134050-6f12c6898395", "Plombier posant une plaque de commande de WC suspendu", "(min-width:64rem) 45vw, 100vw")}</div>
-    <div class="apropos-texte revele">
+    <div class="apropos-photo">{image("photo-1676210134050-6f12c6898395", "Plombier posant une plaque de commande de WC suspendu", "(min-width:64rem) 45vw, 100vw")}</div>
+    <div class="apropos-texte">
       <h2>Un artisan de Metz, depuis {SITE["creation"]}</h2>
       <p>{E(C.HISTOIRE)}</p>
       <ul class="engagements">
@@ -416,10 +428,10 @@ def accueil():
   <div class="conteneur">
     <div class="tete-section"><h2 id="t-chiffres">Plomberie Duval en chiffres</h2></div>
     <ul class="chiffres">
-      <li class="revele"><b class="compteur">{SITE["creation"]}</b><span>année de création de l'entreprise</span></li>
-      <li class="revele"><b class="compteur">{SITE["geo"]["rayonKm"]} km</b><span>autour de Metz, jusqu'à Thionville</span></li>
-      <li class="revele"><b class="compteur">{len(SITE["communes"]) + 1}</b><span>communes desservies, Metz comprise, chacune avec son délai</span></li>
-      <li class="revele"><b class="compteur">{conf["garantie"]}</b><span>de garantie décennale sur les installations</span></li>
+      <li><b class="compteur">{SITE["creation"]}</b><span>année de création de l'entreprise</span></li>
+      <li><b class="compteur">{SITE["geo"]["rayonKm"]} km</b><span>autour de Metz, jusqu'à Thionville</span></li>
+      <li><b class="compteur">{len(SITE["communes"]) + 1}</b><span>communes desservies, Metz comprise, chacune avec son délai</span></li>
+      <li><b class="compteur">{conf["garantie"]}</b><span>de garantie décennale sur les installations</span></li>
     </ul>
   </div>
 </section>
@@ -458,7 +470,7 @@ def accueil():
 <section class="section fond-clair" id="contact">
   <div class="conteneur devis-zone">
     {formulaire()}
-    <div><h2>Nous joindre</h2><div style="margin-top:1.5rem">{coordonnees()}</div></div>
+    <div><h2>Nous joindre</h2>{coordonnees()}</div>
   </div>
 </section>"""
     page("index.html", "Plombier chauffagiste à Metz – Dépannage 24h/24 | Duval",
@@ -479,7 +491,7 @@ def tete_page(fil, h1, chapo="", photo=None, alt="", actions=True, extra=""):
 
 def section_devis(choix=None, titre="Demande de devis gratuit"):
     return f"""<section class="section fond-clair" id="contact">
-  <div class="conteneur devis-zone">{formulaire(titre, choix)}<div><h2>Nous joindre</h2><div style="margin-top:1.5rem">{coordonnees()}</div></div></div>
+  <div class="conteneur devis-zone">{formulaire(titre, choix)}<div><h2>Nous joindre</h2>{coordonnees()}</div></div>
 </section>"""
 
 
@@ -512,9 +524,9 @@ def page_service(s):
     <h2>Questions fréquentes</h2>{faq_html(t["faq"])}
   </article>
   <aside class="colonne-cote">
-    <div class="urgence-bloc" style="margin-top:0"><div><span class="trait-jaune" aria-hidden="true"></span><h3>Une urgence ?</h3><p>Un plombier décroche 24h/24.</p></div><div><a class="gros-numero tel" href="{TEL_LIEN}" style="font-size:1.75rem">{TEL}</a></div></div>
-    <nav aria-label="Autres services"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Nos autres services</h2><ul class="liens-voisins">{voisins}</ul></nav>
-    <nav aria-label="Communes"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Où nous intervenons</h2><ul class="liens-voisins">{communes}</ul></nav>
+    <div class="urgence-bloc"><div><span class="trait-jaune" aria-hidden="true"></span><h3>Une urgence ?</h3><p>Un plombier décroche 24h/24.</p></div><div><a class="gros-numero tel" href="{TEL_LIEN}">{TEL}</a></div></div>
+    <nav aria-label="Autres services"><h2>Nos autres services</h2><ul class="liens-voisins">{voisins}</ul></nav>
+    <nav aria-label="Communes"><h2>Où nous intervenons</h2><ul class="liens-voisins">{communes}</ul></nav>
   </aside>
 </div></section>
 {section_devis(s["id"])}"""
@@ -527,11 +539,11 @@ def page_service(s):
 
 def page_zones():
     fil = [("Accueil", "index.html"), ("Zones", "")]
-    cartes = "".join(f'<li class="revele"><a href="{c["page"]}">{E(c["nom"])} <span>{c["cp"]} · {E(c["delai"])}</span></a></li>' for c in SITE["communes"])
+    cartes = "".join(f'<li><a href="{c["page"]}">{E(c["nom"])} <span>{c["cp"]} · {E(c["delai"])}</span></a></li>' for c in SITE["communes"])
     corps = tete_page(fil, "Où intervenons-nous ? Metz et 30 km autour", "Notre atelier est à Metz. Nous intervenons dans toute la ville et dans un rayon de 30 km, de Thionville au nord à Ars-sur-Moselle au sud-ouest.") + f"""
 <section class="section"><div class="conteneur">
   <div class="tete-section"><h2>À Metz, tous les quartiers</h2><p>Centre, Nouvelle Ville, Sablon, Queuleu, Borny, Devant-les-Ponts, Magny, Bellecroix… En urgence, un plombier est chez vous en une heure environ. Le déplacement pour un dépannage est facturé {SITE["deplacement"]["metz"]} €.</p></div>
-  <div class="tete-section" style="margin-top:2.5rem"><h2>Les communes autour de Metz</h2><p>Chaque commune a sa page, avec le délai habituel d'intervention. Déplacement pour un dépannage : {SITE["deplacement"]["zone"]} €. Gratuit pour un devis.</p></div>
+  <div class="tete-section marge-haut"><h2>Les communes autour de Metz</h2><p>Chaque commune a sa page, avec le délai habituel d'intervention. Déplacement pour un dépannage : {SITE["deplacement"]["zone"]} €. Gratuit pour un devis.</p></div>
   <ul class="communes">{cartes}</ul>
   <p class="note-demo">Votre commune n'est pas dans la liste ? Appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a> : on vous dit tout de suite si on peut venir.</p>
   {bloc_urgence()}
@@ -551,12 +563,12 @@ def page_commune(c):
 <section class="section"><div class="conteneur mise-en-page">
   <article class="texte-long">{"".join(f"<p>{E(x)}</p>" for x in t["texte"])}
     <h2>Nos services à {E(c["nom"])}</h2>
-    <ul class="communes" style="margin-top:1.25rem;grid-template-columns:1fr">{serv}</ul>
+    <ul class="communes communes-une">{serv}</ul>
     <div class="encadre"><p><b>Pour un devis</b> (chaudière, salle de bain, réseau d'eau), le déplacement est gratuit. Remplissez le <a href="contact.html#devis">formulaire de devis</a> ou appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a>.</p></div>
   </article>
   <aside class="colonne-cote">
-    <div class="urgence-bloc" style="margin-top:0"><div><span class="trait-jaune" aria-hidden="true"></span><h3>Urgence à {E(c["nom"])} ?</h3><p>Sur place en {E(c["delai"])}, 24h/24.</p></div><div><a class="gros-numero tel" href="{TEL_LIEN}" style="font-size:1.75rem">{TEL}</a></div></div>
-    <nav aria-label="Autres communes"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Communes voisines</h2><ul class="liens-voisins">{autres}<li><a href="zones.html">Toutes les zones</a></li></ul></nav>
+    <div class="urgence-bloc"><div><span class="trait-jaune" aria-hidden="true"></span><h3>Urgence à {E(c["nom"])} ?</h3><p>Sur place en {E(c["delai"])}, 24h/24.</p></div><div><a class="gros-numero tel" href="{TEL_LIEN}">{TEL}</a></div></div>
+    <nav aria-label="Autres communes"><h2>Communes voisines</h2><ul class="liens-voisins">{autres}<li><a href="zones.html">Toutes les zones</a></li></ul></nav>
   </aside>
 </div></section>"""
     page(c["page"], t["title"], t["description"], corps, courant="zones", fil=fil)
@@ -581,11 +593,11 @@ def page_tarifs():
 
 def page_realisations():
     fil = [("Accueil", "index.html"), ("Réalisations", "")]
-    items = "".join(f'<li class="revele"><figure><div class="vue">{image(r["photo"], r["alt"], "(min-width:64rem) 31vw, (min-width:40rem) 46vw, 100vw")}</div><figcaption><b>{E(r["titre"])}</b>{E(r["legende"])}</figcaption></figure></li>' for r in C.REALISATIONS)
+    items = "".join(f'<li><figure><div class="vue">{image(r["photo"], r["alt"], "(min-width:64rem) 31vw, (min-width:40rem) 46vw, 100vw")}</div><figcaption><b>{E(r["titre"])}</b>{E(r["legende"])}</figcaption></figure></li>' for r in C.REALISATIONS)
     corps = tete_page(fil, "Chantiers récents autour de Metz", "Quelques travaux réalisés à Metz et dans les communes voisines, avec la durée du chantier.") + f"""
 <section class="section"><div class="conteneur"><ul class="galerie">{items}</ul>
 <p class="note-demo">Photos d'illustration Unsplash, à remplacer par les vrais chantiers (dossier images/).</p>
-<p style="margin-top:1.5rem">Un projet similaire ? Voyez nos pages <a href="salle-de-bain-metz.html">salle de bain</a> et <a href="chaudiere-metz.html">chaudière</a>, ou <a href="contact.html#devis">demandez un devis</a>.</p></div></section>"""
+<p class="marge-haut">Un projet similaire ? Voyez nos pages <a href="salle-de-bain-metz.html">salle de bain</a> et <a href="chaudiere-metz.html">chaudière</a>, ou <a href="contact.html#devis">demandez un devis</a>.</p></div></section>"""
     page("realisations.html", "Réalisations : chantiers de plomberie à Metz | Duval",
          "Douches de plain-pied, chauffe-eau, radiateurs, réseaux d'eau refaits : quelques chantiers de Plomberie Duval à Metz et alentour.",
          corps, courant="realisations", fil=fil)
@@ -599,14 +611,14 @@ def page_a_propos():
   <div class="apropos-texte"><h2>Qui sommes-nous</h2>{"".join(f"<p>{E(x)}</p>" for x in C.A_PROPOS)}</div>
 </div></section>
 <section class="section fond-clair"><div class="conteneur"><div class="tete-section"><h2>Nos engagements</h2></div>
-  <ul class="engagements" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
-    <li class="revele"><h3>Rapidité</h3><p>À Metz, un plombier est chez vous en une heure environ pour une urgence, de jour comme de nuit.</p></li>
-    <li class="revele"><h3>Devis écrit</h3><p>Pièces, heures, déplacement et TVA sur chaque ligne. Le prix ne change pas sans votre accord.</p></li>
-    <li class="revele"><h3>Travaux garantis</h3><p>Garantie décennale sur les installations, deux ans sur les équipements posés.</p></li>
+  <ul class="engagements engagements-grille">
+    <li><h3>Rapidité</h3><p>À Metz, un plombier est chez vous en une heure environ pour une urgence, de jour comme de nuit.</p></li>
+    <li><h3>Devis écrit</h3><p>Pièces, heures, déplacement et TVA sur chaque ligne. Le prix ne change pas sans votre accord.</p></li>
+    <li><h3>Travaux garantis</h3><p>Garantie décennale sur les installations, deux ans sur les équipements posés.</p></li>
   </ul>
   <p class="note-demo">Entreprise fictive : aucune certification ni distinction n'est revendiquée sur ce site de démonstration.</p></div></section>
 <section class="section fond-marine"><div class="conteneur"><div class="tete-section"><h2>Où nous intervenons</h2><p>Metz et {SITE["geo"]["rayonKm"]} km autour. Retrouvez le délai de chaque commune sur sa page.</p></div>
-  <ul class="communes">{"".join(f'<li><a href="{c["page"]}" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)">{E(c["nom"])} <span style="color:var(--sur-marine)">{E(c["delai"])}</span></a></li>' for c in SITE["communes"])}</ul></div></section>"""
+  <ul class="communes">{"".join(f'<li><a href="{c["page"]}">{E(c["nom"])} <span>{E(c["delai"])}</span></a></li>' for c in SITE["communes"])}</ul></div></section>"""
     page("a-propos.html", f"À propos : artisan plombier à Metz depuis {SITE['creation']} | Duval",
          f"Plomberie Duval, entreprise de plomberie et de chauffage à Metz depuis {SITE['creation']} : la même équipe pour le devis et le chantier, des prix écrits.",
          corps, courant="a-propos", fil=fil)
@@ -650,8 +662,8 @@ def date_fr(iso):
 
 def page_blog():
     fil = [("Accueil", "index.html"), ("Conseils", "")]
-    cartes = "".join(f"""<li class="carte revele"><div class="carte-photo">{image(a["photo"], a["alt"], "(min-width:64rem) 30vw, (min-width:40rem) 45vw, 100vw")}<span class="etiquette">Conseil</span></div>
-  <div class="carte-corps"><h2 style="font-size:1.1875rem">{E(a["h1"])}</h2><p>{E(a["resume"])}</p><p class="carte-prix" style="font-weight:400"><time datetime="{a["date"]}">{date_fr(a["date"])}</time></p><a class="bouton bouton-bleu" href="{a["page"]}">Lire l'article<span class="visuellement-cache"> : {E(a["h1"])}</span></a></div></li>""" for a in C.BLOG)
+    cartes = "".join(f"""<li class="carte"><div class="carte-photo">{image(a["photo"], a["alt"], "(min-width:64rem) 30vw, (min-width:40rem) 45vw, 100vw")}<span class="etiquette">Conseil</span></div>
+  <div class="carte-corps"><h2 class="titre-carte">{E(a["h1"])}</h2><p>{E(a["resume"])}</p><p class="carte-prix carte-date"><time datetime="{a["date"]}">{date_fr(a["date"])}</time></p><a class="bouton bouton-bleu" href="{a["page"]}">Lire l'article<span class="visuellement-cache"> : {E(a["h1"])}</span></a></div></li>""" for a in C.BLOG)
     corps = tete_page(fil, "Conseils de plombier, pour les petits et gros soucis", "Fuite, chaudière, débouchage : ce qu'il faut savoir avant d'appeler, avec des prix indicatifs.", actions=False) + f"""
 <section class="section"><div class="conteneur"><ul class="cartes">{cartes}</ul></div></section>"""
     page("blog.html", "Conseils plomberie et chauffage | Plomberie Duval Metz",
@@ -669,14 +681,14 @@ def page_article(a):
         blocs += [f"<p>{E(p)}</p>" for p in ps]
         if titre == "Les prix indicatifs" and a.get("tableau"):
             lignes = "".join(f'<tr><th scope="row">{E(x)}</th><td>{E(y)}</td></tr>' for x, y in a["tableau"])
-            blocs.append(f'<table class="tableau-prix" style="margin-top:1rem"><thead><tr><th scope="col">Débouchage</th><th scope="col">Prix indicatif TTC</th></tr></thead><tbody>{lignes}</tbody></table>')
+            blocs.append(f'<table class="tableau-prix marge-haut"><thead><tr><th scope="col">Débouchage</th><th scope="col">Prix indicatif TTC</th></tr></thead><tbody>{lignes}</tbody></table>')
     extra = f'<p class="article-meta">Publié le <time datetime="{a["date"]}">{date_fr(a["date"])}</time> par {E(SITE["nom"])}</p>'
     corps = tete_page(fil, a["h1"], photo=a["photo"], alt=a["alt"], actions=False, extra=extra) + f"""
 <section class="section"><div class="conteneur mise-en-page">
   <article class="texte-long">{"".join(blocs)}
     <div class="encadre"><p><b>Besoin d'un plombier ?</b> Voir notre page <a href="{s["page"]}">{E(s["nom"].lower())}</a>, appeler le <a class="tel" href="{TEL_LIEN}">{TEL}</a> ou <a href="contact.html#devis">demander un devis gratuit</a>.</p></div>
   </article>
-  <aside class="colonne-cote"><nav aria-label="Autres articles"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Autres conseils</h2><ul class="liens-voisins">{"".join(f'<li><a href="{b["page"]}">{E(b["h1"])}</a></li>' for b in C.BLOG if b["page"] != a["page"])}</ul></nav></aside>
+  <aside class="colonne-cote"><nav aria-label="Autres articles"><h2>Autres conseils</h2><ul class="liens-voisins">{"".join(f'<li><a href="{b["page"]}">{E(b["h1"])}</a></li>' for b in C.BLOG if b["page"] != a["page"])}</ul></nav></aside>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["description"], "datePublished": a["date"], "dateModified": a["date"],
           "image": unsplash(a["photo"], 1200), "author": {"@type": "Organization", "name": SITE["nom"]}, "publisher": {"@id": BASE + "/#entreprise"}, "mainEntityOfPage": BASE + "/" + a["page"], "inLanguage": "fr-FR"}
