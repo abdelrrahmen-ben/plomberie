@@ -181,7 +181,7 @@ p{text-wrap:pretty}
 .urgence-bloc{display:grid;gap:1.25rem;margin-top:2.5rem;padding:2rem 1.5rem;border-radius:var(--rayon-carte);background:var(--marine);color:var(--sur-marine)}
 .urgence-bloc h3{font-size:1.5rem;color:var(--blanc)}
 .urgence-bloc p{margin-top:.5rem}
-.gros-numero{display:inline-block;font:800 2.25rem/1.1 var(--titre);letter-spacing:-.01em;color:var(--blanc);text-decoration:none;white-space:nowrap}
+.gros-numero{display:inline-flex;align-items:center;min-height:3rem;font:800 2.25rem/1.1 var(--titre);letter-spacing:-.01em;color:var(--blanc);text-decoration:none;white-space:nowrap}
 .urgence-bloc .gros-numero:hover{color:var(--jaune)}
 .urgence-bloc .trait-jaune{display:block;width:3rem;height:3px;margin-bottom:1rem;background:var(--jaune)}
 
@@ -328,7 +328,7 @@ p{text-wrap:pretty}
 .pied h2{margin-bottom:.75rem;font-size:1rem;color:var(--blanc)}
 .pied a{color:var(--blanc);text-decoration:none}
 .pied a:hover{color:var(--jaune);text-decoration:underline}
-.pied nav li a,.pied .liens li a{display:inline-flex;align-items:center;min-height:2.25rem}
+.pied nav li a,.pied .liens li a{display:inline-flex;align-items:center;min-height:2.75rem}
 .pied .logo{color:var(--blanc);margin:0 0 .75rem}
 .pied .logo:hover{color:var(--blanc)}
 .pied .numero-pied{font:800 1.375rem var(--titre)}
@@ -422,3 +422,8 @@ p{text-wrap:pretty}
 .colonne-cote .urgence-bloc{grid-template-columns:1fr;gap:.75rem;padding:1.5rem}
 .coordonnees .horaires dt{margin-top:0;font-weight:600}
 .horaires dd{white-space:nowrap}
+@media (min-width:64rem){
+  .communes a{flex-direction:column;align-items:flex-start;justify-content:center;gap:.15rem}
+}
+.communes a span{white-space:nowrap}
+.colonne-cote .gros-numero{font-size:1.5rem!important;white-space:normal}

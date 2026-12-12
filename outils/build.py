@@ -418,7 +418,7 @@ def accueil():
     <ul class="chiffres">
       <li class="revele"><b class="compteur">{SITE["creation"]}</b><span>année de création de l'entreprise</span></li>
       <li class="revele"><b class="compteur">{SITE["geo"]["rayonKm"]} km</b><span>autour de Metz, jusqu'à Thionville</span></li>
-      <li class="revele"><b class="compteur">{len(SITE["communes"]) + 1} communes</b><span>avec une page et un délai annoncé</span></li>
+      <li class="revele"><b class="compteur">{len(SITE["communes"]) + 1}</b><span>communes desservies, Metz comprise, chacune avec son délai</span></li>
       <li class="revele"><b class="compteur">{conf["garantie"]}</b><span>de garantie décennale sur les installations</span></li>
     </ul>
   </div>
