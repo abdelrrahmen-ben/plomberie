@@ -466,7 +466,242 @@ def accueil():
          corps, courant="accueil", jsonld=[jsonld_faq(C.FAQ_ACCUEIL)], devis_ici=True)
 
 
-ETAPES = [accueil]
+
+# ---------- Pages intérieures ----------
+def tete_page(fil, h1, chapo="", photo=None, alt="", actions=True, extra=""):
+    ph = f'<div class="tete-photo">{image(photo, alt, "100vw", lazy=False, prioritaire=True)}</div>' if photo else ""
+    act = (f'<div class="actions">{bouton_appel()}<a class="bouton bouton-blanc" href="#devis">Devis gratuit</a></div>' if actions == "devis"
+           else f'<div class="actions">{bouton_appel()}</div>' if actions else "")
+    return f"""<section class="tete-page{" avec-photo" if photo else ""}">{ph}
+  <div class="conteneur">{fil_ariane(fil)}<h1>{E(h1)}</h1>{f'<p class="chapo">{E(chapo)}</p>' if chapo else ""}{extra}{act}</div>
+</section>"""
+
+
+def section_devis(choix=None, titre="Demande de devis gratuit"):
+    return f"""<section class="section fond-clair" id="contact">
+  <div class="conteneur devis-zone">{formulaire(titre, choix)}<div><h2>Nous joindre</h2><div style="margin-top:1.5rem">{coordonnees()}</div></div></div>
+</section>"""
+
+
+def page_services():
+    fil = [("Accueil", "index.html"), ("Services", "")]
+    corps = tete_page(fil, "Plomberie, chauffage et salles de bain à Metz", "Du dépannage de nuit à la salle de bain neuve, voici ce que nous faisons, et à partir de quel prix. Chaque service a sa page détaillée.") + f"""
+<section class="section"><div class="conteneur">{cartes_services()}{bloc_urgence()}</div></section>
+<section class="section fond-clair"><div class="conteneur etroit"><div class="tete-section"><h2>Prix de départ</h2><p>Prix TTC, main-d'œuvre comprise. Le montant exact est écrit sur le devis, et vous le signez avant qu'on commence.</p></div>{tableau_prix()}<a class="lien-fort" href="tarifs.html">Conditions et majorations</a></div></section>"""
+    page("services.html", "Services de plomberie et chauffage à Metz | Duval",
+         "Dépannage de fuite, chaudière, entretien, salle de bain, débouchage et recherche de fuite à Metz : nos services et leurs prix de départ TTC.",
+         corps, courant="services", fil=fil)
+
+
+def page_service(s):
+    t = C.SERVICES[s["id"]]
+    fil = [("Accueil", "index.html"), ("Services", "services.html"), (s["nom"], "")]
+    etapes = "".join(f"<li><b>{E(a)}</b> : {E(b)}</li>" for a, b in t["etapes"])
+    voisins = "".join(f'<li><a href="{v["page"]}">{E(v["nom"])}</a></li>' for v in SITE["services"] if v["id"] != s["id"])
+    communes = "".join(f'<li><a href="{c["page"]}">Plombier à {E(c["nom"])}</a></li>' for c in SITE["communes"])
+    d = SITE["deplacement"]
+    prix = f'<p class="prix-depart">{E(apartir(s["prix"]))}{" TTC" if s["prix"] else ""}</p>'
+    corps = tete_page(fil, t["h1"], t["chapo"], s["photo"], s["alt"], actions="devis") + f"""
+<section class="section"><div class="conteneur mise-en-page">
+  <article class="texte-long">
+    <h2>Le problème</h2>{"".join(f"<p>{E(x)}</p>" for x in t["probleme"])}
+    <h2>Notre solution</h2>{"".join(f"<p>{E(x)}</p>" for x in t["solution"])}
+    <h2>Comment se passe l'intervention</h2><ol class="etapes">{etapes}</ol>
+    <h2>Durée</h2><p>{E(t["duree"])}</p>
+    <h2>Prix</h2><div class="encadre">{prix}<p>Main-d'œuvre comprise, TVA comprise. Déplacement pour un dépannage : {d["metz"]} € à Metz, {d["zone"]} € jusqu'à {SITE["geo"]["rayonKm"]} km ; gratuit pour un devis. Paiement après intervention.</p></div>
+    <h2>Questions fréquentes</h2>{faq_html(t["faq"])}
+  </article>
+  <aside class="colonne-cote">
+    <div class="urgence-bloc" style="margin-top:0"><div><span class="trait-jaune" aria-hidden="true"></span><h3>Une urgence ?</h3><p>Un plombier décroche 24h/24.</p></div><div><a class="gros-numero tel" href="{TEL_LIEN}" style="font-size:1.75rem">{TEL}</a></div></div>
+    <nav aria-label="Autres services"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Nos autres services</h2><ul class="liens-voisins">{voisins}</ul></nav>
+    <nav aria-label="Communes"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Où nous intervenons</h2><ul class="liens-voisins">{communes}</ul></nav>
+  </aside>
+</div></section>
+{section_devis(s["id"])}"""
+    ld_service = {"@context": "https://schema.org", "@type": "Service", "name": s["nom"], "serviceType": s["nom"], "description": t["description"],
+                  "provider": {"@id": BASE + "/#entreprise"}, "areaServed": [{"@type": "City", "name": "Metz"}] + [{"@type": "City", "name": c["nom"]} for c in SITE["communes"]], "url": BASE + "/" + s["page"]}
+    if s["prix"]:
+        ld_service["offers"] = {"@type": "Offer", "priceCurrency": "EUR", "price": str(s["prix"]), "priceSpecification": {"@type": "PriceSpecification", "minPrice": s["prix"], "priceCurrency": "EUR", "valueAddedTaxIncluded": True}}
+    page(s["page"], t["title"], t["description"], corps, courant="services", fil=fil, jsonld=[ld_service, jsonld_faq(t["faq"])], devis_ici=True, og_image=s["photo"])
+
+
+def page_zones():
+    fil = [("Accueil", "index.html"), ("Zones", "")]
+    cartes = "".join(f'<li class="revele"><a href="{c["page"]}">{E(c["nom"])} <span>{c["cp"]} · {E(c["delai"])}</span></a></li>' for c in SITE["communes"])
+    corps = tete_page(fil, "Où intervenons-nous ? Metz et 30 km autour", "Notre atelier est à Metz. Nous intervenons dans toute la ville et dans un rayon de 30 km, de Thionville au nord à Ars-sur-Moselle au sud-ouest.") + f"""
+<section class="section"><div class="conteneur">
+  <div class="tete-section"><h2>À Metz, tous les quartiers</h2><p>Centre, Nouvelle Ville, Sablon, Queuleu, Borny, Devant-les-Ponts, Magny, Bellecroix… En urgence, un plombier est chez vous en une heure environ. Le déplacement pour un dépannage est facturé {SITE["deplacement"]["metz"]} €.</p></div>
+  <div class="tete-section" style="margin-top:2.5rem"><h2>Les communes autour de Metz</h2><p>Chaque commune a sa page, avec le délai habituel d'intervention. Déplacement pour un dépannage : {SITE["deplacement"]["zone"]} €. Gratuit pour un devis.</p></div>
+  <ul class="communes">{cartes}</ul>
+  <p class="note-demo">Votre commune n'est pas dans la liste ? Appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a> : on vous dit tout de suite si on peut venir.</p>
+  {bloc_urgence()}
+</div></section>"""
+    page("zones.html", "Zones d'intervention autour de Metz | Plomberie Duval",
+         "Plombier à Metz et dans 30 km autour : Montigny-lès-Metz, Woippy, Marly, Longeville, Ars-sur-Moselle, Maizières, Hagondange, Thionville.",
+         corps, courant="zones", fil=fil)
+
+
+def page_commune(c):
+    t = C.COMMUNES[c["page"]]
+    fil = [("Accueil", "index.html"), ("Zones", "zones.html"), (c["nom"], "")]
+    serv = "".join(f'<li><a href="{s["page"]}">{E(s["nom"])} <span>{E(apartir(s["prix"]))}</span></a></li>' for s in SITE["services"])
+    autres = "".join(f'<li><a href="{x["page"]}">Plombier à {E(x["nom"])}</a></li>' for x in SITE["communes"] if x["page"] != c["page"])
+    extra = f'<p class="chapo">Code postal {c["cp"]} · délai d\'intervention en urgence : {E(c["delai"])} · déplacement dépannage {SITE["deplacement"]["zone"]} €</p>'
+    corps = tete_page(fil, t["h1"], extra=extra, actions=True) + f"""
+<section class="section"><div class="conteneur mise-en-page">
+  <article class="texte-long">{"".join(f"<p>{E(x)}</p>" for x in t["texte"])}
+    <h2>Nos services à {E(c["nom"])}</h2>
+    <ul class="communes" style="margin-top:1.25rem;grid-template-columns:1fr">{serv}</ul>
+    <div class="encadre"><p><b>Pour un devis</b> (chaudière, salle de bain, réseau d'eau), le déplacement est gratuit. Remplissez le <a href="contact.html#devis">formulaire de devis</a> ou appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a>.</p></div>
+  </article>
+  <aside class="colonne-cote">
+    <div class="urgence-bloc" style="margin-top:0"><div><span class="trait-jaune" aria-hidden="true"></span><h3>Urgence à {E(c["nom"])} ?</h3><p>Sur place en {E(c["delai"])}, 24h/24.</p></div><div><a class="gros-numero tel" href="{TEL_LIEN}" style="font-size:1.75rem">{TEL}</a></div></div>
+    <nav aria-label="Autres communes"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Communes voisines</h2><ul class="liens-voisins">{autres}<li><a href="zones.html">Toutes les zones</a></li></ul></nav>
+  </aside>
+</div></section>"""
+    page(c["page"], t["title"], t["description"], corps, courant="zones", fil=fil)
+
+
+def page_tarifs():
+    fil = [("Accueil", "index.html"), ("Tarifs", "")]
+    d = SITE["deplacement"]
+    corps = tete_page(fil, "Nos prix, annoncés avant chaque intervention", "Des prix de départ TTC, main-d'œuvre comprise. Pour un dépannage, le prix est annoncé avant de commencer ; pour un chantier, il est écrit sur le devis.") + f"""
+<section class="section"><div class="conteneur etroit">{tableau_prix()}</div></section>
+<section class="section fond-clair"><div class="conteneur texte-long">
+  <h2>Ce qui est compris, et ce qui ne l'est pas</h2>
+  <ul><li>La main-d'œuvre et la TVA sont comprises dans les prix de départ.</li><li>Le déplacement pour un dépannage est facturé à part : {d["metz"]} € à Metz, {d["zone"]} € jusqu'à {SITE["geo"]["rayonKm"]} km.</li><li>Le déplacement pour établir un devis est gratuit.</li><li>Les pièces au-delà des petites fournitures courantes sont annoncées avant d'être posées.</li></ul>
+  <h2>Nuits, week-ends et jours fériés</h2><p>Nous prenons les urgences 24h/24 et 7j/7. En dehors des horaires du bureau, la main-d'œuvre est majorée de 50 %. La majoration est annoncée au téléphone, avant le départ du plombier : vous décidez en connaissance de cause.</p>
+  <h2>Paiement</h2><p>Dépannage : paiement après intervention, par carte bancaire, virement, chèque ou espèces. Chantier : 30 % à la commande et le solde à la réception des travaux. Le détail figure dans nos <a href="cgv.html">conditions générales de vente</a>.</p>
+  <p>Pour un prix adapté à votre situation, <a href="contact.html#devis">demandez un devis gratuit</a> ou consultez la page de chaque <a href="services.html">service</a>.</p>
+</div></section>"""
+    page("tarifs.html", "Tarifs plombier à Metz, prix TTC annoncés | Duval",
+         "Tarifs de Plomberie Duval à Metz : prix de départ TTC des dépannages et travaux, déplacement, majorations, paiement après intervention.",
+         corps, courant="tarifs", fil=fil)
+
+
+def page_realisations():
+    fil = [("Accueil", "index.html"), ("Réalisations", "")]
+    items = "".join(f'<li class="revele"><figure><div class="vue">{image(r["photo"], r["alt"], "(min-width:64rem) 31vw, (min-width:40rem) 46vw, 100vw")}</div><figcaption><b>{E(r["titre"])}</b>{E(r["legende"])}</figcaption></figure></li>' for r in C.REALISATIONS)
+    corps = tete_page(fil, "Chantiers récents autour de Metz", "Quelques travaux réalisés à Metz et dans les communes voisines, avec la durée du chantier.") + f"""
+<section class="section"><div class="conteneur"><ul class="galerie">{items}</ul>
+<p class="note-demo">Photos d'illustration Unsplash, à remplacer par les vrais chantiers (dossier images/).</p>
+<p style="margin-top:1.5rem">Un projet similaire ? Voyez nos pages <a href="salle-de-bain-metz.html">salle de bain</a> et <a href="chaudiere-metz.html">chaudière</a>, ou <a href="contact.html#devis">demandez un devis</a>.</p></div></section>"""
+    page("realisations.html", "Réalisations : chantiers de plomberie à Metz | Duval",
+         "Douches de plain-pied, chauffe-eau, radiateurs, réseaux d'eau refaits : quelques chantiers de Plomberie Duval à Metz et alentour.",
+         corps, courant="realisations", fil=fil)
+
+
+def page_a_propos():
+    fil = [("Accueil", "index.html"), ("À propos", "")]
+    corps = tete_page(fil, f"Une entreprise de plomberie de Metz, depuis {SITE['creation']}", "Une petite équipe, un atelier en ville, et des prix écrits avant de commencer.") + f"""
+<section class="section"><div class="conteneur apropos">
+  <div class="apropos-photo">{image("photo-1676210134188-4c05dd172f89", "Plombier resserrant un siphon sous un évier", "(min-width:64rem) 45vw, 100vw")}</div>
+  <div class="apropos-texte"><h2>Qui sommes-nous</h2>{"".join(f"<p>{E(x)}</p>" for x in C.A_PROPOS)}</div>
+</div></section>
+<section class="section fond-clair"><div class="conteneur"><div class="tete-section"><h2>Nos engagements</h2></div>
+  <ul class="engagements" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
+    <li class="revele"><h3>Rapidité</h3><p>À Metz, un plombier est chez vous en une heure environ pour une urgence, de jour comme de nuit.</p></li>
+    <li class="revele"><h3>Devis écrit</h3><p>Pièces, heures, déplacement et TVA sur chaque ligne. Le prix ne change pas sans votre accord.</p></li>
+    <li class="revele"><h3>Travaux garantis</h3><p>Garantie décennale sur les installations, deux ans sur les équipements posés.</p></li>
+  </ul>
+  <p class="note-demo">Entreprise fictive : aucune certification ni distinction n'est revendiquée sur ce site de démonstration.</p></div></section>
+<section class="section fond-marine"><div class="conteneur"><div class="tete-section"><h2>Où nous intervenons</h2><p>Metz et {SITE["geo"]["rayonKm"]} km autour. Retrouvez le délai de chaque commune sur sa page.</p></div>
+  <ul class="communes">{"".join(f'<li><a href="{c["page"]}" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)">{E(c["nom"])} <span style="color:var(--sur-marine)">{E(c["delai"])}</span></a></li>' for c in SITE["communes"])}</ul></div></section>"""
+    page("a-propos.html", f"À propos : artisan plombier à Metz depuis {SITE['creation']} | Duval",
+         f"Plomberie Duval, entreprise de plomberie et de chauffage à Metz depuis {SITE['creation']} : la même équipe pour le devis et le chantier, des prix écrits.",
+         corps, courant="a-propos", fil=fil)
+
+
+def page_contact():
+    fil = [("Accueil", "index.html"), ("Contact", "")]
+    corps = tete_page(fil, "Contact et demande de devis gratuit", "Le plus rapide : appelez, 24h/24. Sinon, laissez vos coordonnées, on vous rappelle dans les deux heures ouvrées.") + section_devis()
+    page("contact.html", "Contact et devis gratuit, plombier à Metz | Duval",
+         f"Contactez Plomberie Duval à Metz : {TEL}, 24h/24. Formulaire de devis gratuit, horaires, adresse et WhatsApp.",
+         corps, courant="contact", fil=fil, devis_ici=True)
+
+
+def page_mentions():
+    fil = [("Accueil", "index.html"), ("Mentions légales", "")]
+    sec = "".join(f"<h2>{E(t)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for t, ps in C.MENTIONS)
+    conf = "".join(f"<p>{E(p)}</p>" for p in C.CONFIDENTIALITE)
+    corps = tete_page(fil, "Mentions légales et confidentialité", actions=False) + f"""
+<section class="section"><div class="conteneur texte-long">{sec}<h2 id="confidentialite">Politique de confidentialité</h2>{conf}
+<p>Voir aussi nos <a href="cgv.html">conditions générales de vente</a> et la page <a href="contact.html">contact</a>.</p></div></section>"""
+    page("mentions-legales.html", "Mentions légales et confidentialité | Plomberie Duval",
+         "Mentions légales du site Plomberie Duval (démonstration), hébergeur, données du formulaire de devis, absence de cookies et vos droits.",
+         corps, fil=fil)
+
+
+def page_cgv():
+    fil = [("Accueil", "index.html"), ("Conditions générales de vente", "")]
+    sec = "".join(f"<h2>{E(t)}</h2><p>{E(p)}</p>" for t, p in C.CGV)
+    corps = tete_page(fil, "Conditions générales de vente", "Devis, prix, paiement, rétractation et garanties : les règles qui s'appliquent à nos interventions.", actions=False) + f"""
+<section class="section"><div class="conteneur texte-long">{sec}<p>Questions ? Consultez nos <a href="tarifs.html">tarifs</a> ou <a href="contact.html">contactez-nous</a>.</p></div></section>"""
+    page("cgv.html", "Conditions générales de vente | Plomberie Duval",
+         "Conditions générales de vente de Plomberie Duval : devis gratuit, prix TTC, majorations, paiement après intervention, rétractation, garanties.",
+         corps, fil=fil)
+
+
+def date_fr(iso):
+    mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    a, m, j = map(int, iso.split("-"))
+    return f"{j} {mois[m - 1]} {a}"
+
+
+def page_blog():
+    fil = [("Accueil", "index.html"), ("Conseils", "")]
+    cartes = "".join(f"""<li class="carte revele"><div class="carte-photo">{image(a["photo"], a["alt"], "(min-width:64rem) 30vw, (min-width:40rem) 45vw, 100vw")}<span class="etiquette">Conseil</span></div>
+  <div class="carte-corps"><h2 style="font-size:1.1875rem">{E(a["h1"])}</h2><p>{E(a["resume"])}</p><p class="carte-prix" style="font-weight:400"><time datetime="{a["date"]}">{date_fr(a["date"])}</time></p><a class="bouton bouton-bleu" href="{a["page"]}">Lire l'article<span class="visuellement-cache"> : {E(a["h1"])}</span></a></div></li>""" for a in C.BLOG)
+    corps = tete_page(fil, "Conseils de plombier, pour les petits et gros soucis", "Fuite, chaudière, débouchage : ce qu'il faut savoir avant d'appeler, avec des prix indicatifs.", actions=False) + f"""
+<section class="section"><div class="conteneur"><ul class="cartes">{cartes}</ul></div></section>"""
+    page("blog.html", "Conseils plomberie et chauffage | Plomberie Duval Metz",
+         "Conseils de plombier : que faire en cas de fuite d'eau, quand changer sa chaudière, combien coûte un débouchage. Prix indicatifs.",
+         corps, courant="blog", fil=fil)
+
+
+def page_article(a):
+    fil = [("Accueil", "index.html"), ("Conseils", "blog.html"), (a["h1"], "")]
+    s = service(a["service"])
+    blocs = []
+    for titre, ps in a["sections"]:
+        if titre:
+            blocs.append(f"<h2>{E(titre)}</h2>")
+        blocs += [f"<p>{E(p)}</p>" for p in ps]
+        if titre == "Les prix indicatifs" and a.get("tableau"):
+            lignes = "".join(f'<tr><th scope="row">{E(x)}</th><td>{E(y)}</td></tr>' for x, y in a["tableau"])
+            blocs.append(f'<table class="tableau-prix" style="margin-top:1rem"><thead><tr><th scope="col">Débouchage</th><th scope="col">Prix indicatif TTC</th></tr></thead><tbody>{lignes}</tbody></table>')
+    extra = f'<p class="article-meta">Publié le <time datetime="{a["date"]}">{date_fr(a["date"])}</time> par {E(SITE["nom"])}</p>'
+    corps = tete_page(fil, a["h1"], photo=a["photo"], alt=a["alt"], actions=False, extra=extra) + f"""
+<section class="section"><div class="conteneur mise-en-page">
+  <article class="texte-long">{"".join(blocs)}
+    <div class="encadre"><p><b>Besoin d'un plombier ?</b> Voir notre page <a href="{s["page"]}">{E(s["nom"].lower())}</a>, appeler le <a class="tel" href="{TEL_LIEN}">{TEL}</a> ou <a href="contact.html#devis">demander un devis gratuit</a>.</p></div>
+  </article>
+  <aside class="colonne-cote"><nav aria-label="Autres articles"><h2 style="font-size:1.25rem;margin-bottom:.75rem">Autres conseils</h2><ul class="liens-voisins">{"".join(f'<li><a href="{b["page"]}">{E(b["h1"])}</a></li>' for b in C.BLOG if b["page"] != a["page"])}</ul></nav></aside>
+</div></section>"""
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["description"], "datePublished": a["date"], "dateModified": a["date"],
+          "image": unsplash(a["photo"], 1200), "author": {"@type": "Organization", "name": SITE["nom"]}, "publisher": {"@id": BASE + "/#entreprise"}, "mainEntityOfPage": BASE + "/" + a["page"], "inLanguage": "fr-FR"}
+    page(a["page"], a["title"], a["description"], corps, courant="blog", fil=fil, jsonld=[ld], og_image=a["photo"])
+
+
+def toutes_les_pages():
+    page_services()
+    for s_ in SITE["services"]:
+        page_service(s_)
+    page_zones()
+    for c in SITE["communes"]:
+        page_commune(c)
+    page_tarifs()
+    page_realisations()
+    page_a_propos()
+    page_contact()
+    page_mentions()
+    page_cgv()
+    page_blog()
+    for a in C.BLOG:
+        page_article(a)
+
+
+ETAPES = [accueil, toutes_les_pages]
 
 if __name__ == "__main__":
     for f in ETAPES:

@@ -417,3 +417,8 @@ p{text-wrap:pretty}
   .carte:hover,.carte:hover .carte-photo img{transform:none}
 }
 @media print{.bandeau-haut,.entete,.barre-bas,.pastille-appel,.retour-haut,.panneau,.panneau-devis{display:none!important}body{padding:0}}
+
+/* ---------- Ajustements ---------- */
+.colonne-cote .urgence-bloc{grid-template-columns:1fr;gap:.75rem;padding:1.5rem}
+.coordonnees .horaires dt{margin-top:0;font-weight:600}
+.horaires dd{white-space:nowrap}
