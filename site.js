@@ -59,6 +59,8 @@ const SITE = /*SITE-DEBUT*/{
   "formulaire": {
     // Adresse d'un service de formulaire (Formspree, Web3Forms…) à brancher plus tard. Vide : rien n'est envoyé.
     // Ne jamais mettre de clé secrète ici : ce fichier est public.
+    // En le branchant, ajouter son domaine à « connect-src » dans vercel.json, sinon la CSP bloque l'envoi.
+    // Choisir de préférence un service hébergé dans l'UE et compléter la politique de confidentialité.
     "endpoint": "",
     "delaiMinimumMs": 3000
   }
@@ -522,8 +524,7 @@ function formulaire() {
       },
       intervention: (c) => c.value ? "" : "Choisissez le type d'intervention dans la liste.",
       cp: (c) => /^\d{5}$/.test(c.value.trim()) ? "" : "Indiquez un code postal à 5 chiffres, par exemple 57000.",
-      email: (c) => !c.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim()) ? "" : "Cette adresse semble incomplète, par exemple prenom@exemple.fr. Vous pouvez aussi laisser ce champ vide.",
-      consentement: (c) => c.checked ? "" : "Cochez cette case pour qu'on ait le droit de vous recontacter."
+      email: (c) => !c.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim()) ? "" : "Cette adresse semble incomplète, par exemple prenom@exemple.fr. Vous pouvez aussi laisser ce champ vide."
     };
     const message = form.querySelector(".form-message");
     const envoi = form.querySelector('button[type="submit"]');
@@ -535,7 +536,7 @@ function formulaire() {
     }
     // une fois l'erreur affichée, elle disparaît dès que le champ est corrigé
     Object.keys(regles).forEach((nom) => {
-      champ(nom).addEventListener(nom === "consentement" || nom === "intervention" ? "change" : "input", () => {
+      champ(nom).addEventListener(nom === "intervention" ? "change" : "input", () => {
         if (champ(nom).hasAttribute("aria-invalid")) verifier(nom);
       });
     });
@@ -566,7 +567,7 @@ function formulaire() {
       }
       const confirmation = form.parentElement.querySelector(".confirmation");
       const v = (n) => champ(n).value.trim();
-      const demande = { nom: v("nom"), telephone: v("telephone"), email: v("email"), intervention: v("intervention"), codePostal: v("cp"), message: v("message"), consentement: true, page: location.pathname, date: new Date().toISOString() };
+      const demande = { nom: v("nom"), telephone: v("telephone"), email: v("email"), intervention: v("intervention"), codePostal: v("cp"), message: v("message"), page: location.pathname, date: new Date().toISOString() };
       envoi.disabled = true; envoi.lastChild.textContent = "Envoi en cours…";
       try {
         // champ piège rempli : c'est un robot, on fait comme si de rien n'était, sans rien envoyer

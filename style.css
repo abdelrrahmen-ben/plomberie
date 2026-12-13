@@ -3,6 +3,10 @@
    Pensée d'abord pour le téléphone (360 à 430 px), élargie à 40rem (tablette), 64rem et 75rem (ordinateur).
    RÉGLAGES : toutes les couleurs, polices, tailles de texte, rayons et ombres sont dans :root, ici.
    Nulle part ailleurs dans ce fichier. Les blocs @media ne font que changer ces variables ou la mise en page. */
+/* Polices hébergées sur le site (licence SIL OFL), jeu de caractères latin : aucune requête vers Google */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(polices/barlow-400.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(polices/barlow-600.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(polices/barlow-semi-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   /* ===== Couleurs (maquette V2). Contrastes AA vérifiés sur chaque couple texte/fond utilisé. ===== */
   --marine:#14284B;        /* en-tête, bandeaux, bloc d'urgence, pied de page ; texte blanc : 14,6 */
@@ -286,6 +290,8 @@ p{text-wrap:pretty}
 .tableau-prix tbody th a{display:inline-flex;align-items:center;min-height:var(--cible);margin-block:-.85rem;color:var(--marine);font-weight:var(--graisse-forte);text-decoration:none}
 .tableau-prix td{white-space:nowrap;font:var(--graisse-titre) var(--t-grand)/1.2 var(--police-titre);color:var(--marine);text-align:right}
 .mention-prix{margin-top:1rem;color:var(--doux);font-size:var(--t-petit)}
+.mention-form{color:var(--doux);font-size:var(--t-petit);line-height:1.5}
+.aide{margin-top:.4rem;color:var(--doux);font-size:var(--t-petit)}
 
 /* ---------- Défilement horizontal (réalisations, et sur téléphone : services, avis, galerie) ---------- */
 .carrousel-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2rem}
@@ -504,7 +510,7 @@ p{text-wrap:pretty}
   .galerie{grid-template-columns:1fr 1fr}
   .avis{grid-template-columns:1fr 1fr}
   .champs{grid-template-columns:1fr 1fr}
-  .champ.large{grid-column:1/-1}
+  .champ.large,.mention-form{grid-column:1/-1}
   .chiffres{grid-template-columns:repeat(4,1fr)}
   .indicateur,.piste + .indicateur{display:none}
   .tableau-prix thead tr{position:static;width:auto;height:auto;overflow:visible;clip:auto}

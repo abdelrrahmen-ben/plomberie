@@ -48,7 +48,7 @@ SERVICES = {
         ],
         "etapes": [
             ("Appel", "description de la fuite, coupure de l'eau, prix du déplacement annoncé."),
-            ("Diagnostic", "recherche de l'origine, prix de la réparation annoncé avant de commencer."),
+            ("Diagnostic", "recherche de l'origine, devis écrit et détaillé de la réparation avant de commencer."),
             ("Réparation", "remplacement de la pièce, remise en eau et contrôle."),
             ("Facture", "détaillée, réglée sur place après intervention."),
         ],
@@ -285,25 +285,45 @@ A_PROPOS = [
 
 # ---------- Mentions légales et confidentialité ----------
 MENTIONS = [
-    ("Éditeur", ["Plomberie Duval, entreprise individuelle, 12 rue de l'Exemple, 57000 Metz. SIRET 123 456 789 00012 (fictif). Responsable de la publication : M. Duval. Site de démonstration : l'entreprise est fictive."]),
-    ("Hébergeur", ["Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis. À vérifier et compléter à la mise en ligne définitive."]),
-    ("Assurance et médiation", ["Assurance décennale et médiateur de la consommation : références à compléter à la mise en ligne. Aucune assurance n'est mentionnée ici tant qu'elle n'est pas réelle."]),
+    ("Éditeur", ["Plomberie Duval, entreprise individuelle, 12 rue de l'Exemple, 57000 Metz. Téléphone : 03 87 00 00 00. E-mail : contact@plomberie-duval.example. SIRET 123 456 789 00012 (fictif). Immatriculation au registre national des entreprises (RNE) et numéro de TVA intracommunautaire : [À COMPLÉTER]. Responsable de la publication : [À COMPLÉTER : prénom et nom]. Site de démonstration : l'entreprise est fictive."]),
+    ("Hébergeur", ["Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis. Téléphone : [À COMPLÉTER : à reprendre sur la page légale de Vercel]."]),
+    ("Assurance et médiation", ["Assurance décennale : [À COMPLÉTER : nom et coordonnées de l'assureur, zone géographique couverte]. Médiateur de la consommation : [À COMPLÉTER : nom, adresse postale et site internet]. Aucune assurance ni aucun médiateur n'est cité ici tant qu'il n'est pas réel."]),
+    ("Photos et polices", ["Photos d'illustration : Unsplash (licence Unsplash). Polices Barlow et Barlow Semi Condensed : licence SIL Open Font License. Toutes sont servies depuis ce site."]),
+    ("Données personnelles", ["Voir la politique de confidentialité."]),
 ]
+
+# ---------- Politique de confidentialité (page confidentialite.html) ----------
+# Décrit le site tel qu'il est : aucun cookie, polices et photos servies par le site, formulaire de devis.
 CONFIDENTIALITE = [
-    "Le formulaire de devis demande votre nom, votre téléphone, votre code postal, le type d'intervention et, si vous le souhaitez, votre e-mail et un message. Ces informations servent uniquement à vous recontacter au sujet de votre demande. Elles ne sont ni vendues ni transmises, et sont effacées au bout de 12 mois si aucun chantier ne suit.",
-    "Pour les consulter, les corriger ou les faire supprimer, écrivez à contact@plomberie-duval.example. Vous pouvez aussi saisir la CNIL (cnil.fr).",
-    "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices de caractères sont chargées depuis Google Fonts et les photos depuis Unsplash : ces services reçoivent votre adresse IP au chargement des pages, comme tout serveur web.",
+    ("Responsable du traitement", ["Plomberie Duval, 12 rue de l'Exemple, 57000 Metz, contact@plomberie-duval.example. Site de démonstration : l'entreprise est fictive."]),
+    ("Données du formulaire de devis", [
+        "Nous recevons votre nom, votre téléphone, votre code postal et le type d'intervention, et, si vous les donnez, votre e-mail et la description de votre demande. N'y indiquez pas d'informations sur votre santé.",
+        "Finalité : vous rappeler et établir le devis que vous demandez. Base légale : les mesures précontractuelles prises à votre demande (article 6.1.b du RGPD). Aucune case à cocher n'est donc nécessaire, et vos données ne servent à aucune prospection.",
+        "Durée : 12 mois après notre dernier échange si aucun chantier ne suit. Si un chantier suit, pendant la durée du contrat, puis le devis et la facture sont archivés 10 ans, comme l'exige la loi comptable.",
+        "Destinataires : Plomberie Duval uniquement. Le formulaire transite par un service d'envoi de formulaires : [À COMPLÉTER : nom, pays d'hébergement et contrat de sous-traitance]. Vos données ne sont ni vendues ni louées."]),
+    ("Hébergement et journaux techniques", ["Le site est hébergé par Vercel Inc. (États-Unis). Comme tout hébergeur, Vercel enregistre l'adresse IP et le navigateur des visiteurs dans des journaux techniques, pour faire fonctionner et protéger le site. Base légale : notre intérêt légitime à assurer la sécurité du site. Ce transfert hors de l'Union européenne s'appuie sur les garanties prévues par le RGPD : Data Privacy Framework (cadre UE–États-Unis) ou clauses contractuelles types de la Commission européenne [À VÉRIFIER dans le contrat de Vercel]."]),
+    ("Cookies et ressources tierces", ["Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni aucun traceur : aucun bandeau de consentement n'est donc nécessaire. Les polices et les photos sont servies par le site lui-même : aucune autre entreprise ne reçoit votre adresse IP quand vous lisez nos pages.",
+        "Le bouton WhatsApp et les liens d'appel n'envoient rien avant que vous cliquiez. Si vous nous écrivez sur WhatsApp, le service est fourni par WhatsApp (groupe Meta), selon sa propre politique de confidentialité."]),
+    ("Vos droits", ["Vous pouvez accéder à vos données, les corriger, les faire effacer, en limiter l'usage, vous opposer à leur traitement et en demander une copie. Écrivez à contact@plomberie-duval.example : nous répondons sous un mois. Si la réponse ne vous satisfait pas, vous pouvez saisir la CNIL (cnil.fr, 3 place de Fontenoy, 75007 Paris)."]),
+    ("Sécurité", ["Le site est servi uniquement en HTTPS, avec des en-têtes de sécurité qui limitent les scripts autorisés. En cas de fuite de données, nous prévenons la CNIL sous 72 heures et, si le risque est élevé, les personnes concernées."]),
+    ("Mise à jour", ["Politique mise à jour le 13 décembre 2026."]),
 ]
 
 # ---------- CGV ----------
 CGV = [
-    ("Objet", "Les présentes conditions s'appliquent aux prestations de plomberie et de chauffage réalisées par Plomberie Duval chez les particuliers. Site de démonstration : ces conditions sont un modèle à faire relire avant tout usage réel."),
-    ("Devis", "Tout chantier fait l'objet d'un devis écrit et gratuit, valable trois mois. Les travaux commencent après signature. Pour un dépannage, le prix est annoncé oralement avant l'intervention et confirmé sur la facture."),
-    ("Prix", "Les prix sont exprimés en euros toutes taxes comprises. Le déplacement pour un dépannage est facturé 39 € à Metz et 55 € jusqu'à 30 km. Les interventions de nuit, le week-end et les jours fériés sont majorées de 50 % sur la main-d'œuvre ; la majoration est annoncée avant le départ."),
+    ("Objet", "Les présentes conditions s'appliquent aux prestations de plomberie et de chauffage réalisées par Plomberie Duval chez les particuliers. Site de démonstration : ces conditions sont un modèle à faire relire par un professionnel du droit avant tout usage réel."),
+    ("Devis", ["Aucune intervention ne commence sans devis écrit et détaillé, y compris en urgence : pour un dépannage, le plombier établit le devis sur place et vous le signez avant qu'il commence. Le devis indique le prix de chaque prestation, des pièces et du déplacement, toutes taxes comprises.",
+               "Le devis est gratuit. Pour un chantier, il est valable trois mois et les travaux commencent après sa signature."]),
+    ("Prix", "Les prix sont exprimés en euros toutes taxes comprises. Taux horaire de main-d'œuvre : [À COMPLÉTER] € TTC. Le déplacement pour un dépannage est facturé 39 € à Metz et 55 € jusqu'à 30 km ; le déplacement pour un devis est gratuit. Les interventions de nuit, le week-end et les jours fériés sont majorées de 50 % sur la main-d'œuvre ; la majoration est annoncée avant le départ et figure sur le devis."),
+    ("Délais", "Dépannage : intervention dans la journée à Metz, en général sous une heure, selon la disponibilité de l'équipe. Chantier : la date de début et la durée des travaux sont écrites sur le devis."),
     ("Paiement", "Dépannage : paiement à la fin de l'intervention, par carte bancaire, virement, chèque ou espèces. Chantier : acompte de 30 % à la commande, solde à la réception des travaux."),
-    ("Droit de rétractation", "Pour un contrat signé à votre domicile, vous disposez de 14 jours pour vous rétracter, sauf si vous avez demandé expressément une intervention d'urgence pour des réparations, conformément au Code de la consommation."),
-    ("Garanties", "Les installations bénéficient de la garantie décennale de l'entreprise pour les travaux qui y sont soumis et de la garantie de parfait achèvement d'un an ; les équipements posés sont couverts par la garantie du fabricant. Les références de l'assurance seront indiquées sur les devis."),
-    ("Litiges", "En cas de désaccord, contactez-nous d'abord pour trouver une solution. À défaut, vous pouvez recourir gratuitement à un médiateur de la consommation, dont les coordonnées seront indiquées ici et sur les devis."),
+    ("Droit de rétractation", ["Pour un contrat signé à votre domicile, vous disposez de 14 jours à compter de la signature pour vous rétracter, sans avoir à vous justifier, en nous envoyant le formulaire ci-dessous ou toute déclaration claire, par courrier ou par e-mail. Si vous avez demandé que les travaux commencent avant la fin de ce délai, vous payez la part déjà réalisée. Nous remboursons les sommes versées dans les 14 jours, par le même moyen de paiement.",
+               "Exception : il n'y a pas de droit de rétractation pour les travaux d'entretien ou de réparation à réaliser en urgence à votre domicile et que vous avez expressément demandés, dans la limite des pièces et travaux strictement nécessaires pour répondre à l'urgence (article L221-28 du Code de la consommation).",
+               "Formulaire de rétractation, à renvoyer à Plomberie Duval, 12 rue de l'Exemple, 57000 Metz, ou à contact@plomberie-duval.example : « Je vous notifie par la présente ma rétractation du contrat portant sur la prestation de services ci-dessous. Commandé le : … Nom du consommateur : … Adresse du consommateur : … Signature (seulement pour un envoi papier) : … Date : … »"]),
+    ("Garanties", ["Garanties légales : vous bénéficiez de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) pour les équipements fournis et de la garantie des vices cachés (articles 1641 et suivants du Code civil). Pour les travaux qui y sont soumis, s'appliquent aussi la garantie de parfait achèvement (un an), la garantie de bon fonctionnement (deux ans) et la garantie décennale.",
+                   "Assurance décennale : [À COMPLÉTER : nom et coordonnées de l'assureur, zone couverte]. Ces références figurent aussi sur chaque devis et chaque facture. Les équipements posés sont en plus couverts par la garantie du fabricant."]),
+    ("Réclamations et litiges", ["Pour toute réclamation, écrivez à contact@plomberie-duval.example ou au 12 rue de l'Exemple, 57000 Metz ; nous répondons sous 15 jours.",
+                                 "Si aucune solution n'est trouvée, vous pouvez recourir gratuitement au médiateur de la consommation : [À COMPLÉTER : nom, adresse postale et site internet du médiateur]. Les présentes conditions sont soumises au droit français."]),
 ]
 
 # ---------- Blog : trois articles d'environ 500 mots, prix indicatifs ----------

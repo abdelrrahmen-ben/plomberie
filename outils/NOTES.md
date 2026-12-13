@@ -2,6 +2,21 @@
 
 Choix faits sans poser de question, quand le brief laissait un point ouvert. Le plus simple a été retenu à chaque fois.
 
+## Sécurité et conformité (13 décembre 2026)
+Rapport complet dans `SECURITE-CONFORMITE.md` (fichier local, non publié).
+
+**Fait**
+- Polices Barlow hébergées dans `polices/` (licence OFL) et photos Unsplash servies depuis `images/` : aucune requête vers un tiers. `build.py` télécharge une seule fois les photos manquantes.
+- `vercel.json` : CSP stricte (aucun domaine tiers ; le petit script inline de `<head>` est autorisé par son empreinte sha256), nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options, COOP. **Si ce script inline change, recalculer l'empreinte**, sinon les animations ne démarrent plus.
+- `.vercelignore` : `outils/`, `design-system/`, `archive/`, `maquette/`, `captures/` et les `.md` ne sont plus servis. `.gitignore` : `.env*`, `archive/`, le rapport.
+- Formulaire : la case « J'accepte » obligatoire est remplacée par une mention d'information, car la base légale est la demande du visiteur. Avertissement santé sous le message.
+- Nouvelle page `confidentialite.html` ; mentions légales complétées ; CGV : devis écrit avant toute intervention (arrêté du 24/01/2017), formulaire de rétractation, garanties légales, réclamations, droit applicable ; ligne « taux horaire » sur les tarifs.
+- Les étoiles des avis (3,5:1) restent : c'est un symbole graphique avec un libellé, au-dessus du seuil de 3:1.
+
+**À compléter avant un usage réel** : RNE et TVA, responsable de publication, téléphone de Vercel, assureur décennal, médiateur, taux horaire, outil de formulaire (et son domaine dans `connect-src`), domaine définitif (`siteWeb`). Le hero et le bandeau citent la garantie décennale : à retirer si l'artisan n'a pas d'assurance réelle.
+
+**Plan d'incident** : 1) couper l'endpoint du formulaire (`SITE.formulaire.endpoint` vide, puis push) et révoquer toute clé chez le service ; 2) noter ce qui s'est passé, quand, quelles données ; 3) si des données personnelles ont fuité, notifier la CNIL sous 72 h (notifications.cnil.fr) et prévenir les personnes si le risque est élevé ; 4) revenir à un commit sain (`git revert`, jamais `--force`) ; 5) relancer l'audit.
+
 ## Habillage V2 : mélange de la maquette et du site d'origine (décembre 2026)
 Réglages extraits de la maquette dans `outils/maquette-tokens.md`. La maquette elle-même (`maquette/`) n'est jamais publiée.
 

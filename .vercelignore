@@ -1,0 +1,8 @@
+# Fichiers de travail : jamais servis par Vercel
+outils/
+design-system/
+archive/
+maquette/
+captures/
+*.md
+.env*

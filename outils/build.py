@@ -46,8 +46,32 @@ def apartir(p):
     return "Sur devis" if p is None else "À partir de " + prix_txt(p)
 
 
+PHOTOS = set()                                         # (identifiant Unsplash, largeur) utilisés par les pages
+
+
 def unsplash(pid, w):
-    return f"https://images.unsplash.com/{pid}?auto=format&fit=crop&q=70&w={w}"
+    """Photo Unsplash servie par le site lui-même (images/), pour ne transmettre l'adresse IP
+    des visiteurs à aucun tiers. Les fichiers manquants sont téléchargés une fois par telecharger_photos()."""
+    PHOTOS.add((pid, w))
+    return f"images/{pid}-{w}.webp"
+
+
+def unsplash_absolu(pid, w):
+    return f"{BASE}/{unsplash(pid, w)}"
+
+
+def telecharger_photos():
+    import urllib.request
+    dossier = RACINE / "images"
+    dossier.mkdir(exist_ok=True)
+    for pid, w in sorted(PHOTOS):
+        f = dossier / f"{pid}-{w}.webp"
+        if f.exists():
+            continue
+        url = f"https://images.unsplash.com/{pid}?fm=webp&fit=crop&q=70&w={w}"
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "build-plomberie"}), timeout=30) as r:
+            f.write_bytes(r.read())
+        print("photo téléchargée :", f.name)
 
 
 def image(pid, alt, sizes="100vw", lazy=True, prioritaire=False):
@@ -138,7 +162,7 @@ def pied():
       <div><h2>Horaires du bureau</h2><ul>{hor}<li>{E(SITE["urgences"])}</li></ul></div>
       <nav aria-label="Le site"><h2>Le site</h2><ul><li><a href="services.html">Services</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     </div>
-    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET {E(SITE["siret"])}</span><span>Site de démonstration, entreprise fictive.</span></div>
+    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET {E(SITE["siret"])}</span><span>Site de démonstration, entreprise fictive.</span></div>
   </div>
 </footer>"""
 
@@ -178,10 +202,10 @@ def formulaire(titre="Demande de devis gratuit", choix=None):
       {champ("cp", "Code postal", "text", "postal-code", ' inputmode="numeric" maxlength="10"')}
       <details class="precisions"><summary>Ajouter des précisions (e-mail, message)</summary><div class="champs">
       {champ("email", "E-mail", "email", "email", ' inputmode="email"', facult=True)}
-      <div class="champ large"><label for="f-message">Votre demande <span class="facultatif">(facultatif)</span></label><textarea id="f-message" name="message" rows="3" maxlength="1500"></textarea></div>
+      <div class="champ large"><label for="f-message">Votre demande <span class="facultatif">(facultatif)</span></label><textarea id="f-message" name="message" rows="3" maxlength="1500" aria-describedby="a-message"></textarea><p class="aide" id="a-message">N\'indiquez pas d\'informations sur votre santé.</p></div>
       </div></details>
       <div class="piege" aria-hidden="true"><label for="f-site_web">Ne pas remplir ce champ</label><input id="f-site_web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="champ large"><label class="accord" for="f-consentement"><input id="f-consentement" name="consentement" type="checkbox" required aria-describedby="e-consentement"><span>J'accepte que ces informations servent à me recontacter pour ma demande. <a href="mentions-legales.html#confidentialite">Politique de confidentialité</a></span></label><p class="erreur" id="e-consentement" data-erreur="consentement" hidden></p></div>
+      <p class="mention-form large">Vos coordonnées servent seulement à traiter votre demande. Gardées 12 mois au plus, jamais vendues. <a href="confidentialite.html">Vos données et vos droits</a>.</p>
     </div>
     <button class="bouton bouton-bleu" type="submit">Envoyer ma demande</button>
     <p class="form-message" role="alert" hidden></p>
@@ -218,7 +242,7 @@ def jsonld_entreprise():
         "@context": "https://schema.org", "@type": ["Plumber", "LocalBusiness"], "@id": BASE + "/#entreprise",
         "name": SITE["nom"], "description": f"Plombier chauffagiste à Metz et {SITE['geo']['rayonKm']} km autour : dépannage 24h/24, chaudière, salle de bain.",
         "telephone": SITE["telephoneLien"], "email": SITE["email"], "foundingDate": str(SITE["creation"]),
-        "url": BASE + "/", "image": unsplash("photo-1676210134188-4c05dd172f89", 1200), "priceRange": "€€",
+        "url": BASE + "/", "image": unsplash_absolu("photo-1676210134188-4c05dd172f89", 1200), "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": a["rue"], "postalCode": a["cp"], "addressLocality": a["ville"], "addressRegion": a["region"], "addressCountry": "FR"},
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"]["lat"], "longitude": SITE["geo"]["lng"]},
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": [jours[j] for j in h["jours"]], "opens": h["ouverture"], "closes": h["fermeture"]} for h in SITE["horaires"]],
@@ -270,16 +294,14 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), de
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{unsplash(og_image, 1200)}">
+<meta property="og:image" content="{unsplash_absolu(og_image, 1200)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(description)}">
-<meta name="twitter:image" content="{unsplash(og_image, 1200)}">
+<meta name="twitter:image" content="{unsplash_absolu(og_image, 1200)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23{COULEUR_MARINE[1:]}'/%3E%3Cpath d='M16 5.5c4.6 6 7.4 9.4 7.4 13.1a7.4 7.4 0 0 1-14.8 0c0-3.7 2.8-7.1 7.4-13.1z' fill='%23{COULEUR_ACCENT[1:]}'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="preload" href="polices/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>/* Animations seulement si le visiteur ne demande pas moins de mouvement. Sans JavaScript, tout reste visible. */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anime");</script>
@@ -324,10 +346,10 @@ def bloc_urgence(titre="Besoin d'une intervention urgente ?", niveau="h3"):
 def tableau_prix():
     lignes = "".join(f'<tr><th scope="row"><a href="{s["page"]}">{E(s["nom"])}</a></th><td>{"Sur devis" if s["prix"] is None else "dès " + prix_txt(s["prix"])}</td></tr>' for s in SITE["services"])
     d = SITE["deplacement"]
-    lignes += f'<tr><th scope="row">Déplacement dépannage à Metz</th><td>{d["metz"]} €</td></tr><tr><th scope="row">Déplacement dépannage jusqu\'à {SITE["geo"]["rayonKm"]} km</th><td>{d["zone"]} €</td></tr><tr><th scope="row">Déplacement pour un devis</th><td>Gratuit</td></tr><tr><th scope="row">Nuits, week-ends et jours fériés, sur la main-d\'œuvre</th><td>+{SITE["majoration"]} %</td></tr>'
+    lignes += f'<tr><th scope="row">Déplacement dépannage à Metz</th><td>{d["metz"]} €</td></tr><tr><th scope="row">Déplacement dépannage jusqu\'à {SITE["geo"]["rayonKm"]} km</th><td>{d["zone"]} €</td></tr><tr><th scope="row">Taux horaire de main-d\'œuvre</th><td>[À COMPLÉTER] € TTC</td></tr><tr><th scope="row">Déplacement pour un devis</th><td>Gratuit</td></tr><tr><th scope="row">Nuits, week-ends et jours fériés, sur la main-d\'œuvre</th><td>+{SITE["majoration"]} %</td></tr>'
     return f"""<table class="tableau-prix"><caption>Prix de départ TTC, main-d'œuvre comprise.</caption>
 <thead><tr><th scope="col">Prestation</th><th scope="col">Prix</th></tr></thead><tbody>{lignes}</tbody></table>
-<p class="mention-prix">TVA comprise, devis gratuit, paiement après intervention.</p>"""
+<p class="mention-prix">TVA comprise. Devis écrit, détaillé et gratuit avant toute intervention, même en urgence. Paiement après intervention.</p>"""
 
 
 def galerie_items():
@@ -544,12 +566,12 @@ def page_commune(c):
 def page_tarifs():
     fil = [("Accueil", "index.html"), ("Tarifs", "")]
     d = SITE["deplacement"]
-    corps = tete_page(fil, "Nos prix, annoncés avant chaque intervention", "Des prix de départ TTC, main-d'œuvre comprise. Pour un dépannage, le prix est annoncé avant de commencer ; pour un chantier, il est écrit sur le devis.") + f"""
+    corps = tete_page(fil, "Nos prix, annoncés avant chaque intervention", "Des prix de départ TTC, main-d'œuvre comprise. Avant toute intervention, même en urgence, vous signez un devis écrit et détaillé.") + f"""
 <section class="section"><div class="conteneur etroit">{tableau_prix()}</div></section>
 <section class="section fond-clair"><div class="conteneur texte-long">
   <h2>Ce qui est compris, et ce qui ne l'est pas</h2>
   <ul><li>La main-d'œuvre et la TVA sont comprises dans les prix de départ.</li><li>Le déplacement pour un dépannage est facturé à part : {d["metz"]} € à Metz, {d["zone"]} € jusqu'à {SITE["geo"]["rayonKm"]} km.</li><li>Le déplacement pour établir un devis est gratuit.</li><li>Les pièces au-delà des petites fournitures courantes sont annoncées avant d'être posées.</li></ul>
-  <h2>Nuits, week-ends et jours fériés</h2><p>Nous prenons les urgences 24h/24 et 7j/7. En dehors des horaires du bureau, la main-d'œuvre est majorée de 50 %. La majoration est annoncée au téléphone, avant le départ du plombier : vous décidez en connaissance de cause.</p>
+  <h2>Nuits, week-ends et jours fériés</h2><p>Nous prenons les urgences 24h/24 et 7j/7. En dehors des horaires du bureau, la main-d'œuvre est majorée de 50 %. La majoration est annoncée au téléphone, avant le départ du plombier, puis écrite sur le devis que vous signez avant l'intervention.</p>
   <h2>Paiement</h2><p>Dépannage : paiement après intervention, par carte bancaire, virement, chèque ou espèces. Chantier : 30 % à la commande et le solde à la réception des travaux. Le détail figure dans nos <a href="cgv.html">conditions générales de vente</a>.</p>
   <p>Pour un prix adapté à votre situation, <a href="contact.html#devis">demandez un devis gratuit</a> ou consultez la page de chaque <a href="services.html">service</a>.</p>
 </div></section>"""
@@ -602,18 +624,28 @@ def page_contact():
 def page_mentions():
     fil = [("Accueil", "index.html"), ("Mentions légales", "")]
     sec = "".join(f"<h2>{E(t)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for t, ps in C.MENTIONS)
-    conf = "".join(f"<p>{E(p)}</p>" for p in C.CONFIDENTIALITE)
-    corps = tete_page(fil, "Mentions légales et confidentialité", actions=False) + f"""
-<section class="section"><div class="conteneur texte-long">{sec}<h2 id="confidentialite">Politique de confidentialité</h2>{conf}
-<p>Voir aussi nos <a href="cgv.html">conditions générales de vente</a> et la page <a href="contact.html">contact</a>.</p></div></section>"""
-    page("mentions-legales.html", "Mentions légales et confidentialité | Plomberie Duval",
-         "Mentions légales du site Plomberie Duval (démonstration), hébergeur, données du formulaire de devis, absence de cookies et vos droits.",
+    corps = tete_page(fil, "Mentions légales", actions=False) + f"""
+<section class="section"><div class="conteneur texte-long">{sec}
+<p>Voir aussi la <a href="confidentialite.html">politique de confidentialité</a> et les <a href="cgv.html">conditions générales de vente</a>.</p></div></section>"""
+    page("mentions-legales.html", "Mentions légales | Plomberie Duval",
+         "Mentions légales du site Plomberie Duval (démonstration) : éditeur, hébergeur, assurance, médiation, crédits.",
+         corps, fil=fil)
+
+
+def page_confidentialite():
+    fil = [("Accueil", "index.html"), ("Politique de confidentialité", "")]
+    sec = "".join(f"<h2>{E(t)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for t, ps in C.CONFIDENTIALITE)
+    corps = tete_page(fil, "Politique de confidentialité", "Quelles données nous recevons, pourquoi, combien de temps, et comment exercer vos droits.", actions=False) + f"""
+<section class="section"><div class="conteneur texte-long">{sec}
+<p>Voir aussi les <a href="mentions-legales.html">mentions légales</a>.</p></div></section>"""
+    page("confidentialite.html", "Politique de confidentialité | Plomberie Duval",
+         "Données du formulaire de devis de Plomberie Duval : finalité, base légale, durée de conservation, destinataires, absence de cookies, vos droits.",
          corps, fil=fil)
 
 
 def page_cgv():
     fil = [("Accueil", "index.html"), ("Conditions générales de vente", "")]
-    sec = "".join(f"<h2>{E(t)}</h2><p>{E(p)}</p>" for t, p in C.CGV)
+    sec = "".join(f"<h2>{E(t)}</h2>" + "".join(f"<p>{E(x)}</p>" for x in ([p] if isinstance(p, str) else p)) for t, p in C.CGV)
     corps = tete_page(fil, "Conditions générales de vente", "Devis, prix, paiement, rétractation et garanties : les règles qui s'appliquent à nos interventions.", actions=False) + f"""
 <section class="section"><div class="conteneur texte-long">{sec}<p>Questions ? Consultez nos <a href="tarifs.html">tarifs</a> ou <a href="contact.html">contactez-nous</a>.</p></div></section>"""
     page("cgv.html", "Conditions générales de vente | Plomberie Duval",
@@ -658,7 +690,7 @@ def page_article(a):
   <aside class="colonne-cote"><nav aria-label="Autres articles"><h2>Autres conseils</h2><ul class="liens-voisins">{"".join(f'<li><a href="{b["page"]}">{E(b["h1"])}</a></li>' for b in C.BLOG if b["page"] != a["page"])}</ul></nav></aside>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["description"], "datePublished": a["date"], "dateModified": a["date"],
-          "image": unsplash(a["photo"], 1200), "author": {"@type": "Organization", "name": SITE["nom"]}, "publisher": {"@id": BASE + "/#entreprise"}, "mainEntityOfPage": BASE + "/" + a["page"], "inLanguage": "fr-FR"}
+          "image": unsplash_absolu(a["photo"], 1200), "author": {"@type": "Organization", "name": SITE["nom"]}, "publisher": {"@id": BASE + "/#entreprise"}, "mainEntityOfPage": BASE + "/" + a["page"], "inLanguage": "fr-FR"}
     page(a["page"], a["title"], a["description"], corps, courant="blog", fil=fil, jsonld=[ld], og_image=a["photo"])
 
 
@@ -674,6 +706,7 @@ def toutes_les_pages():
     page_a_propos()
     page_contact()
     page_mentions()
+    page_confidentialite()
     page_cgv()
     page_blog()
     for a in C.BLOG:
@@ -706,4 +739,5 @@ if __name__ == "__main__":
         f()
     controles()
     sitemap_robots()
+    telecharger_photos()
     print(f"{len(PAGES)} page(s) générée(s) : {', '.join(PAGES)}")
