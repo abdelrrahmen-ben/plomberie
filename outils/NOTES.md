@@ -2,6 +2,15 @@
 
 Choix faits sans poser de question, quand le brief laissait un point ouvert. Le plus simple a été retenu à chaque fois.
 
+## Corrections après la revue de code (13 décembre 2026)
+- Menu du téléphone fermé = `display:none` (avant, il était seulement poussé hors de l'écran et restait atteignable au clavier).
+- Formulaire de devis : il n'attend plus son animation, et les blocs dépassés pendant un saut vers une ancre s'affichent aussitôt au lieu de bloquer la file.
+- Chiffres de `contenu.py` (déplacement, rayon, majoration, année, prix de départ) écrits en jetons `{metz}`, `{prix_chaudiere}`… et remplis depuis `site.js` : un tarif changé dans `site.js` change partout.
+- Sans JavaScript, le bouton d'envoi reste désactivé et un message donne le téléphone et l'e-mail ; le formulaire est en `post` (rien dans l'adresse).
+- `siteWeb` = https://plomberie-puce.vercel.app (sitemap, robots, partage, JSON-LD) ; liens vers l'accueil en `./` et redirection `/index.html` → `/` dans `vercel.json`.
+- `build.py` écrit les pages seulement après tous les contrôles ; il s'arrête si le script inline ne correspond plus à l'empreinte de la CSP, en donnant la nouvelle valeur.
+- Envoi du formulaire abandonné après 15 s sans réponse ; code inutilisé retiré (`liste_communes`, `HISTOIRE`), galerie de chantiers factorisée.
+
 ## Sécurité et conformité (13 décembre 2026)
 Rapport complet dans `SECURITE-CONFORMITE.md` (fichier local, non publié).
 

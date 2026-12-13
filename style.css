@@ -178,6 +178,7 @@ p{text-wrap:pretty}
 /* Panneau du menu (téléphone) : plein écran, liens de 56 px */
 .panneau{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--surface);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .3s var(--ease)}
 .panneau.ouvert{transform:none}
+.panneau[hidden]{display:none}  /* fermé = vraiment absent : ni clavier ni lecteur d'écran n'y accèdent */
 .panneau-haut{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--haut);padding-inline:var(--marge);background:var(--marine)}
 .bouton-fermer{min-height:var(--cible);padding:.4rem .9rem;border:var(--trait) solid var(--blanc);border-radius:var(--rayon);background:transparent;color:var(--blanc);font:var(--graisse-forte) var(--t-petit)/1 var(--police-texte);cursor:pointer}
 .panneau-liens{padding:.5rem var(--marge) 2rem}

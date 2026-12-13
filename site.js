@@ -17,7 +17,7 @@ const SITE = /*SITE-DEBUT*/{
   "geo": { "lat": 49.1193, "lng": 6.1757, "rayonKm": 30 },
   // Adresse publique du site, sans barre finale (ex. « https://www.plomberie-duval.fr »).
   // Tant qu'elle est vide, les balises canonical sont commentées et le sitemap utilise une adresse d'exemple.
-  "siteWeb": "",
+  "siteWeb": "https://plomberie-puce.vercel.app",
   "creation": 2009,
   "siret": "123 456 789 00012 (fictif)",
   "horaires": [
@@ -189,7 +189,7 @@ function apparitions() {
   const groupes = [
     ["anim-titre", ".tete-section", false, 600],
     ["anim-monte", ".cartes, .avis, .galerie, .piste, .chiffres, .communes, .engagements, .confiance ul", true, 500],
-    ["anim-monte", ".urgence-bloc, .apropos-texte, .encadre, .panneau-devis", false, 500],
+    ["anim-monte", ".urgence-bloc, .apropos-texte, .encadre", false, 500],  // le formulaire de devis n'attend jamais
     ["anim-glisse", ".tableau-prix tbody, .delais", true, 450],
     ["anim-trace", ".parcours, .etapes", true, 650],
     ["anim-devoile", ".apropos-photo", false, 700],
@@ -202,7 +202,10 @@ function apparitions() {
     el.classList.remove("attend");
     setTimeout(() => { actives--; pompe(); }, duree.get(el));
   }
+  // un bloc déjà dépassé (saut vers une ancre, défilement rapide) s'affiche tout de suite, sans prendre de place dans la file
+  const depasse = (el) => el.getBoundingClientRect().bottom < 0;
   function pompe() {
+    for (let i = file.length - 1; i >= 0; i--) if (depasse(file[i])) file.splice(i, 1)[0].classList.remove("attend");
     while (file.length && actives < 3) {
       const attendre = 70 - (performance.now() - dernier);
       if (attendre > 0) { setTimeout(pompe, attendre); return; }
@@ -237,6 +240,7 @@ function apparitions() {
   // tout en bas de la page, plus rien n'attend
   surDefilement(() => {
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) document.querySelectorAll(".attend").forEach((el) => el.classList.remove("attend"));
+    else document.querySelectorAll(".attend").forEach((el) => { if (depasse(el)) { voir.unobserve(el); el.classList.remove("attend"); } });
   });
 }
 
@@ -500,7 +504,9 @@ async function notifyArtisan(demande) {
   const reponse = await fetch(adresse, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(demande)
+    body: JSON.stringify(demande),
+    // sans réponse au bout de 15 s, on abandonne : le visiteur est invité à appeler au lieu d'attendre
+    signal: "timeout" in AbortSignal ? AbortSignal.timeout(15000) : undefined
   });
   if (!reponse.ok) throw new Error("Le service de formulaire a répondu " + reponse.status);
   return { envoye: true };
@@ -528,6 +534,7 @@ function formulaire() {
     };
     const message = form.querySelector(".form-message");
     const envoi = form.querySelector('button[type="submit"]');
+    envoi.disabled = false;   // désactivé dans le HTML : sans JavaScript, rien ne partirait
     function verifier(nom) {
       const c = champ(nom), texte = regles[nom](c), zone = form.querySelector(`[data-erreur="${nom}"]`);
       zone.textContent = texte; zone.hidden = !texte;

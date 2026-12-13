@@ -36,6 +36,27 @@ ADRESSE_EXEMPLE = "https://plomberie-duval.example"   # utilisée tant que SITE.
 BASE = SITE["siteWeb"].rstrip("/") or ADRESSE_EXEMPLE
 E = lambda s: html.escape(str(s), quote=True)          # échappement HTML
 PAGES = {}                                             # fichier -> {title, description, h1}
+SORTIES = {}                                           # fichier -> HTML, écrit à la fin
+
+
+def remplir_jetons():
+    """Remplace dans les textes de contenu.py les chiffres repris de SITE ({metz}, {prix_chaudiere}…)."""
+    jetons = {"metz": SITE["deplacement"]["metz"], "zone": SITE["deplacement"]["zone"], "rayon": SITE["geo"]["rayonKm"],
+              "majoration": SITE["majoration"], "creation": SITE["creation"]}
+    jetons.update({"prix_" + sv["id"].replace("-", "_"): prix_txt(sv["prix"]) for sv in SITE["services"] if sv["prix"] is not None})
+    def r(v):
+        if isinstance(v, str):
+            for k, x in jetons.items():
+                v = v.replace("{" + k + "}", str(x))
+            if re.search(r"\{[a-z_]+\}", v):
+                raise SystemExit("Jeton inconnu dans contenu.py : " + re.search(r"\{[a-z_]+\}", v).group(0))
+            return v
+        if isinstance(v, list): return [r(x) for x in v]
+        if isinstance(v, tuple): return tuple(r(x) for x in v)
+        if isinstance(v, dict): return {k: r(x) for k, x in v.items()}
+        return v
+    for nom in [n for n in vars(C) if n.isupper()]:
+        setattr(C, nom, r(getattr(C, nom)))
 
 
 def prix_txt(p):
@@ -194,7 +215,7 @@ def formulaire(titre="Demande de devis gratuit", choix=None):
     return f"""<div class="panneau-devis" id="devis">
   <h3>{E(titre)}</h3>
   <p class="devis-intro">Réponse sous 2 h ouvrées. Pour une urgence, appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a>.</p>
-  <form class="devis" novalidate>
+  <form class="devis" method="post" novalidate>
     <div class="champs">
       {champ("nom", "Nom", "text", "name")}
       {champ("telephone", "Téléphone", "tel", "tel", ' inputmode="tel"')}
@@ -207,7 +228,8 @@ def formulaire(titre="Demande de devis gratuit", choix=None):
       <div class="piege" aria-hidden="true"><label for="f-site_web">Ne pas remplir ce champ</label><input id="f-site_web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
       <p class="mention-form large">Vos coordonnées servent seulement à traiter votre demande. Gardées 12 mois au plus, jamais vendues. <a href="confidentialite.html">Vos données et vos droits</a>.</p>
     </div>
-    <button class="bouton bouton-bleu" type="submit">Envoyer ma demande</button>
+    <button class="bouton bouton-bleu" type="submit" disabled>Envoyer ma demande</button>
+    <noscript><p class="mention-form">Le formulaire a besoin de JavaScript. Appelez le <a class="tel" href="{TEL_LIEN}">{TEL}</a> ou écrivez à <a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a>.</p></noscript>
     <p class="form-message" role="alert" hidden></p>
   </form>
   <div class="confirmation" role="status" tabindex="-1" hidden>
@@ -318,7 +340,9 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 </body>
 </html>
 """
-    (RACINE / fichier).write_text(doc, encoding="utf-8")
+    # une seule adresse pour l'accueil : « / » (Vercel redirige /index.html vers /)
+    doc = doc.replace('href="index.html"', 'href="./"').replace(BASE + "/index.html", BASE + "/")
+    SORTIES[fichier] = doc                              # écrit seulement si tous les contrôles passent
 
 
 # ---------- Blocs réutilisés ----------
@@ -352,8 +376,9 @@ def tableau_prix():
 <p class="mention-prix">TVA comprise. Devis écrit, détaillé et gratuit avant toute intervention, même en urgence. Paiement après intervention.</p>"""
 
 
-def galerie_items():
-    return C.REALISATIONS
+def galerie(sizes):
+    """Chantiers réalisés (accueil et page Réalisations) : même balisage, seule la largeur d'image change."""
+    return "".join(f'<li><figure><div class="vue">{image(r["photo"], r["alt"], sizes)}</div><figcaption><b>{E(r["titre"])}</b>{E(r["legende"])}</figcaption></figure></li>' for r in C.REALISATIONS)
 
 
 def liste_delais():
@@ -362,14 +387,9 @@ def liste_delais():
     return f'<ul class="delais">{lignes}</ul>'
 
 
-def liste_communes():
-    return '<ul class="communes">' + "".join(
-        f'<li><a href="{c["page"]}">{E(c["nom"])} <span>{c["cp"]} · {E(c["delai"])}</span></a></li>' for c in SITE["communes"]) + "</ul>"
-
-
 ETAPES_DEPANNAGE = [
     ("Appel", "Vous décrivez la panne. On vous aide à couper l'eau et on annonce le prix du déplacement."),
-    ("Diagnostic", "Sur place, le plombier trouve l'origine et vous annonce le prix avant de commencer."),
+    ("Diagnostic", "Sur place, le plombier trouve l'origine et vous remet un devis écrit avant de commencer."),
     ("Réparation", "Pièce remplacée, remise en eau et contrôle. On vous montre la pièce changée."),
     ("Facture", "Détaillée ligne par ligne, réglée sur place une fois le travail fait."),
 ]
@@ -378,7 +398,7 @@ ETAPES_DEPANNAGE = [
 # ---------- Accueil ----------
 def accueil():
     conf = SITE["confiance"]
-    real = "".join(f'<li><figure><div class="vue">{image(r["photo"], r["alt"], "(min-width:64rem) 31vw, (min-width:40rem) 46vw, 82vw")}</div><figcaption><b>{E(r["titre"])}</b>{E(r["legende"])}</figcaption></figure></li>' for r in C.REALISATIONS)
+    real = galerie("(min-width:64rem) 31vw, (min-width:40rem) 46vw, 82vw")
     avis = "".join(f'<li><figure><div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>« {E(a["texte"])} »</blockquote><figcaption>{E(a["auteur"])}</figcaption></figure></li>' for a in C.AVIS)
     parcours = "".join(f'<li><span class="raccord" aria-hidden="true">{i}</span><div><h3>{E(t)}</h3><p>{E(x)}</p></div></li>' for i, (t, x) in enumerate(ETAPES_DEPANNAGE, 1))
     corps = f"""<section class="hero">
@@ -582,7 +602,7 @@ def page_tarifs():
 
 def page_realisations():
     fil = [("Accueil", "index.html"), ("Réalisations", "")]
-    items = "".join(f'<li><figure><div class="vue">{image(r["photo"], r["alt"], "(min-width:64rem) 31vw, (min-width:40rem) 46vw, 100vw")}</div><figcaption><b>{E(r["titre"])}</b>{E(r["legende"])}</figcaption></figure></li>' for r in C.REALISATIONS)
+    items = galerie("(min-width:64rem) 31vw, (min-width:40rem) 46vw, 100vw")
     corps = tete_page(fil, "Chantiers récents autour de Metz", "Quelques travaux réalisés à Metz et dans les communes voisines, avec la durée du chantier.") + f"""
 <section class="section"><div class="conteneur"><ul class="galerie">{items}</ul>
 <p class="note-demo">Photos d'illustration Unsplash, à remplacer par les vrais chantiers (dossier images/).</p>
@@ -726,7 +746,15 @@ def sitemap_robots():
 
 
 def controles():
-    """Titres et descriptions uniques, dans les limites."""
+    """Titres et descriptions uniques ; empreinte du script inline autorisée par la CSP de vercel.json."""
+    import base64, hashlib
+    csp = next(h["value"] for h in json.loads((RACINE / "vercel.json").read_text(encoding="utf-8"))["headers"][0]["headers"]
+               if h["key"] == "Content-Security-Policy")
+    for f, doc in SORTIES.items():
+        for script in re.findall(r"<script>(.*?)</script>", doc, re.S):
+            emp = "sha256-" + base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode()
+            assert f"'{emp}'" in csp, (f"{f} : le script inline a changé ; mettez '{emp}' dans script-src de vercel.json, "
+                                       "sinon le navigateur le bloque et les animations ne démarrent plus")
     for cle in ("title", "description"):
         vus = {}
         for f, v in PAGES.items():
@@ -735,9 +763,12 @@ def controles():
 
 
 if __name__ == "__main__":
+    remplir_jetons()
     for f in ETAPES:
         f()
     controles()
-    sitemap_robots()
     telecharger_photos()
+    for fichier, doc in SORTIES.items():
+        (RACINE / fichier).write_text(doc, encoding="utf-8")
+    sitemap_robots()
     print(f"{len(PAGES)} page(s) générée(s) : {', '.join(PAGES)}")

@@ -1,8 +1,6 @@
 """Textes longs du site, lus par build.py. Les données courtes (prix, téléphone, communes…) sont dans SITE (site.js)."""
-
-HISTOIRE = ("Plomberie Duval est née en 2009 d'un atelier de quartier à Metz, avec une idée simple : décrocher, "
-            "annoncer un prix et venir avec les pièces. La même équipe fait le devis et le chantier, chez les particuliers "
-            "de Metz et des communes voisines.")
+# Les chiffres qui viennent de SITE (site.js) s'écrivent entre accolades : {metz}, {zone}, {rayon}, {majoration},
+# {creation}, {prix_<id du service>}. build.py les remplace, pour qu'un tarif changé dans site.js change partout.
 
 # Avis existants du projet : fictifs, à remplacer par de vrais avis Google.
 AVIS = [
@@ -23,10 +21,10 @@ REALISATIONS = [
 # FAQ existante du projet. La première réponse est ajustée au dépannage 24h/24 (voir outils/NOTES.md).
 FAQ_ACCUEIL = [
     ("En combien de temps pouvez-vous venir ?", "À Metz, en une heure environ pour une urgence (fuite, plus de chauffage), de jour comme de nuit. Dans les communes autour, comptez une heure à une heure trente. Pour un chantier prévu, comptez une à trois semaines."),
-    ("Le devis est-il vraiment gratuit ?", "Oui, déplacement compris, et il ne vous engage à rien. Seul le dépannage est facturé : 39 € de déplacement à Metz, 55 € jusqu'à 30 km, plus la réparation. Le prix est annoncé avant de commencer."),
+    ("Le devis est-il vraiment gratuit ?", "Oui, déplacement compris, et il ne vous engage à rien. Seul le dépannage est facturé : {metz} € de déplacement à Metz, {zone} € jusqu'à {rayon} km, plus la réparation. Le prix est annoncé avant de commencer."),
     ("Comment peut-on payer ?", "Carte bancaire sur place, virement, chèque ou espèces. Pour un dépannage, on règle à la fin. Pour un chantier, 30 % à la commande et le solde à la réception des travaux."),
-    ("Est-ce que vous venez chez moi ?", "On travaille à Metz et dans un rayon de 30 km, jusqu'à Thionville au nord. Un doute ? Donnez-nous votre commune au téléphone."),
-    ("Et si ça fuit un dimanche ?", "Fermez l'arrivée d'eau générale, puis appelez. On prend les urgences le week-end et les jours fériés, avec une majoration de 50 % sur la main-d'œuvre, annoncée au téléphone avant de partir."),
+    ("Est-ce que vous venez chez moi ?", "On travaille à Metz et dans un rayon de {rayon} km, jusqu'à Thionville au nord. Un doute ? Donnez-nous votre commune au téléphone."),
+    ("Et si ça fuit un dimanche ?", "Fermez l'arrivée d'eau générale, puis appelez. On prend les urgences le week-end et les jours fériés, avec une majoration de {majoration} % sur la main-d'œuvre, annoncée au téléphone avant de partir."),
 ]
 
 
@@ -56,12 +54,12 @@ SERVICES = {
         "faq": [
             ("Que faire en attendant le plombier ?", "Fermez le robinet d'arrêt général, souvent près du compteur ou sous l'évier, coupez l'électricité de la pièce si l'eau approche d'une prise, et épongez. Prévenez votre voisin du dessous si vous êtes en appartement."),
             ("La réparation est-elle prise en charge par l'assurance ?", "Les dégâts causés par l'eau le sont souvent par votre assurance habitation, la réparation de la fuite elle-même rarement. On vous remet une facture détaillée qui précise la cause, utile pour votre déclaration."),
-            ("Intervenez-vous la nuit et le dimanche ?", "Oui, 24h/24 et 7j/7. La nuit, le week-end et les jours fériés, la main-d'œuvre est majorée de 50 %, et le montant vous est annoncé au téléphone avant le départ."),
+            ("Intervenez-vous la nuit et le dimanche ?", "Oui, 24h/24 et 7j/7. La nuit, le week-end et les jours fériés, la main-d'œuvre est majorée de {majoration} %, et le montant vous est annoncé au téléphone avant le départ."),
         ],
     },
     "chaudiere": {
         "title": "Installation et remplacement de chaudière à Metz | Duval",
-        "description": "Remplacement de chaudière à Metz : dépose, pose, mise en service et réglages en une journée. Devis gratuit sur place, à partir de 3 400 € TTC.",
+        "description": "Remplacement de chaudière à Metz : dépose, pose, mise en service et réglages en une journée. Devis gratuit sur place, à partir de {prix_chaudiere} TTC.",
         "h1": "Changer sa chaudière à Metz en une journée de travaux",
         "chapo": "Une chaudière qui tombe souvent en panne, qui chauffe mal ou dont les pièces ne se trouvent plus, c'est le moment d'y penser avant l'hiver. On vient voir votre installation et on vous remet un devis écrit, gratuit.",
         "probleme": [
@@ -139,7 +137,7 @@ SERVICES = {
     },
     "debouchage": {
         "title": "Débouchage évier, WC et canalisation à Metz | Duval",
-        "description": "Débouchage à Metz : évier, douche, WC ou évacuation principale, au furet ou à la haute pression. Intervention le jour même, à partir de 110 € TTC.",
+        "description": "Débouchage à Metz : évier, douche, WC ou évacuation principale, au furet ou à la haute pression. Intervention le jour même, à partir de {prix_debouchage} TTC.",
         "h1": "Déboucher un évier, des WC ou une canalisation à Metz",
         "chapo": "L'eau stagne dans l'évier, le WC déborde, la douche se vide lentement : un bouchon ne se résorbe jamais tout seul. On intervient le jour même, avec le matériel adapté à l'endroit bouché.",
         "probleme": [
@@ -278,7 +276,7 @@ COMMUNES = {
 
 # ---------- À propos ----------
 A_PROPOS = [
-    "Plomberie Duval est une entreprise individuelle de plomberie et de chauffage installée à Metz depuis 2009. L'atelier est en ville, le stock de pièces aussi : la plupart des pannes se règlent en une visite.",
+    "Plomberie Duval est une entreprise individuelle de plomberie et de chauffage installée à Metz depuis {creation}. L'atelier est en ville, le stock de pièces aussi : la plupart des pannes se règlent en une visite.",
     "C'est la même équipe qui établit le devis et réalise le chantier. Chaque ligne du devis est détaillée (pièces, heures, TVA) et le prix ne change pas sans votre accord écrit.",
     "Nous intervenons chez les particuliers pour le dépannage, l'entretien et la rénovation : fuites, chaudières, salles de bain, débouchage. Les syndics et les propriétaires bailleurs nous confient aussi des interventions dans leurs logements.",
 ]
@@ -314,7 +312,7 @@ CGV = [
     ("Objet", "Les présentes conditions s'appliquent aux prestations de plomberie et de chauffage réalisées par Plomberie Duval chez les particuliers. Site de démonstration : ces conditions sont un modèle à faire relire par un professionnel du droit avant tout usage réel."),
     ("Devis", ["Aucune intervention ne commence sans devis écrit et détaillé, y compris en urgence : pour un dépannage, le plombier établit le devis sur place et vous le signez avant qu'il commence. Le devis indique le prix de chaque prestation, des pièces et du déplacement, toutes taxes comprises.",
                "Le devis est gratuit. Pour un chantier, il est valable trois mois et les travaux commencent après sa signature."]),
-    ("Prix", "Les prix sont exprimés en euros toutes taxes comprises. Taux horaire de main-d'œuvre : [À COMPLÉTER] € TTC. Le déplacement pour un dépannage est facturé 39 € à Metz et 55 € jusqu'à 30 km ; le déplacement pour un devis est gratuit. Les interventions de nuit, le week-end et les jours fériés sont majorées de 50 % sur la main-d'œuvre ; la majoration est annoncée avant le départ et figure sur le devis."),
+    ("Prix", "Les prix sont exprimés en euros toutes taxes comprises. Taux horaire de main-d'œuvre : [À COMPLÉTER] € TTC. Le déplacement pour un dépannage est facturé {metz} € à Metz et {zone} € jusqu'à {rayon} km ; le déplacement pour un devis est gratuit. Les interventions de nuit, le week-end et les jours fériés sont majorées de {majoration} % sur la main-d'œuvre ; la majoration est annoncée avant le départ et figure sur le devis."),
     ("Délais", "Dépannage : intervention dans la journée à Metz, en général sous une heure, selon la disponibilité de l'équipe. Chantier : la date de début et la durée des travaux sont écrites sur le devis."),
     ("Paiement", "Dépannage : paiement à la fin de l'intervention, par carte bancaire, virement, chèque ou espèces. Chantier : acompte de 30 % à la commande, solde à la réception des travaux."),
     ("Droit de rétractation", ["Pour un contrat signé à votre domicile, vous disposez de 14 jours à compter de la signature pour vous rétracter, sans avoir à vous justifier, en nous envoyant le formulaire ci-dessous ou toute déclaration claire, par courrier ou par e-mail. Si vous avez demandé que les travaux commencent avant la fin de ce délai, vous payez la part déjà réalisée. Nous remboursons les sommes versées dans les 14 jours, par le même moyen de paiement.",
