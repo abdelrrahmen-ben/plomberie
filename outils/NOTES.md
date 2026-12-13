@@ -2,6 +2,43 @@
 
 Choix faits sans poser de question, quand le brief laissait un point ouvert. Le plus simple a été retenu à chaque fois.
 
+## Habillage V2 : mélange de la maquette et du site d'origine (décembre 2026)
+Réglages extraits de la maquette dans `outils/maquette-tokens.md`. La maquette elle-même (`maquette/`) n'est jamais publiée.
+
+**Pris de la maquette V2**
+- Palette : marine #14284B, ardoise #384E6F, fond beige #F7F3EB, crème #FDFBF7, bouton d'appel corail #FF7A6B à texte marine, accent #FF6F61.
+- Titres en Barlow Semi Condensed 700, texte en Barlow 400 et 600.
+- Logo « DUVAL » tracé en SVG, goutte corail dans le U ; icône d'onglet marine à goutte corail.
+- En-tête marine ; ordre de l'accueil : hero, 4 mentions, « Six métiers… », 4 étapes, tableau « Ce que vous payez… », bloc d'urgence marine, chantiers, avis, délais par commune + formulaire, FAQ, pied marine.
+- Cartes de service : photo dans un cadre pastel, étiquette marine, prix et bouton « Voir plus » en pied.
+- Étapes reliées par un « tuyau » (aussi sur les pages service) ; tableau à filets ; FAQ et avis à trait marine ; chantiers en grille de 3 sur ordinateur.
+
+**Gardé du site d'origine**
+- Toutes les pages, textes, titres SEO, JSON-LD, URL, menus et sous-menus, pied de page détaillé, bandeau du haut (ordinateur).
+- Photos Unsplash (hero, cartes, chantiers, pages intérieures), structure des pages service, communes et blog.
+- Tout `site.js` : menu, barre du bas, « Lire la suite », défilements avec indicateur, formulaire, pulsation, compteurs, apparitions.
+- Bandeau de confiance avec les valeurs du site (note, ancienneté, délai, garantie) plutôt que les 4 phrases de la maquette, qui répétaient le hero.
+
+**Aller dans un sens ou dans l'autre** (tout est dans `:root` de `style.css`)
+- Couleurs : `--marine`, `--bleu`, `--corail` / `--sur-corail` (texte du bouton d'appel), `--fond`, `--surface`, `--accent`, `--pastel-1` à `--pastel-6`.
+- Typographie : `--police-titre`, `--police-texte` (et le lien Google Fonts dans `outils/build.py`), `--t1` à `--t3`, `--t-base`, `--interligne`.
+- Formes : `--rayon`, `--rayon-carte`, `--rayon-etiquette`, `--ombre-carte`, `--ombre-forte`, `--pastel-cadre` (0px : photo sans cadre, comme avant).
+- Densité : `--section`, `--marge`, `--largeur-max`.
+- Un bloc en commentaire sous `:root` redonne les valeurs du site d'origine.
+
+**Points tranchés**
+- **Accueil** : la section « Un artisan de Metz », les grands chiffres et le bloc « Nous joindre » ne sont pas dans l'ordre de la maquette ; ils sont retirés de l'accueil seulement. Leur contenu reste sur À propos, Zones, Contact et dans le pied de page. Les compteurs animés passent sur le bandeau de confiance.
+- **Titres de l'accueil** : « Six métiers, un seul interlocuteur » et « Ce que vous payez, avant de commencer » deviennent les titres de section, comme demandé ; l'ancien titre des services est gardé en tête du paragraphe.
+- **Textes nouveaux, pris de la maquette** : les 4 étapes d'un dépannage et l'encadré « En attendant le plombier ». Ils ne promettent rien de plus que le site (prix annoncé avant, paiement après).
+- **Majoration de 50 %** : ajoutée au tableau des prix ; elle figurait déjà dans les CGV et la FAQ. Valeur dans `SITE.majoration`.
+- **Voile du hero** : 60 % de marine comme la maquette, renforcé vers le bas sous le texte. Sur une photo toute blanche, le blanc reste à 4,1 en haut (titre, texte large) et 7,3 sous les boutons.
+- **Bouton d'appel** : texte marine sur corail (5,7), au lieu du blanc qui ne passait qu'en 19 px gras.
+- **Étoiles** : le jaune de la maquette (#E9A800) ne faisait que 2,0 sur la crème ; il passe à #B07D00 (3,5, seuil des graphismes). La note est lue en texte par les lecteurs d'écran.
+- **Bord des champs** : le beige de la maquette (#E4DAC6) était invisible (1,3) ; les champs prennent #857A66 (3,8).
+- **Mouvement** : seulement `transform` et `opacity`. La FAQ et l'accordéon du menu s'ouvrent d'un coup, la réponse apparaît en fondu (plus d'animation de hauteur ni de `clip-path`).
+- **En-tête** : hauteur fixe (56 px sur téléphone, 72 px sur ordinateur) ; il ne rétrécit plus au défilement.
+- **Tailles** : seules les tailles de texte, rayons, ombres et dimensions clés (marges, sections, cibles, tuyau) sont en variables ; les petits espacements internes restent dans les règles.
+
 ## Organisation
 - **Données** : l'objet `SITE` est dans `site.js` (bloc entre `SITE-DEBUT` et `SITE-FIN`). `outils/build.py` le lit pour générer les pages. Les textes longs (pages services, communes, blog, CGV…) sont dans `outils/contenu.py` : ils ne servent qu'à la génération, inutile de les faire télécharger à chaque visiteur dans `site.js`.
 - **Générer** : `python3 outils/build.py`. Les pages HTML générées sont à la racine et conservées dans git (Vercel les sert telles quelles).
@@ -15,14 +52,15 @@ Choix faits sans poser de question, quand le brief laissait un point ouvert. Le 
 - **Carte Google Maps retirée** : elle déposait des cookies. Le site n'en dépose aucun, donc pas de bandeau de cookies.
 
 ## Technique
-- **Polices** : Google Fonts avec `display=swap`, deux graisses au plus par famille : Plus Jakarta Sans 800 pour les titres, Inter 400 et 700 pour le texte (les anciens 600 passent en 700). Signalées dans la politique de confidentialité.
+- **Polices** : Google Fonts avec `display=swap` : Barlow Semi Condensed 700 pour les titres, Barlow 400 et 600 pour le texte (voir « Habillage V2 »). Signalées dans la politique de confidentialité.
 - **Menu ordinateur** : il s'affiche à partir de 1200 px de large. En dessous, c'est l'en-tête mobile avec le bouton « Menu ».
 - **Carrousel des réalisations** : défilement au doigt (`scroll-snap`), boutons Précédent / Suivant, avance automatique lente seulement à la souris (jamais sur téléphone, pour ne rien faire bouger pendant la lecture), mise en pause au survol et au focus, coupée si le visiteur demande moins de mouvement.
 - **Adresse du site** : `SITE.siteWeb` est vide (l'adresse Vercel n'est pas connue ici). En attendant, le sitemap, robots.txt et le JSON-LD utilisent `https://plomberie-duval.example`, et les balises canonical sont en commentaire. Renseigner `siteWeb` puis relancer `python3 outils/build.py` corrige tout d'un coup.
 - **JSON-LD** : Plumber/LocalBusiness sur chaque page, Service sur les pages services, FAQPage seulement là où la FAQ est affichée (accueil et pages services), Article sur les articles du blog, BreadcrumbList partout sauf l'accueil. Pas de note agrégée.
 - **Contrôles du générateur** : il refuse un title de plus de 60 caractères, une description de plus de 155, ou un doublon.
 
-## Palette, animations et téléphone (décembre 2026)
+## Palette, animations et téléphone (première passe, décembre 2026)
+La palette bleue et les polices de cette passe sont remplacées par l'habillage V2 ci-dessus ; le reste tient toujours.
 - **Palette** : toutes les couleurs sont dans `:root` de `style.css`. Seules exceptions, hors CSS par nature : `theme-color` et l'icône d'onglet, tirées de la même palette (constantes en tête de `build.py`). La variante verte est en commentaire juste en dessous.
 - **Contrastes corrigés** : le bleu vif #1E6BFF ne fait que 4,27 sur le fond clair #F2F8FF. Il reste pour les boutons (texte blanc 4,56) et les grands titres. Les liens et le petit texte bleu prennent #1D63F0 (5,1 sur blanc, 4,8 sur fond clair). Le corail #FF5A1F avec du texte blanc fait 3,12 : il n'est utilisé qu'en 19 px gras, qui compte comme texte large en AA (seuil 3). Le voile du hero et des photos d'en-tête est à 72 % de marine sous le texte : le blanc y reste à 6,6 même sur une photo toute blanche. Les bords des champs passent à #6B7C93 (4,3 ; l'ancien gris faisait 2,8).
 - **Variante verte** : en l'état, blanc sur #0FA37F (3,2) et sur #FF6A13 (2,87) ne passent pas en texte normal ; les nuances à prendre sont notées dans le commentaire.

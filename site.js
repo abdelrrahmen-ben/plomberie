@@ -26,6 +26,8 @@ const SITE = /*SITE-DEBUT*/{
   ],
   "urgences": "Urgences 24h/24, 7j/7 par téléphone",
   "deplacement": { "metz": 39, "zone": 55 },
+  // Majoration de la main-d'œuvre la nuit, le week-end et les jours fériés, en pourcentage.
+  "majoration": 50,
   "services": [
     { "id": "fuite", "page": "depannage-fuite-metz.html", "nom": "Dépannage fuite et canalisation", "court": "Joint, raccord, tuyau percé, chasse d'eau qui coule. On coupe, on répare, on remet en eau.", "prix": 90, "etiquette": "24h/24", "photo": "photo-1637939157381-fe0d03755314", "alt": "Goutte d'eau tombant d'un robinet" },
     { "id": "chaudiere", "page": "chaudiere-metz.html", "nom": "Installation et remplacement de chaudière", "court": "Dépose de l'ancienne, pose, mise en service et réglages. Comptez une journée sans chauffage.", "prix": 3400, "etiquette": "Devis gratuit", "photo": "photo-1751486289950-5c4898a4c773", "alt": "Tuyaux isolés et manomètre dans une chaufferie" },
@@ -229,7 +231,8 @@ function titreHero() {
 
 /* ---------- apparitions ----------
    Au défilement, chaque type de contenu a son mouvement : titres de section (masque et trait turquoise),
-   cartes et blocs (montée de 20 px en cascade de 70 ms), lignes de prix (glissent), photos (dévoilement), étoiles (une à une).
+   cartes et blocs (montée de 20 px en cascade de 70 ms), lignes de prix et délais (glissent),
+   étapes (le tuyau se trace d'une étape à l'autre), photos (dévoilement), étoiles (une à une).
    Les classes sont posées ici : sans JavaScript, tout est visible.
    Une liste (cartes, lignes, communes…) compte pour un seul effet : jamais plus de 3 effets en même temps. */
 function apparitions() {
@@ -237,9 +240,10 @@ function apparitions() {
   // [classe, sélecteur, enfants ?, durée de base en ms]
   const groupes = [
     ["anim-titre", ".tete-section", false, 600],
-    ["anim-monte", ".cartes, .avis, .galerie, .chiffres, .communes, .engagements", true, 500],
+    ["anim-monte", ".cartes, .avis, .galerie, .piste, .chiffres, .communes, .engagements, .confiance ul", true, 500],
     ["anim-monte", ".urgence-bloc, .apropos-texte, .encadre, .panneau-devis", false, 500],
-    ["anim-glisse", ".tableau-prix tbody", true, 450],
+    ["anim-glisse", ".tableau-prix tbody, .delais", true, 450],
+    ["anim-trace", ".parcours, .etapes", true, 650],
     ["anim-devoile", ".apropos-photo", false, 700],
     ["etoiles", ".avis .etoiles", false, 750]
   ];
