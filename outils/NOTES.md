@@ -9,14 +9,14 @@ Réglages extraits de la maquette dans `outils/maquette-tokens.md`. La maquette 
 - Palette : marine #14284B, ardoise #384E6F, fond beige #F7F3EB, crème #FDFBF7, bouton d'appel corail #FF7A6B à texte marine, accent #FF6F61.
 - Titres en Barlow Semi Condensed 700, texte en Barlow 400 et 600.
 - Logo « DUVAL » tracé en SVG, goutte corail dans le U ; icône d'onglet marine à goutte corail.
-- En-tête marine ; ordre de l'accueil : hero, 4 mentions, « Six métiers… », 4 étapes, tableau « Ce que vous payez… », bloc d'urgence marine, chantiers, avis, délais par commune + formulaire, FAQ, pied marine.
+- **En-tête et pied de page copiés à l'identique de la maquette, à votre demande** (voir plus bas) ; ordre de l'accueil : hero, 4 mentions, « Six métiers… », 4 étapes, tableau « Ce que vous payez… », bloc d'urgence marine, chantiers, avis, délais par commune + formulaire, FAQ, pied marine.
 - Cartes de service : photo dans un cadre pastel, étiquette marine, prix et bouton « Voir plus » en pied.
 - Étapes reliées par un « tuyau » (aussi sur les pages service) ; tableau à filets ; FAQ et avis à trait marine ; chantiers en grille de 3 sur ordinateur.
 
 **Gardé du site d'origine**
-- Toutes les pages, textes, titres SEO, JSON-LD, URL, menus et sous-menus, pied de page détaillé, bandeau du haut (ordinateur).
+- Toutes les pages, textes, titres SEO, JSON-LD et URL. Le panneau du menu sur téléphone garde ses accordéons Services et Zones.
 - Photos Unsplash (hero, cartes, chantiers, pages intérieures), structure des pages service, communes et blog.
-- Tout `site.js` : menu, barre du bas, « Lire la suite », défilements avec indicateur, formulaire, pulsation, compteurs, apparitions.
+- `site.js` : menu, « Lire la suite », défilements avec indicateur, formulaire, pulsation, compteurs, apparitions.
 - Bandeau de confiance avec les valeurs du site (note, ancienneté, délai, garantie) plutôt que les 4 phrases de la maquette, qui répétaient le hero.
 
 **Aller dans un sens ou dans l'autre** (tout est dans `:root` de `style.css`)
@@ -36,7 +36,10 @@ Réglages extraits de la maquette dans `outils/maquette-tokens.md`. La maquette 
 - **Étoiles** : le jaune de la maquette (#E9A800) ne faisait que 2,0 sur la crème ; il passe à #B07D00 (3,5, seuil des graphismes). La note est lue en texte par les lecteurs d'écran.
 - **Bord des champs** : le beige de la maquette (#E4DAC6) était invisible (1,3) ; les champs prennent #857A66 (3,8).
 - **Mouvement** : seulement `transform` et `opacity`. La FAQ et l'accordéon du menu s'ouvrent d'un coup, la réponse apparaît en fondu (plus d'animation de hauteur ni de `clip-path`).
-- **En-tête** : hauteur fixe (56 px sur téléphone, 72 px sur ordinateur) ; il ne rétrécit plus au défilement.
+- **En-tête, comme la maquette** : marine, collé en haut, 56 px, toujours visible. Logo DUVAL, six liens (Services, Tarifs, Réalisations, Zones, À propos, Contact) sans sous-menu à partir de 900 px, bouton d'appel de 34 px (« Appeler » sur téléphone, le numéro sur ordinateur), bouton à trois barres jusqu'à 900 px. Réglages : `--entete-bouton`, `--entete-bouton-pad`, `--logo`, `--marge-maquette`, `--nav-ecart`.
+- **Pied de page, comme la maquette** : logo et présentation, Contact, Horaires du bureau, Le site (4 liens), puis mentions, SIRET et « Site de démonstration, entreprise fictive. ». Les listes de services et de communes du pied ont disparu : ces pages restent accessibles depuis Services, Zones et le menu du téléphone.
+- **Retirés car absents de la maquette** : le bandeau du haut (urgence, e-mail, ouvert ou fermé), la barre fixe du bas sur téléphone, la pastille « Appeler maintenant », le bouton « Haut de page », le masquage de l'en-tête au défilement et la pulsation du bouton de l'en-tête (celle du hero reste).
+- **Cibles tactiles** : les boutons de l'en-tête (34 px) et les liens du pied sont plus petits que les 48 px demandés au départ, car la maquette prime pour ces deux zones. Pour revenir à 48 px : `--entete-bouton:48px`.
 - **Tailles** : seules les tailles de texte, rayons, ombres et dimensions clés (marges, sections, cibles, tuyau) sont en variables ; les petits espacements internes restent dans les règles.
 
 ## Organisation
@@ -72,6 +75,4 @@ La palette bleue et les polices de cette passe sont remplacées par l'habillage 
 - **Téléphone** : sur un écran de moins de 40rem, les services, les avis et la galerie défilent au doigt, avec un indicateur « 2 / 6 ». Les longs paragraphes s'arrêtent à 3 lignes avec « Lire la suite » : le texte reste complet dans la page (lecteurs d'écran, référencement). La seconde phrase du sous-titre du hero et la phrase de présentation du pied de page sont masquées sur téléphone (texte inchangé, visible dès la tablette).
 - **Espacement des sections** : 2,5rem de marge intérieure en haut et en bas de chaque section sur téléphone.
 - **Formulaire** : nom, téléphone, type d'intervention et code postal sont visibles ; l'e-mail et le message sont dans un repli natif (`details`) « Ajouter des précisions », qui marche sans JavaScript. Si une adresse remplie automatiquement est invalide, le repli s'ouvre sur elle.
-- **Bloc d'urgence sur téléphone** : un seul bouton « Appeler maintenant », le grand numéro réapparaît à partir de la tablette.
-- **Retour en haut** : affiché seulement sur ordinateur ; sur téléphone, l'en-tête revient dès qu'on remonte.
 - **Photos** : `picture` avec une source téléphone limitée à 480 et 800 px de large, même sur un écran très dense.

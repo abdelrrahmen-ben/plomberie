@@ -68,7 +68,7 @@ const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const anime = document.documentElement.classList.contains("js-anime");
 const souris = matchMedia("(hover: hover) and (pointer: fine)");
 const telephone = matchMedia("(max-width: 39.99rem)");
-const ordinateur = matchMedia("(min-width: 75rem)");
+const ordinateur = matchMedia("(min-width: 56.25rem)");  // menu de l'en-tête visible (maquette : 900 px)
 
 /* Petite aide : une seule mise à jour par image pendant le défilement. */
 function surDefilement(fn) {
@@ -78,7 +78,7 @@ function surDefilement(fn) {
 }
 
 /* ---------- menuMobile ----------
-   Bouton « Menu » du téléphone : ouvre un panneau plein écran.
+   Bouton menu (trois barres) du téléphone et de la tablette : ouvre un panneau plein écran.
    Fermeture par « Fermer », la touche Échap ou un clic sur un lien. La page ne défile pas derrière,
    et le focus reste dans le panneau tant qu'il est ouvert. */
 function menuMobile() {
@@ -120,8 +120,7 @@ function menuMobile() {
 }
 
 /* ---------- sousMenus ----------
-   Téléphone : « Services » et « Zones » s'ouvrent en accordéon dans le panneau (hauteur animée en CSS).
-   Ordinateur : les sous-menus s'ouvrent au survol et au clavier (CSS) ; Échap les referme. */
+   Dans le panneau du menu, « Services » et « Zones » s'ouvrent en accordéon. */
 function sousMenus() {
   document.querySelectorAll(".accordeon-bouton").forEach((b) => {
     b.addEventListener("click", () => {
@@ -130,59 +129,6 @@ function sousMenus() {
       document.getElementById(b.getAttribute("aria-controls")).classList.toggle("deplie", !ouvert);
     });
   });
-  document.querySelectorAll(".menu .a-sous").forEach((li) => {
-    li.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      li.classList.add("replie");
-      li.querySelector("a").focus();
-    });
-    li.addEventListener("mouseleave", () => li.classList.remove("replie"));
-    li.addEventListener("focusout", (e) => { if (!li.contains(e.relatedTarget)) li.classList.remove("replie"); });
-  });
-}
-
-/* ---------- entete ----------
-   Ordinateur : l'en-tête passe de 80 à 64 px dès que la page a défilé de plus de 40 px.
-   Téléphone : l'en-tête se masque quand on descend et revient dès qu'on remonte. */
-function entete() {
-  const e = document.querySelector(".entete");
-  if (!e) return;
-  let avant = scrollY;
-  surDefilement(() => {
-    const y = scrollY, ecart = y - avant;
-    e.classList.toggle("compact", y > 40);
-    if (y < 80 || ecart < -6 || document.documentElement.classList.contains("menu-ouvert")) e.classList.remove("cache");
-    else if (ecart > 6) e.classList.add("cache");
-    if (Math.abs(ecart) > 6 || y < 80) avant = y;
-  });
-  // au clavier, l'en-tête revient dès qu'il reçoit le focus
-  e.addEventListener("focusin", () => e.classList.remove("cache"));
-}
-
-/* ---------- barreBas ----------
-   Les deux boutons du bas (téléphone) glissent depuis le bas une fois le haut de page passé,
-   et se rangent pendant la saisie dans le formulaire (le clavier prend la place). */
-function barreBas() {
-  const barre = document.querySelector(".barre-bas");
-  if (!barre) return;
-  const haut = document.querySelector(".hero, .tete-page");
-  let hautVisible = false, saisie = false;
-  const maj = () => {
-    const cacher = hautVisible || saisie;
-    barre.classList.toggle("cachee", cacher);
-    barre.inert = cacher;
-  };
-  if (haut && "IntersectionObserver" in window) {
-    new IntersectionObserver((e) => { hautVisible = e[0].isIntersecting; maj(); }, { rootMargin: "0px 0px -35% 0px" }).observe(haut);
-  }
-  document.addEventListener("focusin", (e) => { if (e.target.closest("form") && e.target.matches("input, select, textarea")) { saisie = true; maj(); } });
-  document.addEventListener("focusout", (e) => { if (e.target.closest("form")) { setTimeout(() => { saisie = !!(document.activeElement && document.activeElement.closest("form") && document.activeElement.matches("input, select, textarea")); maj(); }, 50); } });
-  // clavier ouvert sans focus détecté (certains navigateurs) : la zone visible rétrécit fortement
-  if (window.visualViewport) visualViewport.addEventListener("resize", () => {
-    const clavier = visualViewport.height < innerHeight * 0.75;
-    if (clavier !== saisie && document.activeElement && document.activeElement.matches("input, select, textarea")) { saisie = clavier; maj(); }
-  });
-  maj();
 }
 
 /* ---------- defilementDoux ----------
@@ -392,7 +338,7 @@ function effetsBoutons() {
     b.addEventListener("animationend", (e) => { if (e.animationName === "onde") b.classList.remove("onde"); });
   });
   if (!souris.matches) return;
-  const aimants = [...document.querySelectorAll(".hero .actions .bouton, .tete-page .actions .bouton, .urgence-bloc .bouton, .pastille-appel, .panneau-devis button[type=submit]")];
+  const aimants = [...document.querySelectorAll(".hero .actions .bouton, .tete-page .actions .bouton, .urgence-bloc .bouton, .panneau-devis button[type=submit]")];
   let px = 0, py = 0, attente = false;
   const maj = () => {
     attente = false;
@@ -416,11 +362,11 @@ function effetsBoutons() {
 }
 
 /* ---------- pulsation ----------
-   Le bouton orange « Appeler » de l'en-tête et du hero émet un anneau doux toutes les 5 s,
+   Le bouton corail « Appeler » du hero émet un anneau doux toutes les 5 s,
    jusqu'à ce que le visiteur fasse quoi que ce soit sur la page. */
 function pulsation() {
   if (!anime) return;
-  const boutons = document.querySelectorAll(".entete-appeler, .entete-urgence, .hero .bouton-appel");
+  const boutons = document.querySelectorAll(".hero .bouton-appel");
   boutons.forEach((b) => {
     const a = document.createElement("span");
     a.className = "anneau"; a.setAttribute("aria-hidden", "true");
@@ -514,19 +460,6 @@ function replis() {
 function liensAnimes() {
   if (!anime) return;
   document.querySelectorAll("main p a:not(.bouton):not(.gros-numero), main li > a.tel").forEach((a) => a.classList.add("lien-anime"));
-}
-
-/* ---------- retourHaut ----------
-   Ordinateur : petit bouton texte « Haut de page », visible après 600 px de défilement. */
-function retourHaut() {
-  const b = document.querySelector(".retour-haut");
-  if (!b) return;
-  surDefilement(() => b.classList.toggle("visible", scrollY > 600));
-  b.addEventListener("click", () => {
-    scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" });
-    const contenu = document.getElementById("contenu");
-    if (contenu) contenu.focus({ preventScroll: true });
-  });
 }
 
 /* ---------- statutOuvert ----------
@@ -655,8 +588,6 @@ function formulaire() {
 /* ---------- Lancement ---------- */
 menuMobile();
 sousMenus();
-entete();
-barreBas();
 defilementDoux();
 titreHero();
 replis();
@@ -669,6 +600,5 @@ pulsation();
 progression();
 parallaxe();
 liensAnimes();
-retourHaut();
 statutOuvert();
 formulaire();

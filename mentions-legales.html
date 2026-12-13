@@ -33,30 +33,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="bandeau-haut"><div class="conteneur">
-  <p><span class="urgence-txt">Urgence 24h/24 · 7j/7</span> · <a class="tel" href="tel:+33387000000">03 87 00 00 00</a></p>
-  <p><a href="mailto:contact@plomberie-duval.example">contact@plomberie-duval.example</a></p>
-  <p class="a-droite"><span class="statut" data-statut hidden></span><span>Metz et 30 km autour</span></p>
-</div></div>
 <header class="entete">
-  <div class="conteneur entete-ligne">
-    <a class="logo " href="index.html"><svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focusable="false"><g class="logo-trait" fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M4 4H14A16 16 0 0 1 14 36H4Z"/><path d="M46 0V26A10 10 0 0 0 66 26V0"/><path d="M80.5 -4L98 36L115.5 -4"/><path d="M112.5 44L130 4L147.5 44M120.8 25H139.2"/><path d="M160 0V36H180"/></g><path class="logo-eau" d="M50 20H62V26A6 6 0 0 1 50 26Z"/></svg><span class="visuellement-cache">Plomberie Duval, accueil</span></a>
-    <nav class="menu" aria-label="Navigation principale"><ul>
-  <li><a href="index.html">Accueil</a></li>
-  <li class="a-sous"><a href="services.html">Services</a><ul class="sous"><li><a href="depannage-fuite-metz.html">Dépannage fuite et canalisation</a></li><li><a href="chaudiere-metz.html">Installation et remplacement de chaudière</a></li><li><a href="entretien-chaudiere-metz.html">Entretien annuel de chaudière</a></li><li><a href="salle-de-bain-metz.html">Salle de bain</a></li><li><a href="debouchage-metz.html">Débouchage</a></li><li><a href="recherche-de-fuite-metz.html">Recherche de fuite</a></li><li><a class="sous-tout" href="services.html">Tous les services</a></li></ul></li>
-  <li class="a-sous"><a href="zones.html">Zones</a><ul class="sous"><li><a href="plombier-montigny-les-metz.html">Plombier à Montigny-lès-Metz</a></li><li><a href="plombier-woippy.html">Plombier à Woippy</a></li><li><a href="plombier-longeville-les-metz.html">Plombier à Longeville-lès-Metz</a></li><li><a href="plombier-marly.html">Plombier à Marly</a></li><li><a href="plombier-ars-sur-moselle.html">Plombier à Ars-sur-Moselle</a></li><li><a href="plombier-maizieres-les-metz.html">Plombier à Maizières-lès-Metz</a></li><li><a href="plombier-hagondange.html">Plombier à Hagondange</a></li><li><a href="plombier-thionville.html">Plombier à Thionville</a></li><li><a class="sous-tout" href="zones.html">Toutes les zones</a></li></ul></li>
-  <li><a href="tarifs.html">Tarifs</a></li>
-  <li><a href="realisations.html">Réalisations</a></li>
-  <li><a href="a-propos.html">À propos</a></li>
-  <li><a href="contact.html">Contact</a></li>
-</ul></nav>
-    <a class="bouton bouton-appel entete-urgence" href="tel:+33387000000"><span class="mot-urgence">Appel d'urgence</span> 03 87 00 00 00</a>
-    <a class="bouton bouton-appel entete-appeler" href="tel:+33387000000">Appeler</a>
-    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="panneau">Menu</button>
-  </div>
+  <a class="logo" href="index.html" aria-label="Plomberie Duval, accueil"><svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focusable="false"><g class="logo-trait" fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M4 4H14A16 16 0 0 1 14 36H4Z"/><path d="M46 0V26A10 10 0 0 0 66 26V0"/><path d="M80.5 -4L98 36L115.5 -4"/><path d="M112.5 44L130 4L147.5 44M120.8 25H139.2"/><path d="M160 0V36H180"/></g><path class="logo-eau" d="M50 20H62V26A6 6 0 0 1 50 26Z"/></svg></a>
+  <nav class="nav" aria-label="Menu principal"><a href="services.html">Services</a><a href="tarifs.html">Tarifs</a><a href="realisations.html">Réalisations</a><a href="zones.html">Zones</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></nav>
+  <div class="entete-actions"><a class="bouton bouton-appel" href="tel:+33387000000"><span class="num-court">Appeler</span><span class="num-long tel">03 87 00 00 00</span></a><button class="bouton bouton-clair bouton-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="panneau"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 </header>
 <div class="panneau" id="panneau" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="panneau-haut"><a class="logo " href="index.html"><svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focusable="false"><g class="logo-trait" fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M4 4H14A16 16 0 0 1 14 36H4Z"/><path d="M46 0V26A10 10 0 0 0 66 26V0"/><path d="M80.5 -4L98 36L115.5 -4"/><path d="M112.5 44L130 4L147.5 44M120.8 25H139.2"/><path d="M160 0V36H180"/></g><path class="logo-eau" d="M50 20H62V26A6 6 0 0 1 50 26Z"/></svg><span class="visuellement-cache">Plomberie Duval, accueil</span></a><button class="bouton-fermer" type="button">Fermer</button></div>
+  <div class="panneau-haut"><a class="logo" href="index.html" aria-label="Plomberie Duval, accueil"><svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focusable="false"><g class="logo-trait" fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M4 4H14A16 16 0 0 1 14 36H4Z"/><path d="M46 0V26A10 10 0 0 0 66 26V0"/><path d="M80.5 -4L98 36L115.5 -4"/><path d="M112.5 44L130 4L147.5 44M120.8 25H139.2"/><path d="M160 0V36H180"/></g><path class="logo-eau" d="M50 20H62V26A6 6 0 0 1 50 26Z"/></svg></a><button class="bouton-fermer" type="button">Fermer</button></div>
   <ul class="panneau-liens">
     <li><a href="index.html">Accueil</a></li>
     <li><button class="accordeon-bouton" type="button" aria-expanded="false" aria-controls="acc-services">Services</button>
@@ -79,21 +62,15 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 <p>Voir aussi nos <a href="cgv.html">conditions générales de vente</a> et la page <a href="contact.html">contact</a>.</p></div></section>
 </main>
 <footer class="pied">
-  <div class="conteneur">
+  <div class="pied-contenu">
     <div class="pied-grille">
-      <div><a class="logo " href="index.html"><svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focusable="false"><g class="logo-trait" fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M4 4H14A16 16 0 0 1 14 36H4Z"/><path d="M46 0V26A10 10 0 0 0 66 26V0"/><path d="M80.5 -4L98 36L115.5 -4"/><path d="M112.5 44L130 4L147.5 44M120.8 25H139.2"/><path d="M160 0V36H180"/></g><path class="logo-eau" d="M50 20H62V26A6 6 0 0 1 50 26Z"/></svg><span class="visuellement-cache">Plomberie Duval, accueil</span></a><p>Plombier chauffagiste installé à Metz depuis 2009. Dépannage, chauffage et salles de bain, à Metz et 30 km autour.</p>
-        <p class="pied-contact"><a class="numero-pied tel" href="tel:+33387000000">03 87 00 00 00</a><br><a href="mailto:contact@plomberie-duval.example">contact@plomberie-duval.example</a></p>
-        <p class="pied-adresse">12 rue de l&#x27;Exemple, 57000 Metz</p></div>
-      <nav aria-label="Services"><h2>Services</h2><ul><li><a href="depannage-fuite-metz.html">Dépannage fuite et canalisation</a></li><li><a href="chaudiere-metz.html">Installation et remplacement de chaudière</a></li><li><a href="entretien-chaudiere-metz.html">Entretien annuel de chaudière</a></li><li><a href="salle-de-bain-metz.html">Salle de bain</a></li><li><a href="debouchage-metz.html">Débouchage</a></li><li><a href="recherche-de-fuite-metz.html">Recherche de fuite</a></li></ul></nav>
-      <nav aria-label="Zones d'intervention"><h2>Zones</h2><ul><li><a href="plombier-montigny-les-metz.html">Plombier à Montigny-lès-Metz</a></li><li><a href="plombier-woippy.html">Plombier à Woippy</a></li><li><a href="plombier-longeville-les-metz.html">Plombier à Longeville-lès-Metz</a></li><li><a href="plombier-marly.html">Plombier à Marly</a></li><li><a href="plombier-ars-sur-moselle.html">Plombier à Ars-sur-Moselle</a></li><li><a href="plombier-maizieres-les-metz.html">Plombier à Maizières-lès-Metz</a></li><li><a href="plombier-hagondange.html">Plombier à Hagondange</a></li><li><a href="plombier-thionville.html">Plombier à Thionville</a></li></ul></nav>
-      <div><h2>Contact et horaires</h2><dl class="horaires"><dt>Lundi au vendredi</dt><dd>07h30 – 18h30</dd><dt>Samedi</dt><dd>08h00 – 16h00</dd></dl><p class="pied-urgences">Urgences 24h/24, 7j/7 par téléphone.</p>
-        <ul class="liens"><li><a href="contact.html">Contact et devis</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="blog.html">Conseils</a></li></ul></div>
+      <div class="pied-marque"><svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focusable="false"><g class="logo-trait" fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M4 4H14A16 16 0 0 1 14 36H4Z"/><path d="M46 0V26A10 10 0 0 0 66 26V0"/><path d="M80.5 -4L98 36L115.5 -4"/><path d="M112.5 44L130 4L147.5 44M120.8 25H139.2"/><path d="M160 0V36H180"/></g><path class="logo-eau" d="M50 20H62V26A6 6 0 0 1 50 26Z"/></svg><p>Plombier chauffagiste installé à Metz depuis 2009. Dépannage, chauffage et salles de bain, à Metz et 30 km autour.</p></div>
+      <div><h2>Contact</h2><ul><li><a class="tel" href="tel:+33387000000">03 87 00 00 00</a></li><li>contact@plomberie-duval.example</li><li>12 rue de l&#x27;Exemple, 57000 Metz</li></ul></div>
+      <div><h2>Horaires du bureau</h2><ul><li>Lundi au vendredi, 07h30 à 18h30</li><li>Samedi, 08h00 à 16h00</li><li>Urgences 24h/24, 7j/7 par téléphone</li></ul></div>
+      <nav aria-label="Le site"><h2>Le site</h2><ul><li><a href="services.html">Services</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     </div>
-    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET 123 456 789 00012 (fictif)</span><span>Site de démonstration – entreprise fictive. Photos d'illustration Unsplash.</span></div>
+    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET 123 456 789 00012 (fictif)</span><span>Site de démonstration, entreprise fictive.</span></div>
   </div>
 </footer>
-<a class="bouton bouton-appel pastille-appel" href="tel:+33387000000">Appeler maintenant · 03 87 00 00 00</a>
-<div class="barre-bas"><a class="bouton bouton-appel" href="tel:+33387000000">Appeler</a><a class="bouton bouton-bleu" href="contact.html#devis">Devis gratuit</a></div>
-<button class="retour-haut" type="button">Haut de page</button>
 </body>
 </html>

@@ -87,10 +87,6 @@ GOUTTE_SVG = ('<svg class="goutte" viewBox="0 0 40 56" aria-hidden="true" focusa
               '<ellipse cx="20" cy="50" rx="18" ry="4.5"/><ellipse cx="20" cy="50" rx="11" ry="3"/></svg>')
 
 
-def logo(classe=""):
-    return f'<a class="logo {classe}" href="index.html">{LOGO_SVG}<span class="visuellement-cache">{E(SITE["nom"])}, accueil</span></a>'
-
-
 # ---------- Éléments communs ----------
 def entete(courant):
     def lien(href, texte, cle):
@@ -98,22 +94,17 @@ def entete(courant):
         return f'<a href="{href}"{cur}>{E(texte)}</a>'
     sous_services = "".join(f'<li><a href="{s["page"]}">{E(s["nom"])}</a></li>' for s in SITE["services"])
     sous_zones = "".join(f'<li><a href="{c["page"]}">Plombier à {E(c["nom"])}</a></li>' for c in SITE["communes"])
-    menu = f"""<nav class="menu" aria-label="Navigation principale"><ul>
-  <li>{lien("index.html", "Accueil", "accueil")}</li>
-  <li class="a-sous">{lien("services.html", "Services", "services")}<ul class="sous">{sous_services}<li><a class="sous-tout" href="services.html">Tous les services</a></li></ul></li>
-  <li class="a-sous">{lien("zones.html", "Zones", "zones")}<ul class="sous">{sous_zones}<li><a class="sous-tout" href="zones.html">Toutes les zones</a></li></ul></li>
-  <li>{lien("tarifs.html", "Tarifs", "tarifs")}</li>
-  <li>{lien("realisations.html", "Réalisations", "realisations")}</li>
-  <li>{lien("a-propos.html", "À propos", "a-propos")}</li>
-  <li>{lien("contact.html", "Contact", "contact")}</li>
-</ul></nav>"""
+    # Menu de la maquette V2 : six liens, sans sous-menu (l'accueil passe par le logo)
+    menu = ('<nav class="nav" aria-label="Menu principal">' + lien("services.html", "Services", "services") + lien("tarifs.html", "Tarifs", "tarifs")
+            + lien("realisations.html", "Réalisations", "realisations") + lien("zones.html", "Zones", "zones")
+            + lien("a-propos.html", "À propos", "a-propos") + lien("contact.html", "Contact", "contact") + "</nav>")
     acc_s = "".join(f'<li><a href="{s["page"]}">{E(s["nom"])}</a></li>' for s in SITE["services"])
     acc_z = "".join(f'<li><a href="{c["page"]}">{E(c["nom"])}</a></li>' for c in SITE["communes"])
     def plien(href, texte, cle):
         cur = ' aria-current="page"' if cle == courant else ""
         return f'<li><a href="{href}"{cur}>{E(texte)}</a></li>'
     panneau = f"""<div class="panneau" id="panneau" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="panneau-haut">{logo()}<button class="bouton-fermer" type="button">Fermer</button></div>
+  <div class="panneau-haut"><a class="logo" href="index.html" aria-label="{E(SITE["nom"])}, accueil">{LOGO_SVG}</a><button class="bouton-fermer" type="button">Fermer</button></div>
   <ul class="panneau-liens">
     {plien("index.html", "Accueil", "accueil")}
     <li><button class="accordeon-bouton" type="button" aria-expanded="false" aria-controls="acc-services">Services</button>
@@ -128,41 +119,26 @@ def entete(courant):
   </ul>
   <div class="panneau-pied">{bouton_appel()}<p>{E(SITE["urgences"])}.</p></div>
 </div>"""
-    bandeau = f"""<div class="bandeau-haut"><div class="conteneur">
-  <p><span class="urgence-txt">Urgence 24h/24 · 7j/7</span> · <a class="tel" href="{TEL_LIEN}">{TEL}</a></p>
-  <p><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
-  <p class="a-droite"><span class="statut" data-statut hidden></span><span>Metz et {SITE["geo"]["rayonKm"]} km autour</span></p>
-</div></div>"""
-    return f"""{bandeau}
-<header class="entete">
-  <div class="conteneur entete-ligne">
-    {logo()}
-    {menu}
-    <a class="bouton bouton-appel entete-urgence" href="{TEL_LIEN}"><span class="mot-urgence">Appel d'urgence</span> {TEL}</a>
-    <a class="bouton bouton-appel entete-appeler" href="{TEL_LIEN}">Appeler</a>
-    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="panneau">Menu</button>
-  </div>
+    return f"""<header class="entete">
+  <a class="logo" href="index.html" aria-label="{E(SITE["nom"])}, accueil">{LOGO_SVG}</a>
+  {menu}
+  <div class="entete-actions"><a class="bouton bouton-appel" href="{TEL_LIEN}"><span class="num-court">Appeler</span><span class="num-long tel">{TEL}</span></a><button class="bouton bouton-clair bouton-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="panneau"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 </header>
 {panneau}"""
 
 
 def pied():
-    serv = "".join(f'<li><a href="{s["page"]}">{E(s["nom"])}</a></li>' for s in SITE["services"])
-    zon = "".join(f'<li><a href="{c["page"]}">Plombier à {E(c["nom"])}</a></li>' for c in SITE["communes"])
-    hor = "".join(f'<dt>{E(h["libelle"])}</dt><dd>{h["ouverture"].replace(":", "h")} – {h["fermeture"].replace(":", "h")}</dd>' for h in SITE["horaires"])
+    hor = "".join(f'<li>{E(h["libelle"])}, {h["ouverture"].replace(":", "h")} à {h["fermeture"].replace(":", "h")}</li>' for h in SITE["horaires"])
     a = SITE["adresse"]
     return f"""<footer class="pied">
-  <div class="conteneur">
+  <div class="pied-contenu">
     <div class="pied-grille">
-      <div>{logo()}<p>Plombier chauffagiste installé à Metz depuis {SITE["creation"]}. Dépannage, chauffage et salles de bain, à Metz et {SITE["geo"]["rayonKm"]} km autour.</p>
-        <p class="pied-contact"><a class="numero-pied tel" href="{TEL_LIEN}">{TEL}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
-        <p class="pied-adresse">{E(a["rue"])}, {a["cp"]} {E(a["ville"])}</p></div>
-      <nav aria-label="Services"><h2>Services</h2><ul>{serv}</ul></nav>
-      <nav aria-label="Zones d'intervention"><h2>Zones</h2><ul>{zon}</ul></nav>
-      <div><h2>Contact et horaires</h2><dl class="horaires">{hor}</dl><p class="pied-urgences">{E(SITE["urgences"])}.</p>
-        <ul class="liens"><li><a href="contact.html">Contact et devis</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="blog.html">Conseils</a></li></ul></div>
+      <div class="pied-marque">{LOGO_SVG}<p>Plombier chauffagiste installé à Metz depuis {SITE["creation"]}. Dépannage, chauffage et salles de bain, à Metz et {SITE["geo"]["rayonKm"]} km autour.</p></div>
+      <div><h2>Contact</h2><ul><li><a class="tel" href="{TEL_LIEN}">{TEL}</a></li><li>{E(SITE["email"])}</li><li>{E(a["rue"])}, {a["cp"]} {E(a["ville"])}</li></ul></div>
+      <div><h2>Horaires du bureau</h2><ul>{hor}<li>{E(SITE["urgences"])}</li></ul></div>
+      <nav aria-label="Le site"><h2>Le site</h2><ul><li><a href="services.html">Services</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     </div>
-    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET {E(SITE["siret"])}</span><span>Site de démonstration – entreprise fictive. Photos d'illustration Unsplash.</span></div>
+    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET {E(SITE["siret"])}</span><span>Site de démonstration, entreprise fictive.</span></div>
   </div>
 </footer>"""
 
@@ -277,7 +253,6 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), de
     if fil:
         blocs.append(jsonld_fil(fil, fichier))
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in blocs)
-    devis_href = "#devis" if devis_ici else "contact.html#devis"
     PAGES[fichier] = {"title": title, "description": description}
     doc = f"""<!DOCTYPE html>
 <html lang="fr">
@@ -318,9 +293,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 {corps}
 </main>
 {pied()}
-<a class="bouton bouton-appel pastille-appel" href="{TEL_LIEN}">Appeler maintenant · {TEL}</a>
-<div class="barre-bas"><a class="bouton bouton-appel" href="{TEL_LIEN}">Appeler</a><a class="bouton bouton-bleu" href="{devis_href}">Devis gratuit</a></div>
-<button class="retour-haut" type="button">Haut de page</button>
 </body>
 </html>
 """
