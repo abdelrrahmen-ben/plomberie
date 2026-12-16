@@ -183,7 +183,7 @@ def pied():
       <div><h2>Horaires du bureau</h2><ul>{hor}<li>{E(SITE["urgences"])}</li></ul></div>
       <nav aria-label="Le site"><h2>Le site</h2><ul><li><a href="services.html">Services</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     </div>
-    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET {E(SITE["siret"])}</span><span>Site de démonstration, entreprise fictive.</span></div>
+    <div class="pied-bas"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV</a><span>SIRET {E(SITE["siret"])}</span><span>Site de démonstration, entreprise fictive.</span><a href="https://abdelben.fr/">Site réalisé par Abdel Ben</a></div>
   </div>
 </footer>"""
 
