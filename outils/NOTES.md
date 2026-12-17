@@ -100,3 +100,12 @@ La palette bleue et les polices de cette passe sont remplacées par l'habillage 
 - **Espacement des sections** : 2,5rem de marge intérieure en haut et en bas de chaque section sur téléphone.
 - **Formulaire** : nom, téléphone, type d'intervention et code postal sont visibles ; l'e-mail et le message sont dans un repli natif (`details`) « Ajouter des précisions », qui marche sans JavaScript. Si une adresse remplie automatiquement est invalide, le repli s'ouvre sur elle.
 - **Photos** : `picture` avec une source téléphone limitée à 480 et 800 px de large, même sur un écran très dense.
+
+
+## Signature commune avec abdelben.fr (décembre 2026)
+- Texte en Public Sans (polices/public-sans-latin.woff2), titres à empattements propres au métier.
+- Petits titres au-dessus des titres de section : `SURTITRES` et `ajouter_surtitres()` dans outils/build.py (ajoutés à la génération, dans `<main>` seulement). Pour en ajouter un : début du titre → petit mot.
+- Couleurs d'accompagnement et réglages `--sig-*` dans `:root` de style.css ; bloc « Signature commune » en fin de style.css.
+- Barre « Appeler / Devis » du bas : visible seulement quand aucun bouton d'appel ou de devis, formulaire ou pied de page n'est à l'écran (site.js, fin du fichier). Sans JavaScript, elle reste affichée.
+- Fondu entre les pages (@view-transition), questions fréquentes animées, mouvement coupé si « réduire les animations ».
+- Duval : titres en Zilla Slab, laiton (#B8893B) pour les détails, bleu pâle pour le dépannage, cartes de service sans cadre pastel, en-tête qui se cache en descendant.

@@ -132,6 +132,25 @@ GOUTTE_SVG = ('<svg class="goutte" viewBox="0 0 40 56" aria-hidden="true" focusa
               '<ellipse cx="20" cy="50" rx="18" ry="4.5"/><ellipse cx="20" cy="50" rx="11" ry="3"/></svg>')
 
 
+# ---------- Petits titres au-dessus des titres de section (signature commune aux sites d'Abdel Ben) ----------
+SURTITRES = {'Six métiers de la plomberie': 'Services', 'Comment se passe un dépannage': 'Méthode', 'Ce que vous payez': 'Tarifs', 'Une fuite en ce moment': 'Urgence', 'Chantiers récents': 'Réalisations', "Ce qu'en disent les clients": 'Avis clients', 'Où nous intervenons': 'Zones', 'Questions fréquentes': 'Questions', "Comment se passe l'intervention": 'Méthode', 'Nos autres services': 'Services', 'Communes voisines': 'Zones', 'Nous joindre': 'Contact', 'Qui sommes-nous': "L'entreprise", 'Nos engagements': 'Engagements', 'Demande de devis gratuit': 'Devis gratuit', 'Prix de départ': 'Tarifs', 'Les communes autour de Metz': 'Zones', 'À Metz, tous les quartiers': 'Metz', 'Nos services à': 'Services', 'Les prix indicatifs': 'Tarifs'}
+
+
+def ajouter_surtitres(doc):
+    debut, fin = doc.find("<main"), doc.find("</main>")
+    if debut < 0 or fin < 0:
+        return doc
+
+    def remplacer(m):
+        texte = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        for cle, petit in SURTITRES.items():
+            if texte.startswith(cle):
+                return f'<div class="titre-bloc"><p class="surtitre" aria-hidden="true">{E(petit)}</p>{m.group(0)}</div>'
+        return m.group(0)
+    milieu = re.sub(r"<h2([^>]*)>(.*?)</h2>", remplacer, doc[debut:fin], flags=re.S)
+    return doc[:debut] + milieu + doc[fin:]
+
+
 # ---------- Éléments communs ----------
 def entete(courant):
     def lien(href, texte, cle):
@@ -322,8 +341,8 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), de
 <meta name="twitter:description" content="{E(description)}">
 <meta name="twitter:image" content="{unsplash_absolu(og_image, 1200)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23{COULEUR_MARINE[1:]}'/%3E%3Cpath d='M16 5.5c4.6 6 7.4 9.4 7.4 13.1a7.4 7.4 0 0 1-14.8 0c0-3.7 2.8-7.1 7.4-13.1z' fill='%23{COULEUR_ACCENT[1:]}'/%3E%3C/svg%3E">
-<link rel="preload" href="polices/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="polices/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/zilla-slab-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>/* Animations seulement si le visiteur ne demande pas moins de mouvement. Sans JavaScript, tout reste visible. */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anime");</script>
@@ -337,12 +356,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 {corps}
 </main>
 {pied()}
+<div class="barre-appel">{bouton_appel("Appeler")}<a class="bouton bouton-contour" href="contact.html">Devis gratuit</a></div>
 </body>
 </html>
 """
     # une seule adresse pour l'accueil : « / » (Vercel redirige /index.html vers /)
     doc = doc.replace('href="index.html"', 'href="./"').replace(BASE + "/index.html", BASE + "/")
-    SORTIES[fichier] = doc                              # écrit seulement si tous les contrôles passent
+    SORTIES[fichier] = ajouter_surtitres(doc)                              # écrit seulement si tous les contrôles passent
 
 
 # ---------- Blocs réutilisés ----------
@@ -426,14 +446,14 @@ def accueil():
 
 <section class="section" id="services">
   <div class="conteneur">
-    <div class="tete-section deux-colonnes"><h2>Six métiers, un seul interlocuteur</h2><p>Nos services de plomberie et de chauffage. Les prix affichés sont des prix de départ TTC : le montant exact figure sur le devis, que vous signez avant qu'on commence.</p></div>
+    <div class="tete-section deux-colonnes"><h2>Six métiers de la plomberie et du chauffage</h2><p>Les prix affichés sont des prix de départ TTC. Le montant exact figure sur le devis, que vous signez avant le début des travaux.</p></div>
     {cartes_services()}
   </div>
 </section>
 
 <section class="section fond-clair" id="depannage">
   <div class="conteneur">
-    <div class="tete-section"><h2>Comment se passe un dépannage</h2><p>Quatre étapes, et aucune surprise sur le prix.</p></div>
+    <div class="tete-section"><h2>Comment se passe un dépannage</h2><p>Quatre étapes. Le prix est annoncé avant chaque intervention.</p></div>
     <ol class="parcours">{parcours}</ol>
   </div>
 </section>
@@ -452,7 +472,7 @@ def accueil():
 
 <section class="section carrousel" id="realisations" aria-label="Réalisations">
   <div class="conteneur">
-    <div class="carrousel-tete"><div class="tete-section deux-colonnes"><h2>Chantiers récents autour de Metz</h2><p>Douches, chauffe-eau, radiateurs, réseaux refaits : quelques travaux avec leur durée.</p></div>
+    <div class="carrousel-tete"><div class="tete-section deux-colonnes"><h2>Chantiers récents autour de Metz</h2><p>Douches, chauffe-eau, radiateurs et réseaux refaits autour de Metz, avec la durée de chaque chantier.</p></div>
       <div class="carrousel-boutons"><button class="carrousel-prec" type="button">Précédent</button><button class="carrousel-suiv" type="button">Suivant</button></div></div>
     <ul class="piste" tabindex="0" aria-label="Photos de chantiers, faites défiler horizontalement">{real}</ul>
     <a class="lien-fort" href="realisations.html">Voir toutes les réalisations</a>
@@ -469,7 +489,7 @@ def accueil():
 
 <section class="section" id="zones">
   <div class="conteneur duo">
-    <div><div class="tete-section"><h2>Où nous intervenons</h2><p>Metz et {SITE["geo"]["rayonKm"]} km autour, avec le délai moyen pour une urgence. Chaque commune a sa page. Votre commune n'y est pas ? Appelez, on vous dit tout de suite si on peut venir.</p></div>
+    <div><div class="tete-section"><h2>Où nous intervenons</h2><p>Metz et {SITE["geo"]["rayonKm"]} km autour, avec le délai moyen pour une urgence. Chaque commune a sa page. Si la vôtre n'y figure pas, appelez : nous vous disons tout de suite si nous pouvons venir.</p></div>
       {liste_delais()}
       <a class="lien-fort" href="zones.html">Toutes les zones d'intervention</a></div>
     {formulaire()}

@@ -116,7 +116,7 @@ SERVICES = {
         "chapo": "Remplacer une baignoire par une douche de plain-pied, poser un WC suspendu ou tout refaire : on s'occupe de la plomberie et on coordonne le chantier pour que vous sachiez qui fait quoi, et quand.",
         "probleme": [
             "Une salle de bain vieillit par les joints et par la plomberie cachée : un siphon qui fuit sous le bac, une évacuation trop faible, des robinets qui entartrent. Et les besoins changent : une baignoire devient difficile à enjamber, une famille s'agrandit, on veut gagner de la place.",
-            "Le plus difficile n'est pas de choisir le carrelage mais d'anticiper les contraintes : pente d'évacuation pour une douche de plain-pied, solidité du mur pour un WC suspendu, emplacement des arrivées d'eau.",
+            "Le plus délicat, c'est d'anticiper les contraintes : pente d'évacuation pour une douche de plain-pied, solidité du mur pour un WC suspendu, emplacement des arrivées d'eau.",
         ],
         "solution": [
             "On vient mesurer et vérifier ces points avant de chiffrer. Le devis sépare la dépose, la plomberie, la fourniture et la pose de chaque équipement, pour que vous puissiez comparer et arbitrer. Les meubles et la faïence peuvent être fournis par vous ou par nous.",
@@ -335,7 +335,7 @@ BLOG = [
         "photo": "photo-1637939157381-fe0d03755314", "alt": "Goutte d'eau tombant d'un robinet",
         "resume": "Couper l'eau, protéger l'électricité, limiter les dégâts, puis appeler : l'ordre compte.",
         "sections": [
-            (None, ["Une fuite surprend toujours au mauvais moment : un dimanche soir, juste avant de partir au travail, en pleine nuit. Bonne nouvelle, les gestes qui limitent vraiment les dégâts sont simples, et ils tiennent en quelques minutes. Voici l'ordre dans lequel les faire."]),
+            (None, ["Une fuite surprend toujours au mauvais moment : un dimanche soir, juste avant de partir au travail, en pleine nuit. Les gestes qui limitent les dégâts sont simples et prennent quelques minutes. Voici dans quel ordre les faire."]),
             ("1. Couper l'arrivée d'eau", [
                 "C'est le geste qui compte le plus. Le robinet d'arrêt général se trouve en principe près du compteur d'eau : dans une cave, un placard technique, un regard dans le jardin, ou sur le palier dans un immeuble. Il suffit de le tourner dans le sens des aiguilles d'une montre jusqu'à la butée.",
                 "Si la fuite vient d'un seul appareil (WC, lave-linge, évier), un petit robinet d'arrêt est souvent placé juste avant lui. Le fermer permet de garder l'eau dans le reste du logement. Profitez d'un jour calme pour repérer ces robinets : le jour de la fuite, vous gagnerez de précieuses minutes.",

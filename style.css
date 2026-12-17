@@ -4,9 +4,9 @@
    RÉGLAGES : toutes les couleurs, polices, tailles de texte, rayons et ombres sont dans :root, ici.
    Nulle part ailleurs dans ce fichier. Les blocs @media ne font que changer ces variables ou la mise en page. */
 /* Polices hébergées sur le site (licence SIL OFL), jeu de caractères latin : aucune requête vers Google */
-@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(polices/barlow-400.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(polices/barlow-600.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(polices/barlow-semi-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Zilla Slab";font-style:normal;font-weight:500;font-display:swap;src:url(polices/zilla-slab-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Zilla Slab";font-style:normal;font-weight:600;font-display:swap;src:url(polices/zilla-slab-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(polices/public-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   /* ===== Couleurs (maquette V2). Contrastes AA vérifiés sur chaque couple texte/fond utilisé. ===== */
   --marine:#14284B;        /* en-tête, bandeaux, bloc d'urgence, pied de page ; texte blanc : 14,6 */
@@ -28,6 +28,11 @@
   --blanc:#FFFFFF;
   --sur-marine:#C9D3E6;    /* texte secondaire sur marine : 9,7 */
   --trait-clair:rgba(255,255,255,.22);
+  /* Couleurs d'accompagnement (signature commune) : laiton pour les détails, bleu très pâle pour un fond de section */
+  --laiton:#B8893B;        /* traits des petits titres, numéros ; jamais en texte */
+  --laiton-fonce:#7E5A1C;  /* texte laiton sur fond clair : 5,6 sur beige */
+  --bleu-pale:#E6EDF5;     /* fond de la section « Comment se passe un dépannage » */
+  --sig-detail:var(--laiton); --sig-surtitre:var(--doux); --sig-surtitre-sombre:var(--sur-marine); --sig-filet:var(--bord); --sig-courbe:var(--ease);
   --erreur:#B42318; --erreur-fond:#FDECEA; --vert-ouvert:#3DDC84;
   /* Pastels autour des photos de cartes (maquette V2) */
   --pastel-1:#A9C3DC; --pastel-2:#E0BFA3; --pastel-3:#B5D0BE; --pastel-4:#E3D2A5; --pastel-5:#BFCBE3; --pastel-6:#DDB9BE;
@@ -44,9 +49,9 @@
   --anneau-focus:0 0 0 3px rgba(47,93,158,.35);
 
   /* ===== Polices (maquette V2) : deux familles, une ou deux graisses chacune ===== */
-  --police-titre:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
-  --police-texte:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --graisse-titre:700; --graisse-forte:600; --graisse-texte:400;
+  --police-titre:"Zilla Slab",Rockwell,Georgia,serif;
+  --police-texte:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --graisse-titre:600; --graisse-forte:600; --graisse-texte:400;
 
   /* ===== Tailles de texte (téléphone ; changées plus bas pour la tablette et l'ordinateur) ===== */
   --t1:2.125rem;        /* h1 : 34 px */
@@ -624,3 +629,54 @@ p{text-wrap:pretty}
   .progression,.goutte,.anneau,.effets{display:none!important}
 }
 @media print{.entete,.panneau,.panneau-devis,.progression{display:none!important}}
+
+/* =====================================================================
+   Signature commune aux sites d'Abdel Ben (portfolio, Plomberie Duval, Atelier Garnier) :
+   texte en Public Sans, titres à empattements, petits titres avec un trait, couleur de détail,
+   barre d'appel visible seulement quand aucun bouton d'appel ou de devis n'est à l'écran,
+   fondu entre les pages, questions qui s'ouvrent en douceur.
+   ===================================================================== */
+:root{interpolate-size:allow-keywords}
+h1,h2,h3,h4{letter-spacing:-.01em}
+.titre-bloc{min-width:0}
+.surtitre{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:600 .8125rem/1.3 var(--police-texte);letter-spacing:.08em;text-transform:uppercase;color:var(--sig-surtitre)}
+.surtitre::before{content:"";flex:0 0 24px;height:1.5px;background:var(--sig-detail)}
+.fond-marine .surtitre,.pied .surtitre,.section-urgence .surtitre{color:var(--sig-surtitre-sombre)}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .32s var(--sig-courbe),content-visibility .32s allow-discrete}
+details[open]::details-content{block-size:auto}
+/* Barre d'appel : glisse hors de l'écran quand un bouton d'appel ou de devis est déjà visible */
+.barre-appel{transition:transform .34s var(--sig-courbe),visibility 0s}
+.sig .barre-appel:not(.barre-visible){transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .34s var(--sig-courbe),visibility 0s .34s}
+@media (min-width:48rem){
+  .barre-appel{display:grid;left:auto;right:24px;bottom:24px;width:380px;padding:10px;border:1px solid var(--sig-filet);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 48px -24px rgba(0,0,0,.35)}
+}
+/* Passage d'une page à l'autre : fondu court, l'en-tête reste en place */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .entete{view-transition-name:entete}
+  ::view-transition-old(root){animation:sig-sortie .2s var(--sig-courbe) both}
+  ::view-transition-new(root){animation:sig-entree .36s var(--sig-courbe) both}
+}
+@keyframes sig-sortie{to{opacity:0}}
+@keyframes sig-entree{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.barre-appel,details::details-content{transition:none}}
+
+/* Duval : bleu pâle pour le déroulé, laiton pour les numéros et les puces */
+#depannage{background:var(--bleu-pale)}
+.faq summary::before,.faq summary::after{background:var(--laiton-fonce)}
+/* En-tête qui s'efface en descendant (site.js) */
+.entete{transition:transform .4s var(--ease),box-shadow .3s ease-out}
+.entete.defile{box-shadow:0 10px 28px -18px rgba(20,40,75,.55)}
+.entete.cachee{transform:translateY(-100%)}
+/* Barre d'appel du bas (nouvelle sur Duval) */
+.barre-appel{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--bord);box-shadow:var(--ombre-barre)}
+.barre-appel .bouton{min-height:48px;justify-content:center}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (min-width:48rem){body{padding-bottom:0}}
+/* Duval : cartes de service plus sobres (signature commune) : plus de cadre pastel ni d'ombre, un filet */
+:root{--pastel-cadre:0px}
+.carte{box-shadow:none;border:1px solid var(--bord)}
+.carte-photo picture{border-radius:var(--rayon-carte) var(--rayon-carte) 0 0}
+.carte-pied{border-top:1px solid var(--bord);padding-top:.9rem}
+/* Zilla Slab : chiffres alignés (et non « elzéviriens ») pour les notes, durées et prix */
+body,.confiance b,.chiffres b,.tableau-prix td,.carte-prix b,.gros-numero{font-variant-numeric:lining-nums tabular-nums}

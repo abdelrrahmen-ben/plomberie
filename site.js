@@ -610,3 +610,41 @@ parallaxe();
 liensAnimes();
 statutOuvert();
 formulaire();
+
+
+/* ---------- signature : barre d'appel intelligente (commune aux sites d'Abdel Ben) ----------
+   La barre « Appeler / Devis » du bas n'apparaît que quand aucun bouton d'appel ou de devis n'est visible
+   (haut de page, en-tête, formulaire, pied de page). Sans JavaScript, elle reste affichée. */
+(function () {
+  const barre = document.querySelector(".barre-appel");
+  if (!barre) return;
+  document.documentElement.classList.add("sig");
+  const cibles = [...document.querySelectorAll('a.bouton[href^="tel:"], a.bouton[href*="devis"], a.bouton[href*="contact"], form, .pied')]
+    .filter((el) => !el.closest(".barre-appel, .panneau"));
+  if (!("IntersectionObserver" in window) || !cibles.length) { barre.classList.add("barre-visible"); return; }
+  const visibles = new Set();
+  const voir = new IntersectionObserver((entrees) => {
+    entrees.forEach((e) => (e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)));
+    barre.classList.toggle("barre-visible", visibles.size === 0);
+  }, { rootMargin: "0px 0px -84px 0px" });
+  cibles.forEach((c) => voir.observe(c));
+})();
+
+
+/* ---------- signature : en-tête qui s'efface quand on descend et revient dès qu'on remonte ---------- */
+(function () {
+  const entete = document.querySelector(".entete");
+  if (!entete) return;
+  let avant = scrollY, attente = false;
+  const maj = () => {
+    attente = false;
+    const y = scrollY, ecart = y - avant;
+    entete.classList.toggle("defile", y > 8);
+    const occupe = entete.contains(document.activeElement) || !document.getElementById("panneau")?.hidden;
+    if (y < 160 || ecart < -6 || occupe) entete.classList.remove("cachee");
+    else if (ecart > 6) entete.classList.add("cachee");
+    if (Math.abs(ecart) > 6) avant = y;
+  };
+  addEventListener("scroll", () => { if (!attente) { attente = true; requestAnimationFrame(maj); } }, { passive: true });
+  maj();
+})();
