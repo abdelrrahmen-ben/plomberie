@@ -1,0 +1,11 @@
+# Fichiers de travail : jamais servis aux visiteurs, renvoyés vers l'accueil.
+/outils/* / 301
+/archive/* / 301
+/design-system/* / 301
+/maquette/* / 301
+/captures/* / 301
+/.gitignore / 301
+/.vercelignore / 301
+/vercel.json / 301
+/LISEZMOI.md / 301
+/SECURITE-CONFORMITE.md / 301
