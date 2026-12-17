@@ -291,7 +291,7 @@ MENTIONS = [
 ]
 
 # ---------- Politique de confidentialité (page confidentialite.html) ----------
-# Décrit le site tel qu'il est : aucun cookie, polices et photos servies par le site, formulaire de devis.
+# Décrit le site tel qu'il est : aucun cookie, statistiques Cloudflare Web Analytics sans cookie, polices et photos servies par le site, formulaire de devis.
 CONFIDENTIALITE = [
     ("Responsable du traitement", ["Plomberie Duval, 12 rue de l'Exemple, 57000 Metz, contact@plomberie-duval.example. Site de démonstration : l'entreprise est fictive."]),
     ("Données du formulaire de devis", [
@@ -300,11 +300,12 @@ CONFIDENTIALITE = [
         "Durée : 12 mois après notre dernier échange si aucun chantier ne suit. Si un chantier suit, pendant la durée du contrat, puis le devis et la facture sont archivés 10 ans, comme l'exige la loi comptable.",
         "Destinataires : Plomberie Duval uniquement. Le formulaire transite par un service d'envoi de formulaires : [À COMPLÉTER : nom, pays d'hébergement et contrat de sous-traitance]. Vos données ne sont ni vendues ni louées."]),
     ("Hébergement et journaux techniques", ["Le site est hébergé par Cloudflare, Inc. (États-Unis). Comme tout hébergeur, Cloudflare enregistre l'adresse IP et le navigateur des visiteurs dans des journaux techniques, pour faire fonctionner et protéger le site. Base légale : notre intérêt légitime à assurer la sécurité du site. Ce transfert hors de l'Union européenne s'appuie sur la certification de Cloudflare, Inc. au cadre de protection des données UE-États-Unis (Data Privacy Framework), reconnu par la décision d'adéquation de la Commission européenne du 10 juillet 2023."]),
-    ("Cookies et ressources tierces", ["Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni aucun traceur : aucun bandeau de consentement n'est donc nécessaire. Les polices et les photos sont servies par le site lui-même : aucune autre entreprise ne reçoit votre adresse IP quand vous lisez nos pages.",
+    ("Mesure d'audience", ["Nous utilisons Cloudflare Web Analytics, le service de statistiques de notre hébergeur, pour connaître la fréquentation du site et sa vitesse. Il recueille la page consultée, la page de provenance, le type de navigateur et d'appareil, le pays et le temps de chargement. Il ne dépose aucun cookie et n'enregistre rien sur votre appareil : il produit uniquement des statistiques globales. Base légale : notre intérêt légitime à connaître la fréquentation du site. Le script est chargé depuis static.cloudflareinsights.com ; les données sont traitées par Cloudflare, Inc., dans les conditions de transfert décrites ci-dessus. Durée : fixée par Cloudflare, qui ne la publie pas."]),
+    ("Cookies et ressources tierces", ["Ce site ne dépose aucun cookie et n'utilise aucun traceur nécessitant votre consentement : aucun bandeau n'est donc nécessaire. Les polices et les photos sont servies par le site lui-même ; seul le script de statistiques décrit ci-dessus vient d'un service de Cloudflare, déjà hébergeur du site.",
         "Le bouton WhatsApp et les liens d'appel n'envoient rien avant que vous cliquiez. Si vous nous écrivez sur WhatsApp, le service est fourni par WhatsApp (groupe Meta), selon sa propre politique de confidentialité."]),
     ("Vos droits", ["Vous pouvez accéder à vos données, les corriger, les faire effacer, en limiter l'usage, vous opposer à leur traitement et en demander une copie. Écrivez à contact@plomberie-duval.example : nous répondons sous un mois. Si la réponse ne vous satisfait pas, vous pouvez saisir la CNIL (cnil.fr, 3 place de Fontenoy, 75007 Paris)."]),
     ("Sécurité", ["Le site est servi uniquement en HTTPS, avec des en-têtes de sécurité qui limitent les scripts autorisés. En cas de fuite de données, nous prévenons la CNIL sous 72 heures et, si le risque est élevé, les personnes concernées."]),
-    ("Mise à jour", ["Politique mise à jour le 13 décembre 2026."]),
+    ("Mise à jour", ["Politique mise à jour le 17 décembre 2026."]),
 ]
 
 # ---------- CGV ----------
