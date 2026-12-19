@@ -17,7 +17,7 @@ const SITE = /*SITE-DEBUT*/{
   "geo": { "lat": 49.1193, "lng": 6.1757, "rayonKm": 30 },
   // Adresse publique du site, sans barre finale (ex. « https://www.plomberie-duval.fr »).
   // Tant qu'elle est vide, les balises canonical sont commentées et le sitemap utilise une adresse d'exemple.
-  "siteWeb": "https://plomberie-puce.vercel.app",
+  "siteWeb": "https://plomberie.abdelben.fr",
   "creation": 2009,
   "siret": "123 456 789 00012 (fictif)",
   "horaires": [
@@ -26,6 +26,7 @@ const SITE = /*SITE-DEBUT*/{
   ],
   "urgences": "Urgences 24h/24, 7j/7 par téléphone",
   "deplacement": { "metz": 39, "zone": 55 },
+  "tauxHoraire": 60,
   // Majoration de la main-d'œuvre la nuit, le week-end et les jours fériés, en pourcentage.
   "majoration": 50,
   "services": [

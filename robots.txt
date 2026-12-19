@@ -3,4 +3,4 @@ Allow: /
 Disallow: /archive/
 Disallow: /outils/
 
-Sitemap: https://plomberie-puce.vercel.app/sitemap.xml
+Sitemap: https://plomberie.abdelben.fr/sitemap.xml

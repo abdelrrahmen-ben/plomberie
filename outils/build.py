@@ -41,7 +41,7 @@ SORTIES = {}                                           # fichier -> HTML, écrit
 
 def remplir_jetons():
     """Remplace dans les textes de contenu.py les chiffres repris de SITE ({metz}, {prix_chaudiere}…)."""
-    jetons = {"metz": SITE["deplacement"]["metz"], "zone": SITE["deplacement"]["zone"], "rayon": SITE["geo"]["rayonKm"],
+    jetons = {"taux": SITE["tauxHoraire"], "metz": SITE["deplacement"]["metz"], "zone": SITE["deplacement"]["zone"], "rayon": SITE["geo"]["rayonKm"],
               "majoration": SITE["majoration"], "creation": SITE["creation"]}
     jetons.update({"prix_" + sv["id"].replace("-", "_"): prix_txt(sv["prix"]) for sv in SITE["services"] if sv["prix"] is not None})
     def r(v):
@@ -390,10 +390,10 @@ def bloc_urgence(titre="Besoin d'une intervention urgente ?", niveau="h3"):
 def tableau_prix():
     lignes = "".join(f'<tr><th scope="row"><a href="{s["page"]}">{E(s["nom"])}</a></th><td>{"Sur devis" if s["prix"] is None else "dès " + prix_txt(s["prix"])}</td></tr>' for s in SITE["services"])
     d = SITE["deplacement"]
-    lignes += f'<tr><th scope="row">Déplacement dépannage à Metz</th><td>{d["metz"]} €</td></tr><tr><th scope="row">Déplacement dépannage jusqu\'à {SITE["geo"]["rayonKm"]} km</th><td>{d["zone"]} €</td></tr><tr><th scope="row">Taux horaire de main-d\'œuvre</th><td>[À COMPLÉTER] € TTC</td></tr><tr><th scope="row">Déplacement pour un devis</th><td>Gratuit</td></tr><tr><th scope="row">Nuits, week-ends et jours fériés, sur la main-d\'œuvre</th><td>+{SITE["majoration"]} %</td></tr>'
+    lignes += f'<tr><th scope="row">Déplacement dépannage à Metz</th><td>{d["metz"]} €</td></tr><tr><th scope="row">Déplacement dépannage jusqu\'à {SITE["geo"]["rayonKm"]} km</th><td>{d["zone"]} €</td></tr><tr><th scope="row">Taux horaire de main-d\'œuvre</th><td>{SITE["tauxHoraire"]} € TTC</td></tr><tr><th scope="row">Déplacement pour un devis</th><td>Gratuit</td></tr><tr><th scope="row">Nuits, week-ends et jours fériés, sur la main-d\'œuvre</th><td>+{SITE["majoration"]} %</td></tr>'
     return f"""<table class="tableau-prix"><caption>Prix de départ TTC, main-d'œuvre comprise.</caption>
 <thead><tr><th scope="col">Prestation</th><th scope="col">Prix</th></tr></thead><tbody>{lignes}</tbody></table>
-<p class="mention-prix">TVA comprise. Devis écrit, détaillé et gratuit avant toute intervention, même en urgence. Paiement après intervention.</p>"""
+<p class="mention-prix">TVA comprise. Devis écrit, détaillé et gratuit avant toute intervention, même en urgence. Dépannage payé après l'intervention.</p>"""
 
 
 def galerie(sizes):
@@ -428,7 +428,7 @@ def accueil():
     <h1>Plombier chauffagiste à Metz, dépannage 24h/24 · 7j/7</h1>
     <p class="sous-titre">Intervention en 1 h environ à Metz, devis gratuit avant chaque travail, artisan assuré en décennale.<span class="suite"> Un plombier décroche, vous donne un prix et vient avec les pièces.</span></p>
     <div class="actions"><a class="bouton bouton-appel bouton-double" href="{TEL_LIEN}"><span>Appel d'urgence</span><span class="tel">{TEL}</span></a><a class="bouton bouton-clair" href="#devis">Devis gratuit</a></div>
-    <ul class="mentions"><li>Devis écrit et gratuit</li><li>Paiement après intervention</li><li>Garantie décennale</li></ul>
+    <ul class="mentions"><li>Devis écrit et gratuit</li><li>Dépannage payé après l'intervention</li><li>Garantie décennale</li></ul>
   </div>
 </section>
 
@@ -549,7 +549,7 @@ def page_service(s):
     <h2>Notre solution</h2>{"".join(f"<p>{E(x)}</p>" for x in t["solution"])}
     <h2>Comment se passe l'intervention</h2><ol class="etapes">{etapes}</ol>
     <h2>Durée</h2><p>{E(t["duree"])}</p>
-    <h2>Prix</h2><div class="encadre">{prix}<p>Main-d'œuvre comprise, TVA comprise. Déplacement pour un dépannage : {d["metz"]} € à Metz, {d["zone"]} € jusqu'à {SITE["geo"]["rayonKm"]} km ; gratuit pour un devis. Paiement après intervention.</p></div>
+    <h2>Prix</h2><div class="encadre">{prix}<p>Main-d'œuvre comprise, TVA comprise. Déplacement pour un dépannage : {d["metz"]} € à Metz, {d["zone"]} € jusqu'à {SITE["geo"]["rayonKm"]} km ; gratuit pour un devis. Dépannage payé après l'intervention.</p></div>
     <h2>Questions fréquentes</h2>{faq_html(t["faq"])}
   </article>
   <aside class="colonne-cote">
@@ -616,7 +616,7 @@ def page_tarifs():
   <p>Pour un prix adapté à votre situation, <a href="contact.html#devis">demandez un devis gratuit</a> ou consultez la page de chaque <a href="services.html">service</a>.</p>
 </div></section>"""
     page("tarifs.html", "Tarifs plombier à Metz, prix TTC annoncés | Duval",
-         "Tarifs de Plomberie Duval à Metz : prix de départ TTC des dépannages et travaux, déplacement, majorations, paiement après intervention.",
+         "Tarifs de Plomberie Duval à Metz : prix de départ TTC des dépannages et travaux, déplacement, majorations, dépannage payé après intervention.",
          corps, courant="tarifs", fil=fil)
 
 
@@ -689,7 +689,7 @@ def page_cgv():
     corps = tete_page(fil, "Conditions générales de vente", "Devis, prix, paiement, rétractation et garanties : les règles qui s'appliquent à nos interventions.", actions=False) + f"""
 <section class="section"><div class="conteneur texte-long">{sec}<p>Questions ? Consultez nos <a href="tarifs.html">tarifs</a> ou <a href="contact.html">contactez-nous</a>.</p></div></section>"""
     page("cgv.html", "Conditions générales de vente | Plomberie Duval",
-         "Conditions générales de vente de Plomberie Duval : devis gratuit, prix TTC, majorations, paiement après intervention, rétractation, garanties.",
+         "Conditions générales de vente de Plomberie Duval : devis gratuit, prix TTC, majorations, paiement du dépannage après intervention, rétractation, garanties.",
          corps, fil=fil)
 
 
