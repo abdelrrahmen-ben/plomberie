@@ -328,7 +328,7 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), de
 <meta name="description" content="{E(description)}">
 {canon}
 <meta name="theme-color" content="{COULEUR_MARINE}">
-<meta name="format-detection" content="telephone=no">
+<meta name="format-detection" content="telephone=no">{'<meta name="robots" content="noindex">' if fichier == "404.html" else ""}
 <meta property="og:type" content="{"article" if fichier.startswith("blog-") else "website"}">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="{E(SITE["nom"])}">
@@ -734,6 +734,13 @@ def page_article(a):
     page(a["page"], a["title"], a["description"], corps, courant="blog", fil=fil, jsonld=[ld], og_image=a["photo"])
 
 
+def page_404():
+    corps = tete_page([("Accueil", "index.html"), ("Page introuvable", "")], "Page introuvable",
+                      "Cette adresse ne mène à aucune page. Elle a peut-être changé. Revenez à l'accueil ou appelez-nous.")
+    page("404.html", "Page introuvable | Plomberie Duval",
+         "Cette page n'existe pas ou plus. Revenez à l'accueil de Plomberie Duval ou appelez-nous.", corps)
+
+
 def toutes_les_pages():
     page_services()
     for s_ in SITE["services"]:
@@ -751,6 +758,7 @@ def toutes_les_pages():
     page_blog()
     for a in C.BLOG:
         page_article(a)
+    page_404()
 
 
 ETAPES = [accueil, toutes_les_pages]
@@ -758,7 +766,7 @@ ETAPES = [accueil, toutes_les_pages]
 def sitemap_robots():
     """Génère sitemap.xml et robots.txt avec l'adresse BASE (SITE.siteWeb, ou l'adresse d'exemple tant qu'il est vide)."""
     jour = datetime.date.today().isoformat()
-    urls = "".join(f"  <url><loc>{BASE}/{'' if f == 'index.html' else f}</loc><lastmod>{jour}</lastmod></url>\n" for f in PAGES)
+    urls = "".join(f"  <url><loc>{BASE}/{'' if f == 'index.html' else f}</loc><lastmod>{jour}</lastmod></url>\n" for f in PAGES if f != "404.html")
     with open(RACINE / "sitemap.xml", "w", encoding="utf-8") as fh:
         fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     with open(RACINE / "robots.txt", "w", encoding="utf-8") as fh:
@@ -787,6 +795,9 @@ if __name__ == "__main__":
     for f in ETAPES:
         f()
     controles()
+    # page 404 : servie à n'importe quelle adresse, donc liens depuis la racine
+    SORTIES["404.html"] = re.sub(r'((?:href|src)=")(?!https?:|/|#|data:|tel:|mailto:)(?:\./)?', r"\1/", SORTIES["404.html"])
+    SORTIES["404.html"] = re.sub(r'srcset="[^"]*"', lambda m: re.sub(r'(["\s,])(images/)', r"\1/\2", m[0]), SORTIES["404.html"])
     telecharger_photos()
     for fichier, doc in SORTIES.items():
         (RACINE / fichier).write_text(doc, encoding="utf-8")

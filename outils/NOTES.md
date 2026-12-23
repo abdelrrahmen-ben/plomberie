@@ -109,3 +109,6 @@ La palette bleue et les polices de cette passe sont remplacées par l'habillage 
 - Barre « Appeler / Devis » du bas : visible seulement quand aucun bouton d'appel ou de devis, formulaire ou pied de page n'est à l'écran (site.js, fin du fichier). Sans JavaScript, elle reste affichée.
 - Fondu entre les pages (@view-transition), questions fréquentes animées, mouvement coupé si « réduire les animations ».
 - Duval : titres en Zilla Slab, laiton (#B8893B) pour les détails, bleu pâle pour le dépannage, cartes de service sans cadre pastel, en-tête qui se cache en descendant.
+
+## Page 404 (23/12/2026)
+`wrangler.jsonc` demande à Cloudflare d'afficher `404.html` pour une adresse inconnue (sinon, page vide). `.assetsignore` liste les fichiers de travail à ne pas envoyer en ligne.

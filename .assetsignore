@@ -1,0 +1,17 @@
+# Fichiers jamais envoyés sur le site par Cloudflare (même écriture que .gitignore).
+.git
+.gitignore
+.vercelignore
+.assetsignore
+.wrangler
+.DS_Store
+.env*
+node_modules
+wrangler.jsonc
+vercel.json
+/outils
+/archive
+/design-system
+/maquette
+/captures
+*.md

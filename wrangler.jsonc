@@ -1,0 +1,10 @@
+// Réglage de l'hébergement Cloudflare (Workers, fichiers statiques).
+{
+  "name": "plomberie",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./",
+    // Adresse inconnue : afficher 404.html (sinon, page vide).
+    "not_found_handling": "404-page"
+  }
+}
