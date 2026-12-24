@@ -5,3 +5,4 @@ maquette/
 .env*
 archive/
 SECURITE-CONFORMITE.md
+.wrangler/

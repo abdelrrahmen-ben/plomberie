@@ -112,3 +112,11 @@ La palette bleue et les polices de cette passe sont remplacées par l'habillage 
 
 ## Page 404 (23/12/2026)
 `wrangler.jsonc` demande à Cloudflare d'afficher `404.html` pour une adresse inconnue (sinon, page vide). `.assetsignore` liste les fichiers de travail à ne pas envoyer en ligne.
+
+## Démos personnalisées pour la prospection (décembre 2026)
+
+- Un lien `plomberie.abdelben.fr/?prospect=CODE` affiche la page d'accueil au nom d'un prospect. Tout se passe dans
+  `programme/index.js` (serveur), `prospect.js` et `prospect.css`. Sans code, la démo normale est servie telle quelle.
+- Les informations viennent du programme `prospection` (dossier `prospection/` du projet abdelben.fr), à mettre en ligne en premier.
+- Après un changement de `index.html`, relancer `python3 tests/parcours.py` dans ce dossier `prospection/` : le test vérifie
+  qu'aucune donnée de Plomberie Duval n'apparaît sur la démo d'un prospect.

@@ -1,5 +1,6 @@
 # Fichiers de travail : jamais servis aux visiteurs, renvoyés vers l'accueil.
 /outils/* / 301
+/programme/* / 301
 /archive/* / 301
 /design-system/* / 301
 /maquette/* / 301

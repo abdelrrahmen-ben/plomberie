@@ -1,10 +1,16 @@
 // Réglage de l'hébergement Cloudflare (Workers, fichiers statiques).
 {
   "name": "plomberie",
+  "main": "programme/index.js",
   "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    // Le programme ne passe avant les fichiers que pour l'accueil (démos personnalisées) et le suivi.
+    "run_worker_first": ["/", "/api/suivi"],
     // Adresse inconnue : afficher 404.html (sinon, page vide).
     "not_found_handling": "404-page"
-  }
+  },
+  // Programme privé du dossier « prospection » du portfolio : à mettre en ligne AVANT celui-ci.
+  "services": [{ "binding": "PROSPECTION", "service": "prospection", "entrypoint": "Demo" }]
 }

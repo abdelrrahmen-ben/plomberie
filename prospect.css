@@ -1,0 +1,7 @@
+/* Démo personnalisée seulement (voir programme/index.js). */
+.prospect{padding:.75rem 1rem;background:var(--surface);color:var(--encre);font-size:.875rem;line-height:1.45;border-bottom:1px solid var(--bord)}
+.prospect>*{max-width:75rem;margin-inline:auto}
+.prospect button{padding:.75rem .25rem;margin:-.75rem 0;border:0;background:none;color:var(--bleu);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.prospect summary{display:inline-block;padding:.35rem 0;color:var(--bleu);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.prospect-nom{font:600 1.25rem/1.15 var(--police-titre);color:var(--blanc);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.entete .logo{min-width:0}
