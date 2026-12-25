@@ -5,3 +5,6 @@
 .prospect summary{display:inline-block;padding:.35rem 0;color:var(--bleu);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 .prospect-nom{font:600 1.25rem/1.15 var(--police-titre);color:var(--blanc);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .entete .logo{min-width:0}
+.prospect-contact{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-block:.625rem}
+.prospect .prospect-plait{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.25rem;border-radius:.5rem;background:var(--bleu);color:var(--blanc);font-size:1rem;font-weight:600;text-decoration:none}
+.prospect-contact span a{display:inline-block;padding:.75rem 0;color:var(--bleu);font-weight:600;white-space:nowrap}
