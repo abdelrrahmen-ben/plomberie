@@ -88,14 +88,14 @@ export function personnaliser(page, p, code, apercu) {
     .on('a[href^="tel:"]', attribut("href", lienTel))
     // Accueil
     .on(".hero h1", texte(`${p.entreprise}, votre ${p.activite.toLowerCase()} à ${p.ville}`))
-    .on(".hero .sous-titre", texte("Expliquez-nous votre problème ou votre projet : nous vous répondons et préparons votre devis."))
+    .on(".hero .sous-titre", texte("Expliquez-nous votre problème ou votre projet : nous vous répondons et préparons votre devis."))
     .on(".bouton-double span:first-child", texte("Appeler"))
     // Services
     .on("#services h2", texte("Nos services"))
-    .on("#services .tete-section > p", texte("Textes d'exemple : chaque service peut être modifié, ajouté ou retiré."))
+    .on("#services .tete-section > p", texte("Textes d'exemple : chaque service peut être modifié, ajouté ou retiré."))
     .on(".carte-prix", interieur("Tarif<b>Sur devis</b>"))
     .on("#depannage .tete-section > p", texte("Un exemple de déroulé, à adapter à votre façon de travailler."))
-    .on("#urgence .urgence-texte > p", texte("Fuite, plus d'eau chaude, WC bouché : appelez, nous vous disons quand nous pouvons passer."))
+    .on("#urgence .urgence-texte > p", texte("Fuite, plus d'eau chaude, WC bouché : appelez, nous vous disons quand nous pouvons passer."))
     // Photos et avis : clairement des exemples
     .on("#realisations h2", texte("Vos chantiers en photos"))
     .on("#realisations .tete-section > p", texte("Photos d'exemple, à remplacer par celles de vos chantiers."))
@@ -106,11 +106,11 @@ export function personnaliser(page, p, code, apercu) {
     // Zone et contact
     .on("#zones .tete-section > p", texte(`${p.ville} et les communes autour. La liste peut être complétée.`))
     .on("#zones .delais", interieur(`<li><b>${ville}</b></li>`))
-    .on(".devis-intro", texte("Formulaire de démonstration : rien n'est envoyé ni enregistré."))
+    .on(".devis-intro", texte("Formulaire de démonstration : rien n'est envoyé ni enregistré."))
     .on(".mention-form.large", retirer)
     .on("form.devis noscript", retirer)
     .on(".confirmation h3", texte("Voilà ce que verra votre client"))
-    .on(".confirmation > p:first-of-type", interieur('Démonstration : rien n\'a été envoyé. Sur votre vrai site, vous recevriez la demande de <span class="confirmation-nom"></span> (<span class="confirmation-tel"></span>).'))
+    .on(".confirmation > p:first-of-type", interieur('Démonstration : rien n\'a été envoyé. Sur votre vrai site, vous recevriez la demande de <span class="confirmation-nom"></span> (<span class="confirmation-tel"></span>).'))
     .on(".confirmation > p:nth-of-type(2)", retirer)
     // Pied de page
     .on(".pied-marque svg", { element(e) { e.replace(`<span class="prospect-nom">${nom}</span>`, html); } })

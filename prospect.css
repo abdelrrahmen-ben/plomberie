@@ -24,7 +24,7 @@ body{padding-bottom:4.5rem}
   .pied{padding-bottom:6rem}
 }
 /* En-tête : le nom fait office de logo, et le menu reste en place */
-.entete .logo{display:flex;align-items:center;gap:.6rem;min-width:0;text-decoration:none}
+.logo{display:flex;align-items:center;gap:.6rem;min-width:0;text-decoration:none}
 .prospect-goutte{flex:none;width:.95rem;height:1.3rem;fill:var(--accent)}
 .prospect-nom{font:600 1.0625rem/1.15 var(--police-titre);color:var(--blanc);overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 @media(min-width:64rem){.prospect-nom{font-size:1.3rem}}
