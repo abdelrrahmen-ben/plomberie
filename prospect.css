@@ -1,10 +1,31 @@
 /* Démo personnalisée seulement (voir programme/index.js). */
-.prospect{padding:.75rem 1rem;background:var(--surface);color:var(--encre);font-size:.875rem;line-height:1.45;border-bottom:1px solid var(--bord)}
-.prospect>*{max-width:75rem;margin-inline:auto}
-.prospect button{padding:.75rem .25rem;margin:-.75rem 0;border:0;background:none;color:var(--bleu);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
-.prospect summary{display:inline-block;padding:.35rem 0;color:var(--bleu);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
-.prospect-nom{font:600 1.25rem/1.15 var(--police-titre);color:var(--blanc);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.entete .logo{min-width:0}
-.prospect-contact{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-block:.625rem}
-.prospect .prospect-plait{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.25rem;border-radius:.5rem;background:var(--bleu);color:var(--blanc);font-size:1rem;font-weight:600;text-decoration:none}
-.prospect-contact span a{display:inline-block;padding:.75rem 0;color:var(--bleu);font-weight:600;white-space:nowrap}
+/* Bandeau d'information, fin, dans les couleurs de l'en-tête */
+.prospect{background:color-mix(in srgb,var(--marine) 78%,#000);color:#D5DDEA;font-size:.8125rem;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem;padding:.35rem var(--marge-maquette)}
+.prospect-suivi{margin-left:auto!important}
+@media(max-width:47.99rem){.prospect > p:first-child{flex-basis:100%}.prospect-suivi{margin-left:0!important}.prospect details:not([open]){margin-left:auto}}
+.prospect details[open]{flex-basis:100%}
+.prospect p{margin:0}
+.prospect b{color:var(--blanc)}
+.prospect button,.prospect summary,.prospect details a{color:var(--blanc);font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.prospect button{padding:.75rem .25rem;margin:-.75rem 0;border:0;background:none}
+.prospect summary{display:inline-block;padding:.35rem 0}
+.prospect details p{max-width:75ch;padding-bottom:.5rem}
+.prospect :focus-visible{outline-color:var(--blanc)}
+/* Contact : barre en bas sur téléphone, petite carte dans le coin sur ordinateur */
+.prospect-contact{position:fixed;inset:auto 0 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.625rem var(--marge-maquette) calc(.625rem + env(safe-area-inset-bottom));background:var(--surface);color:var(--encre);border-top:1px solid var(--bord);box-shadow:0 -6px 20px -12px rgba(20,40,75,.4)}
+.prospect-contact p a{display:block;padding:.2rem 0;color:var(--bleu);font-size:.9375rem;font-weight:600;white-space:nowrap}
+.prospect-plait{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;border-radius:var(--rayon);background:var(--bleu);color:var(--blanc);font-size:1rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.prospect-plait:hover{background:var(--bleu-fonce)}
+.prospect .prospect-contact :focus-visible{outline-color:var(--marine)}
+body{padding-bottom:4.5rem}
+@media(min-width:64rem){
+  .prospect-contact{inset:auto 1.5rem 1.5rem auto;padding:.75rem .75rem .75rem 1.1rem;border:1px solid var(--bord);border-radius:var(--rayon-carte);box-shadow:0 12px 32px -14px rgba(20,40,75,.5)}
+  body{padding-bottom:0}
+  .pied{padding-bottom:6rem}
+}
+/* En-tête : le nom fait office de logo, et le menu reste en place */
+.entete .logo{display:flex;align-items:center;gap:.6rem;min-width:0;text-decoration:none}
+.prospect-goutte{flex:none;width:.95rem;height:1.3rem;fill:var(--accent)}
+.prospect-nom{font:600 1.0625rem/1.15 var(--police-titre);color:var(--blanc);overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(min-width:64rem){.prospect-nom{font-size:1.3rem}}
+.entete.cachee{transform:none}

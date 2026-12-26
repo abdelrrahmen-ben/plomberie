@@ -60,13 +60,13 @@ export function personnaliser(page, p, code, apercu) {
   };
 
   const plait = "https://wa.me/33771046189?text=" + encodeURIComponent(`Bonjour Abdel, j'ai vu la démo de site pour ${p.entreprise}. Elle me plaît, on peut en parler ?`);
-  const suivi = apercu ? "<p>Aperçu : cette visite n'est pas comptée.</p>"
-    : p.refuse ? "<p>Suivi refusé : vos visites ne sont pas enregistrées.</p>"
-      : `<p class="prospect-suivi">Abdel Ben voit si cette page est consultée. <button type="button" data-refus>Refuser le suivi</button></p>`;
+  const suivi = apercu ? "<span>Aperçu : visite non comptée.</span>"
+    : p.refuse ? "<span>Suivi refusé : vos visites ne sont pas enregistrées.</span>"
+      : `<span>Il voit vos visites. <button type="button" data-refus>Refuser</button></span>`;
   const bandeau = `<aside class="prospect" aria-label="À propos de cette démonstration"${apercu || p.refuse ? "" : ` data-code="${esc(code)}"`}>
-<p><b>Démo préparée par Abdel Ben pour ${nom}.</b> Ce n'est pas son site officiel. Textes et photos d'exemple.</p>
-<p class="prospect-contact"><a class="prospect-plait" href="${esc(plait)}" target="_blank" rel="noopener noreferrer">Ce site me plaît</a> <span>Par WhatsApp, ou au <a href="tel:+33771046189">07 71 04 61 89</a></span></p>${suivi}
-<details><summary>Vos données</summary><p>Abdel Ben (<a href="https://abdelben.fr/">abdelben.fr</a>), créateur de sites internet, utilise vos coordonnées professionnelles pour vous proposer cette démonstration, au titre de son intérêt légitime. Origine : ${esc(p.source.toLowerCase())}. Si le suivi n'est pas refusé, la date de vos visites est enregistrée, sans cookie. Ces données sont hébergées chez Cloudflare, ne sont pas vendues et sont supprimées après 36 mois sans échange, au plus tard. Pour les consulter, les corriger, les faire effacer ou ne plus être contacté, répondez au message reçu. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/">CNIL</a>.</p></details></aside>`;
+<p><b>Démo préparée par Abdel Ben,</b> site non officiel.</p><p class="prospect-suivi">${suivi}</p>
+<details><summary>Vos données</summary><p>Textes et photos d'exemple. Abdel Ben (<a href="https://abdelben.fr/">abdelben.fr</a>), créateur de sites internet, utilise vos coordonnées professionnelles pour vous proposer cette démonstration, au titre de son intérêt légitime. Origine : ${esc(p.source.toLowerCase())}. Si le suivi n'est pas refusé, la date de vos visites est enregistrée, sans cookie. Ces données sont hébergées chez Cloudflare, ne sont pas vendues et sont supprimées après 36 mois sans échange, au plus tard. Pour les consulter, les corriger, les faire effacer ou ne plus être contacté, répondez au message reçu. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/">CNIL</a>.</p></details>
+<div class="prospect-contact"><p>Cette démo vous plaît ?<a href="tel:+33771046189">07 71 04 61 89</a></p><a class="prospect-plait" href="${esc(plait)}" target="_blank" rel="noopener noreferrer">Ce site me plaît</a></div></aside>`;
 
   const r = new HTMLRewriter()
     // En-tête du document et aperçu dans les messageries
@@ -76,14 +76,16 @@ export function personnaliser(page, p, code, apercu) {
     .on('meta[property="og:site_name"]', attribut("content", p.entreprise))
     .on('link[rel="canonical"], meta[property="og:url"], script[type="application/ld+json"]', retirer)
     .on("head", { element(e) { e.append('<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="prospect.css"><script src="prospect.js" defer></script>', html); } })
+    // Démo calme : sans ce script, les effets d'arrivée et de défilement de site.js ne partent pas
+    .on("head script:not([src])", retirer)
+    .on(".progression, .barre-appel", retirer)
     // Marque et menus : une seule page, les liens mènent à ses sections
     .on(".evitement", { element(e) { e.after(bandeau, html); } })
-    .on(".logo", { element(e) { e.setAttribute("href", "#contenu"); e.setAttribute("aria-label", p.entreprise); e.setInnerContent(`<span class="prospect-nom">${nom}</span>`, html); } })
+    .on(".logo", { element(e) { e.setAttribute("href", "#contenu"); e.setAttribute("aria-label", p.entreprise); e.setInnerContent(`<svg class="prospect-goutte" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C8 0 0 9 0 14a8 8 0 0 0 16 0C16 9 8 0 8 0Z"/></svg><span class="prospect-nom">${nom}</span>`, html); } })
     .on(".nav", interieur('<a href="#services">Services</a><a href="#realisations">Réalisations</a><a href="#zones">Zone</a><a href="#devis">Contact</a>'))
     .on(".panneau-liens", interieur('<li><a href="#services">Services</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#zones">Zone</a></li><li><a href="#devis">Contact</a></li>'))
     .on(".panneau-pied p, .lien-fort, .hero .mentions, .confiance, #tarifs, #faq, .carte .etiquette, .carte .bouton-contour", retirer)
     .on('a[href^="tel:"]', attribut("href", lienTel))
-    .on(".barre-appel .bouton-contour", attribut("href", "#devis"))
     // Accueil
     .on(".hero h1", texte(`${p.entreprise}, votre ${p.activite.toLowerCase()} à ${p.ville}`))
     .on(".hero .sous-titre", texte("Expliquez-nous votre problème ou votre projet : nous vous répondons et préparons votre devis."))
