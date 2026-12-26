@@ -213,10 +213,13 @@ function apparitions() {
       lancer(file.shift());
     }
   }
+  // démo personnalisée : la barre de contact, collée en bas du téléphone, ne doit pas cacher le début des effets
+  const contact = document.querySelector(".prospect-contact");
+  const cache = contact && contact.offsetWidth >= document.documentElement.clientWidth ? contact.offsetHeight : 0;
   const voir = new IntersectionObserver((entrees) => {
     entrees.filter((e) => e.isIntersecting).forEach((e) => { voir.unobserve(e.target); file.push(e.target); });
     pompe();
-  }, { rootMargin: "0px 0px -8% 0px" });
+  }, { rootMargin: `0px 0px -${Math.round(innerHeight * 0.08 + cache)}px 0px` });
   const pris = new Set();
   groupes.forEach(([classe, selecteur, enfants, ms]) => {
     document.querySelectorAll(selecteur).forEach((el) => {

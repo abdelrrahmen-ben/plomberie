@@ -76,9 +76,7 @@ export function personnaliser(page, p, code, apercu) {
     .on('meta[property="og:site_name"]', attribut("content", p.entreprise))
     .on('link[rel="canonical"], meta[property="og:url"], script[type="application/ld+json"]', retirer)
     .on("head", { element(e) { e.append('<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="prospect.css"><script src="prospect.js" defer></script>', html); } })
-    // Démo calme : sans ce script, les effets d'arrivée et de défilement de site.js ne partent pas
-    .on("head script:not([src])", retirer)
-    .on(".progression, .barre-appel", retirer)
+    .on(".barre-appel", retirer) // remplacée par la barre de contact du bandeau
     // Marque et menus : une seule page, les liens mènent à ses sections
     .on(".evitement", { element(e) { e.after(bandeau, html); } })
     .on(".logo", { element(e) { e.setAttribute("href", "#contenu"); e.setAttribute("aria-label", p.entreprise); e.setInnerContent(`<svg class="prospect-goutte" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C8 0 0 9 0 14a8 8 0 0 0 16 0C16 9 8 0 8 0Z"/></svg><span class="prospect-nom">${nom}</span>`, html); } })
