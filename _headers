@@ -1,8 +1,10 @@
 # En-têtes de sécurité appliqués par Cloudflare Pages (vercel.json n'est pas lu par Cloudflare).
 # L'affichage dans la fenêtre de démo est autorisé uniquement depuis https://abdelben.fr.
+# Entreprise fictive : masquée dans Google (X-Robots-Tag). robots.txt reste ouvert, sinon Google ne lirait pas cette consigne.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-qoQa3bhq51Fyas4VW/2xtwdGVKEc8mcE3qwzPuCtaVg='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self' https://abdelben.fr; object-src 'none'; base-uri 'self'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+  X-Robots-Tag: noindex
