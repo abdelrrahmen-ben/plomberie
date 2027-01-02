@@ -770,3 +770,42 @@ h3{letter-spacing:-.015em}
 .encadre{box-shadow:none;border:1px solid var(--bord)}
 /* Sur fond marine, le bouton d'appel passe en blanc : plus visible que le bleu */
 .fond-marine .bouton-appel,.urgence-bloc .bouton-appel{background:var(--blanc);border-color:var(--blanc);color:var(--marine);--remplissage:var(--remplissage-contour)}
+
+/* Moins de blanc : haut de page marine, fonds bleutés, le blanc réservé aux cartes et au formulaire */
+:root{--fond:#E4ECF6;--bleu-pale:#D3E0F0;--bord:#C6D4E6;--corail:#2166E5;--corail-fonce:#1450C4;--remplissage-contour:#DCE7FA}
+@media(min-width:64rem){:root{--section:6.5rem}}
+.fond-clair{background:var(--bleu-pale)}
+.entete{background:var(--marine);color:var(--blanc);border-bottom-color:transparent}
+.entete .nav a,.entete .logo,.entete .prospect-nom,.entete .bouton-menu{color:var(--blanc)}
+.entete .bouton-menu{border-color:var(--trait-clair)}
+.entete .logo-eau,.entete .prospect-goutte{fill:#8DB4FF}
+.entete .nav a::after{background:#8DB4FF}
+.hero,.tete-page,.tete-page.avec-photo{background:var(--marine);color:var(--blanc)}
+.hero h1,.tete-page h1,.mentions{color:var(--blanc)}
+.hero .sous-titre,.tete-page .chapo,.tete-page .fil li,.tete-page .fil li+li::before,.tete-page .article-meta{color:var(--sur-marine)}
+.tete-page .fil a,.tete-page .lire-suite{color:var(--blanc)}
+.hero .bouton-clair,.tete-page .bouton-clair{border-color:var(--blanc);color:var(--blanc);--remplissage:var(--bleu);--onde:var(--onde-claire)}
+.entete :focus-visible,.hero :focus-visible,.tete-page :focus-visible{outline-color:var(--blanc)}
+.mentions li{border-top-color:var(--trait-clair)}
+/* Chiffres : bandeau bleu */
+.confiance{background:var(--bleu);border-bottom:0}
+.confiance b{color:var(--blanc)}
+.confiance span,.confiance .note-demo{color:#DCE7FA}
+/* Services, tarifs, avis, questions : blocs blancs posés sur le fond bleuté */
+.carte{background:var(--blanc);border-radius:var(--rayon-carte);overflow:hidden}
+.carte-photo,.carte-photo picture{border-radius:0}
+.avis li,.faq,.tableau-prix{background:var(--blanc)}
+.avis li{padding:1.5rem;border-top:0;border-radius:var(--rayon-carte)}
+.faq{padding:.25rem 1.25rem;border-radius:var(--rayon-carte)}
+.faq details:first-child{border-top:0}
+@media(max-width:39.99rem){
+  .cartes{gap:.75rem;border-top:0}
+  .cartes > .carte{align-items:stretch;gap:0;padding:0;border-bottom:0}
+  .carte-photo picture{height:100%;min-height:8rem;aspect-ratio:auto}
+  .carte-corps{padding:1rem}
+}
+@media(min-width:40rem){.cartes{gap:1.5rem}.carte-corps{padding:1.25rem 1.5rem 1.5rem}}
+.tableau-prix tr > :first-child{padding-left:1rem}
+.tableau-prix tr > :last-child{padding-right:1rem}
+.carte-prix b{white-space:nowrap}
+.tableau-prix tbody th a{min-height:1.75rem;margin-block:0}

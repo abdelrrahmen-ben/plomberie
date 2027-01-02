@@ -31,7 +31,6 @@ body{padding-bottom:4.5rem}
 
 /* Base de l'habillage : style.css. Ici, seulement ce qui est propre à la démo personnalisée. */
 .prospect-nom{font-weight:700;letter-spacing:-.015em}
-.entete .prospect-nom{color:var(--marine)}
 .panneau-haut .prospect-goutte{fill:#8DB4FF}
 /* Réalisations : une grande photo, trois petites */
 @media(min-width:64rem){
