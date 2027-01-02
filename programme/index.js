@@ -81,8 +81,6 @@ export function personnaliser(page, p, code, apercu) {
     .on('meta[property="og:title"], meta[name="twitter:title"]', attribut("content", titre))
     .on('meta[property="og:site_name"]', attribut("content", p.entreprise))
     .on('link[rel="canonical"], meta[property="og:url"], script[type="application/ld+json"]', retirer)
-    .on('meta[name="theme-color"]', attribut("content", "#0F2B38"))
-    .on('link[href*="zilla"]', retirer) // police absente de cette version
     .on("head", { element(e) { e.append('<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="prospect.css"><script src="prospect.js" defer></script>', html); } })
     .on(".barre-appel", retirer) // remplacée par la barre de contact du bandeau
     // Marque et menus : une seule page, les liens mènent à ses sections
@@ -93,7 +91,6 @@ export function personnaliser(page, p, code, apercu) {
     .on(".panneau-pied p, .lien-fort, .hero .mentions, .hero .goutte, .confiance, .surtitre, #tarifs, #faq, #avis, .carte .etiquette, .carte-pied", retirer)
     .on('a[href^="tel:"]', attribut("href", lienTel))
     // Accueil
-    .on(".hero-photo", interieur(photo("1676210134050-6f12c6898395", "Plombier posant une plaque de commande sur un mur carrelé", "(min-width:64rem) 50vw, 100vw", 'fetchpriority="high"')))
     .on(".hero h1", texte(`${p.activite} à\u00a0${p.ville}`))
     .on(".hero .sous-titre", texte(`${besoins[0].toUpperCase()}${besoins.slice(1)} : décrivez-nous votre besoin. ${p.entreprise} vous répond et prépare votre devis.`))
     .on(".bouton-double span:first-child", texte("Appeler"))

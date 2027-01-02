@@ -15,7 +15,6 @@ REALISATIONS = [
     {"photo": "photo-1669725341213-7379ff6c90d5", "alt": "Radiateur blanc neuf sous une fenêtre", "titre": "Radiateurs remplacés", "legende": "Montigny-lès-Metz, 2 jours"},
     {"photo": "photo-1658595149299-c23ae5fd73fe", "alt": "Salle de bain avec douche sombre et baignoire sur pieds", "titre": "Salle de bain refaite", "legende": "Marly, 8 jours"},
     {"photo": "photo-1768321913920-d3ac011e0683", "alt": "Tuyaux neufs posés dans un mur ouvert", "titre": "Réseau d'eau refait", "legende": "Maison de 1962, Metz-Sablon, 3 jours"},
-    {"photo": "photo-1676210134050-6f12c6898395", "alt": "Plombier posant une plaque de commande de WC suspendu", "titre": "WC suspendu", "legende": "Metz Nouvelle Ville, 1 jour"},
 ]
 
 # FAQ existante du projet. La première réponse est ajustée au dépannage 24h/24 (voir outils/NOTES.md).

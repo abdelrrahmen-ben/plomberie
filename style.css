@@ -4,54 +4,52 @@
    RÉGLAGES : toutes les couleurs, polices, tailles de texte, rayons et ombres sont dans :root, ici.
    Nulle part ailleurs dans ce fichier. Les blocs @media ne font que changer ces variables ou la mise en page. */
 /* Polices hébergées sur le site (licence SIL OFL), jeu de caractères latin : aucune requête vers Google */
-@font-face{font-family:"Zilla Slab";font-style:normal;font-weight:500;font-display:swap;src:url(polices/zilla-slab-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Zilla Slab";font-style:normal;font-weight:600;font-display:swap;src:url(polices/zilla-slab-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(polices/public-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  /* ===== Couleurs (maquette V2). Contrastes AA vérifiés sur chaque couple texte/fond utilisé. ===== */
-  --marine:#14284B;        /* en-tête, bandeaux, bloc d'urgence, pied de page ; texte blanc : 14,6 */
-  --ardoise:#384E6F;       /* fond du hero tant que la photo charge */
-  --bleu:#2F5D9E;          /* boutons secondaires, liens ; texte blanc 6,6, sur beige 6,0 */
-  --bleu-fonce:#244A80;    /* remplissage au survol des boutons bleus */
-  --accent:#FF6F61;        /* goutte du logo, traits, dernière étape ; jamais pour du texte */
-  --corail:#FF7A6B;        /* boutons d'appel seulement, texte marine dessus : 5,7 */
-  --corail-fonce:#F0604F;  /* survol : texte marine 4,5 */
-  --sur-corail:#14284B;    /* texte des boutons d'appel */
-  --fond:#F7F3EB;          /* fond beige de la page */
-  --surface:#FDFBF7;       /* crème : sections alternées, cartes, formulaire */
-  --remplissage-contour:#EDE4D2; /* survol des boutons contour */
-  --encre:#14213A;         /* texte : 14,5 sur beige */
-  --doux:#4A5670;          /* texte secondaire : 6,6 sur beige, 7,1 sur crème */
-  --bord:#E4DAC6;          /* filets décoratifs */
-  --bord-champ:#857A66;    /* bord des champs : 3,8 sur beige (minimum non textuel : 3) */
+  /* ===== Couleurs : blanc, encre marine, un seul bleu pour tout ce qui se clique. Blanc sur bleu : 7,0 ; texte doux sur blanc : 6,7 ===== */
+  --marine:#0B1F3A;
+  --ardoise:#DDE5EF;
+  --bleu:#1450C4;
+  --bleu-fonce:#0E3C98;
+  --accent:#1450C4;
+  --corail:#1450C4;
+  --corail-fonce:#0E3C98;
+  --sur-corail:#FFFFFF;
+  --fond:#FFFFFF;
+  --surface:#FFFFFF;
+  --remplissage-contour:#EAF0F8;
+  --encre:#14233A;
+  --doux:#4C5D75;
+  --bord:#DAE2EC;
+  --bord-champ:#71829A;
   --jaune:#B07D00;         /* étoiles : 3,5 sur crème (graphisme, seuil 3 ; la note est dite en texte). Maquette : #E9A800 */
   --blanc:#FFFFFF;
-  --sur-marine:#C9D3E6;    /* texte secondaire sur marine : 9,7 */
+  --sur-marine:#C5D1E2;
   --trait-clair:rgba(255,255,255,.22);
   /* Couleurs d'accompagnement (signature commune) : laiton pour les détails, bleu très pâle pour un fond de section */
-  --laiton:#B8893B;        /* traits des petits titres, numéros ; jamais en texte */
-  --laiton-fonce:#7E5A1C;  /* texte laiton sur fond clair : 5,6 sur beige */
-  --bleu-pale:#E6EDF5;     /* fond de la section « Comment se passe un dépannage » */
+  --laiton:#1450C4;
+  --laiton-fonce:#1450C4;
+  --bleu-pale:#F2F6FB;
   --sig-detail:var(--laiton); --sig-surtitre:var(--doux); --sig-surtitre-sombre:var(--sur-marine); --sig-filet:var(--bord); --sig-courbe:var(--ease);
   --erreur:#B42318; --erreur-fond:#FDECEA; --vert-ouvert:#3DDC84;
   /* Pastels autour des photos de cartes (maquette V2) */
   --pastel-1:#A9C3DC; --pastel-2:#E0BFA3; --pastel-3:#B5D0BE; --pastel-4:#E3D2A5; --pastel-5:#BFCBE3; --pastel-6:#DDB9BE;
   /* Voiles sur photo */
-  --voile:rgba(20,40,75,.6);           /* 60 % de marine sur toute la photo (maquette) */
-  --voile-texte:rgba(20,40,75,.45);    /* renfort sous le texte : le blanc reste AA même sur une photo blanche (4,1 à 7,3 selon la hauteur) */
+  --voile:rgba(11,31,58,.6);           /* 60 % de marine sur toute la photo (maquette) */
+  --voile-texte:rgba(11,31,58,.45);    /* renfort sous le texte : le blanc reste AA même sur une photo blanche (4,1 à 7,3 selon la hauteur) */
   --onde-claire:rgba(255,255,255,.4); --onde-sombre:rgba(47,93,158,.22); --reflet:rgba(255,255,255,.5);
 
   /* ===== Ombres ===== */
-  --ombre-carte:0 1px 2px rgba(20,40,75,.06),0 8px 24px rgba(20,40,75,.08);
-  --ombre-forte:0 2px 4px rgba(20,40,75,.08),0 22px 44px -10px rgba(20,40,75,.24);
-  --ombre-bouton:0 1px 0 rgba(20,40,75,.25);
-  --ombre-barre:0 -6px 18px rgba(20,40,75,.12);
+  --ombre-carte:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.08);
+  --ombre-forte:0 2px 4px rgba(11,31,58,.08),0 22px 44px -10px rgba(11,31,58,.24);
+  --ombre-bouton:0 1px 0 rgba(11,31,58,.25);
+  --ombre-barre:0 -6px 18px rgba(11,31,58,.12);
   --anneau-focus:0 0 0 3px rgba(47,93,158,.35);
 
-  /* ===== Polices (maquette V2) : deux familles, une ou deux graisses chacune ===== */
-  --police-titre:"Zilla Slab",Rockwell,Georgia,serif;
+  /* ===== Polices (maquette V2) : une seule famille, Public Sans ===== */
+  --police-titre:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --police-texte:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --graisse-titre:600; --graisse-forte:600; --graisse-texte:400;
+  --graisse-titre:700; --graisse-forte:600; --graisse-texte:400;
 
   /* ===== Tailles de texte (téléphone ; changées plus bas pour la tablette et l'ordinateur) ===== */
   --t1:2.125rem;        /* h1 : 34 px */
@@ -65,7 +63,7 @@
   --t-mini:.8125rem;    /* 13 px : étiquettes, notes */
   --t-numero:2rem;      /* grand numéro de téléphone */
   --t-chiffre:1.75rem;  /* chiffres du bandeau de confiance */
-  --interligne:1.55; --interligne-titre:1.12;
+  --interligne:1.55; --interligne-titre:1.1;
 
   /* ===== Rayons ===== */
   --rayon:8px; --rayon-carte:10px; --rayon-etiquette:4px; --rayon-pilule:999px;
@@ -88,17 +86,6 @@
 @media(min-width:56.25rem){ :root{ --logo:22px; --marge-maquette:64px; --pied-haut:120px } }
 @media(min-width:75rem){ :root{ --marge:4rem } }
 
-/* Revenir vers le site d'origine : remplacer les variables ci-dessus par celles-ci (et les polices dans outils/build.py).
-:root{
-  --marine:#0B1F3A; --ardoise:#0B1F3A; --bleu:#1E6BFF; --bleu-fonce:#1554D1; --accent:#00B8D9;
-  --corail:#FF5A1F; --corail-fonce:#E64A12; --sur-corail:#FFFFFF;   (texte blanc : 19 px gras minimum, 3,12)
-  --fond:#FFFFFF; --surface:#F2F8FF; --remplissage-contour:#F2F8FF; --encre:#14233A; --doux:#51627A;
-  --bord:#D6E3F2; --bord-champ:#6B7C93; --jaune:#FFD84A; --sur-marine:#C7D2E0;
-  --pastel-1 … --pastel-6 : #F2F8FF (photo sans cadre coloré : --pastel-cadre:0px)
-  --police-titre:"Plus Jakarta Sans",system-ui,sans-serif; --police-texte:"Inter",system-ui,sans-serif;
-  --rayon-carte:14px; --rayon-etiquette:999px; --voile:rgba(11,31,58,.72); --voile-texte:transparent;
-}
-*/
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding:calc(var(--haut) + 1rem) 0 1rem;interpolate-size:allow-keywords}
 html.menu-ouvert{overflow:hidden}
@@ -678,5 +665,108 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .carte{box-shadow:none;border:1px solid var(--bord)}
 .carte-photo picture{border-radius:var(--rayon-carte) var(--rayon-carte) 0 0}
 .carte-pied{border-top:1px solid var(--bord);padding-top:.9rem}
-/* Zilla Slab : chiffres alignés (et non « elzéviriens ») pour les notes, durées et prix */
+/* Chiffres alignés pour les notes, durées et prix */
 body,.confiance b,.chiffres b,.tableau-prix td,.carte-prix b,.gros-numero{font-variant-numeric:lining-nums tabular-nums}
+
+/* =====================================================================
+   Habillage blanc et bleu (janvier 2027) : pages blanches, photos nettes sans voile, filets à la place des boîtes.
+   ===================================================================== */
+:root{--rayon:6px;--rayon-carte:6px;--tuyau:3px;--raccord:40px;--t1:2rem;--t2:1.875rem;--section:4.5rem}
+@media(min-width:40rem){:root{--t1:3rem;--t2:2.25rem;--section:5.5rem}}
+@media(min-width:64rem){:root{--t1:3.125rem;--t2:2.75rem;--section:8rem;--haut:76px;--entete-bouton:46px;--entete-bouton-pad:20px;--nav-ecart:36px}}
+h1,h2{letter-spacing:-.03em}
+h3{letter-spacing:-.015em}
+.entete{background:var(--blanc);color:var(--marine);border-bottom:1px solid var(--bord)}
+.entete :focus-visible,.hero :focus-visible{outline-color:var(--marine)}
+.entete .nav a,.entete .logo{color:var(--marine)}
+.entete .bouton-menu{color:var(--marine);border-color:var(--bord)}
+.panneau-haut .logo-eau,.pied .logo-eau{fill:#8DB4FF}
+/* Accueil : la photo d'abord sur téléphone, à droite sur ordinateur */
+.hero{display:block;min-height:0;padding:0;background:var(--blanc);color:var(--encre)}
+.hero::before{display:none}
+.hero-photo{position:relative;inset:auto;z-index:0;height:12.5rem;overflow:hidden}
+.hero-photo img{object-position:50% 27%}
+.hero > .conteneur{padding-block:1.75rem 3.5rem}
+.hero h1{max-width:none;text-wrap:wrap;color:var(--marine);font-size:var(--t1);line-height:1.04}
+.hero .sous-titre{color:var(--doux);max-width:32rem}
+.hero .bouton-clair{border-color:var(--marine);color:var(--marine);--remplissage:var(--remplissage-contour);--onde:var(--onde-sombre)}
+@media(min-width:40rem){.hero-photo{height:26rem}.hero-photo img{object-position:50% 24%}}
+@media(min-width:64rem){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:min(80vh,44rem)}
+  .hero-photo{order:2;height:auto;min-height:100%}
+  .hero-photo img,.hero-photo picture{position:absolute;inset:0}
+  .hero > .conteneur{align-self:center;max-width:none;margin:0;padding:4rem 2rem 4rem max(var(--marge),calc((100vw - var(--largeur-max)) / 2))}
+  .hero .sous-titre{margin-top:1.5rem}
+  .hero .actions{margin-top:2.25rem}
+}
+/* Services : la photo et le texte, sans boîte. En liste sur téléphone, rien n'est caché ni coupé. */
+.carte{border:0;border-radius:0;background:none;box-shadow:none}
+.carte::after{display:none}
+.carte-photo,.carte-photo picture{border-radius:var(--rayon-carte)}
+.carte-photo{background:none;overflow:hidden}
+.carte-corps{padding:0}
+@media(max-width:39.99rem){
+  .cartes{display:grid;grid-auto-flow:row;grid-auto-columns:auto;gap:0;overflow:visible;margin:0;padding:0;border-top:1px solid var(--bord)}
+  .cartes + .indicateur{display:none}
+  .cartes > .carte{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.125rem;align-items:center;padding-block:1.125rem;border-bottom:1px solid var(--bord)}
+  .carte-photo picture{height:6.5rem;aspect-ratio:1}
+  .carte-corps{gap:.3rem}
+  .carte-corps h3{font-size:1.125rem}
+  .carte-corps p:not(.carte-prix){display:block;overflow:visible;font-size:1rem;line-height:1.45}
+}
+@media(min-width:40rem){
+  .cartes{gap:3rem 1.5rem}
+  .carte-photo picture{aspect-ratio:4/3}
+  .carte-corps{padding-top:1.25rem}
+}
+@media(min-width:64rem){
+  .cartes{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .carte{grid-column:span 2}
+  .cartes:has(> :nth-child(4):last-child) > .carte,.cartes:has(> :nth-child(2):last-child) > .carte,.cartes:has(> :nth-child(5):last-child) > .carte:nth-child(-n+2){grid-column:span 3}
+  .cartes:has(> :nth-child(4):last-child) picture,.cartes:has(> :nth-child(2):last-child) picture,.cartes:has(> :nth-child(5):last-child) > :nth-child(-n+2) picture{aspect-ratio:16/9}
+}
+/* Déroulé : un tuyau et ses raccords */
+#depannage{background:var(--bleu-pale)}
+.parcours > li::before{background:var(--accent)}
+.raccord,.parcours > li:last-child .raccord{border:var(--tuyau) solid var(--accent);border-radius:50%;background:var(--bleu-pale);color:var(--marine)}
+/* Urgence */
+.attente{border:0;padding:0}
+#urgence .attente .bouton{min-height:3.5rem;font-size:1.125rem}
+/* Coordonnées et devis */
+#zones{background:var(--bleu-pale)}
+.panneau-devis{box-shadow:none;border:1px solid var(--bord)}
+.panneau-devis h3{font-size:1.625rem}
+.etiquette{display:none}
+.carte-pied{border-top:0;padding-top:.5rem;align-items:baseline}
+.carte-pied .bouton{min-height:0;padding:.35rem 0;border:0;border-radius:0;background:none;color:var(--bleu);overflow:visible;text-decoration:underline}
+.carte-pied .effets{display:none}
+.carte-prix b{display:inline;margin-left:.3rem;font-size:1.0625rem}
+/* Accueil : trois garanties en ligne, sans trait de couleur */
+.mentions{color:var(--marine)}
+.mentions li{border-top-color:var(--bord)}
+/* Pages intérieures : texte sur fond pâle, photo nette au-dessus (téléphone) ou à droite (ordinateur) */
+.tete-page,.tete-page.avec-photo{background:var(--bleu-pale);color:var(--encre)}
+.tete-page h1{color:var(--marine)}
+.tete-page .chapo,.fil li,.fil li+li::before,.avec-photo .fil li,.avec-photo .fil li+li::before,.avec-photo .article-meta,.article-meta{color:var(--doux)}
+.tete-page .fil a,.tete-page .lire-suite{color:var(--bleu)}
+.tete-page :focus-visible{outline-color:var(--marine)}
+.tete-page .bouton-clair{border-color:var(--marine);color:var(--marine);--remplissage:var(--remplissage-contour);--onde:var(--onde-sombre)}
+.tete-page.avec-photo{padding-top:0}
+.tete-page.avec-photo::before{display:none}
+.tete-page .tete-photo{position:relative;z-index:0;height:12.5rem;margin-bottom:1.5rem}
+@media(min-width:40rem){.tete-page .tete-photo{height:20rem}}
+@media(min-width:64rem){
+  .tete-page.avec-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:30rem;padding:0}
+  .tete-page.avec-photo .tete-photo{order:2;height:auto;margin:0}
+  .tete-page .tete-photo img,.tete-page .tete-photo picture{position:absolute;inset:0}
+  .tete-page.avec-photo > .conteneur{align-self:center;max-width:none;margin:0;padding:3.5rem 3rem 3.5rem max(var(--marge),calc((100vw - var(--largeur-max)) / 2))}
+  /* cinq chantiers : deux grands, trois petits */
+  .carrousel .piste{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .carrousel .piste > li{grid-column:span 2}
+  .carrousel .piste > li:nth-child(-n+2){grid-column:span 3}
+}
+.texte-long .etapes li::after,.etapes li::after{background:var(--accent)}
+.etapes li::before,.etapes li:last-child::before{border:var(--tuyau) solid var(--accent);border-radius:50%;background:var(--blanc);color:var(--marine)}
+.encadre{box-shadow:none;border:1px solid var(--bord)}
+/* Sur fond marine, le bouton d'appel passe en blanc : plus visible que le bleu */
+.fond-marine .bouton-appel,.urgence-bloc .bouton-appel{background:var(--blanc);border-color:var(--blanc);color:var(--marine);--remplissage:var(--remplissage-contour)}

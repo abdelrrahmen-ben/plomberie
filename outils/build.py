@@ -119,7 +119,7 @@ def service(id_):
 
 # Couleurs du logo : classes, la palette est dans style.css (:root).
 # Seules exceptions, hors CSS par nature : theme-color et l'icône d'onglet, tirées de la même palette.
-COULEUR_MARINE, COULEUR_ACCENT = "#14284B", "#FF6F61"
+COULEUR_MARINE, COULEUR_ACCENT = "#0B1F3A", "#8DB4FF"
 # Logo de la maquette V2 : le mot DUVAL tracé (couleur du texte), une goutte corail dans le U.
 # Le SVG coupe ce qui dépasse de son cadre (overflow), d'où les tracés qui sortent en haut et en bas.
 LOGO_SVG = ('<svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focusable="false">'
@@ -130,25 +130,6 @@ LOGO_SVG = ('<svg class="logo-mot" viewBox="0 0 180 40" aria-hidden="true" focus
 GOUTTE_SVG = ('<svg class="goutte" viewBox="0 0 40 56" aria-hidden="true" focusable="false">'
               '<path d="M20 4c5.5 7.6 8.4 12 8.4 16.4a8.4 8.4 0 0 1-16.8 0C11.6 16 14.5 11.6 20 4z"/>'
               '<ellipse cx="20" cy="50" rx="18" ry="4.5"/><ellipse cx="20" cy="50" rx="11" ry="3"/></svg>')
-
-
-# ---------- Petits titres au-dessus des titres de section (signature commune aux sites d'Abdel Ben) ----------
-SURTITRES = {'Six métiers de la plomberie': 'Services', 'Comment se passe un dépannage': 'Méthode', 'Ce que vous payez': 'Tarifs', 'Une fuite en ce moment': 'Urgence', 'Chantiers récents': 'Réalisations', "Ce qu'en disent les clients": 'Avis clients', 'Où nous intervenons': 'Zones', 'Questions fréquentes': 'Questions', "Comment se passe l'intervention": 'Méthode', 'Nos autres services': 'Services', 'Communes voisines': 'Zones', 'Nous joindre': 'Contact', 'Qui sommes-nous': "L'entreprise", 'Nos engagements': 'Engagements', 'Demande de devis gratuit': 'Devis gratuit', 'Prix de départ': 'Tarifs', 'Les communes autour de Metz': 'Zones', 'À Metz, tous les quartiers': 'Metz', 'Nos services à': 'Services', 'Les prix indicatifs': 'Tarifs'}
-
-
-def ajouter_surtitres(doc):
-    debut, fin = doc.find("<main"), doc.find("</main>")
-    if debut < 0 or fin < 0:
-        return doc
-
-    def remplacer(m):
-        texte = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
-        for cle, petit in SURTITRES.items():
-            if texte.startswith(cle):
-                return f'<div class="titre-bloc"><p class="surtitre" aria-hidden="true">{E(petit)}</p>{m.group(0)}</div>'
-        return m.group(0)
-    milieu = re.sub(r"<h2([^>]*)>(.*?)</h2>", remplacer, doc[debut:fin], flags=re.S)
-    return doc[:debut] + milieu + doc[fin:]
 
 
 # ---------- Éléments communs ----------
@@ -283,7 +264,7 @@ def jsonld_entreprise():
         "@context": "https://schema.org", "@type": ["Plumber", "LocalBusiness"], "@id": BASE + "/#entreprise",
         "name": SITE["nom"], "description": f"Plombier chauffagiste à Metz et {SITE['geo']['rayonKm']} km autour : dépannage 24h/24, chaudière, salle de bain.",
         "telephone": SITE["telephoneLien"], "email": SITE["email"], "foundingDate": str(SITE["creation"]),
-        "url": BASE + "/", "image": unsplash_absolu("photo-1676210134188-4c05dd172f89", 1200), "priceRange": "€€",
+        "url": BASE + "/", "image": unsplash_absolu("photo-1676210134050-6f12c6898395", 1200), "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": a["rue"], "postalCode": a["cp"], "addressLocality": a["ville"], "addressRegion": a["region"], "addressCountry": "FR"},
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"]["lat"], "longitude": SITE["geo"]["lng"]},
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": [jours[j] for j in h["jours"]], "opens": h["ouverture"], "closes": h["fermeture"]} for h in SITE["horaires"]],
@@ -307,7 +288,7 @@ def jsonld_faq(questions):
 
 
 # ---------- Gabarit de page ----------
-def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), devis_ici=False, og_image="photo-1676210134188-4c05dd172f89"):
+def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), devis_ici=False, og_image="photo-1676210134050-6f12c6898395"):
     assert len(title) <= 60, f"title trop long ({len(title)}) : {title}"
     assert len(description) <= 155, f"description trop longue ({len(description)}) : {fichier}"
     url = BASE + "/" + ("" if fichier == "index.html" else fichier)
@@ -342,7 +323,6 @@ def page(fichier, title, description, corps, courant="", fil=None, jsonld=(), de
 <meta name="twitter:image" content="{unsplash_absolu(og_image, 1200)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23{COULEUR_MARINE[1:]}'/%3E%3Cpath d='M16 5.5c4.6 6 7.4 9.4 7.4 13.1a7.4 7.4 0 0 1-14.8 0c0-3.7 2.8-7.1 7.4-13.1z' fill='%23{COULEUR_ACCENT[1:]}'/%3E%3C/svg%3E">
 <link rel="preload" href="polices/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="polices/zilla-slab-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>/* Animations seulement si le visiteur ne demande pas moins de mouvement. Sans JavaScript, tout reste visible. */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-anime");</script>
@@ -362,7 +342,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 """
     # une seule adresse pour l'accueil : « / » (Vercel redirige /index.html vers /)
     doc = doc.replace('href="index.html"', 'href="./"').replace(BASE + "/index.html", BASE + "/")
-    SORTIES[fichier] = ajouter_surtitres(doc)                              # écrit seulement si tous les contrôles passent
+    SORTIES[fichier] = doc                              # écrit seulement si tous les contrôles passent
 
 
 # ---------- Blocs réutilisés ----------
@@ -422,10 +402,10 @@ def accueil():
     avis = "".join(f'<li><figure><div class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>« {E(a["texte"])} »</blockquote><figcaption>{E(a["auteur"])}</figcaption></figure></li>' for a in C.AVIS)
     parcours = "".join(f'<li><span class="raccord" aria-hidden="true">{i}</span><div><h3>{E(t)}</h3><p>{E(x)}</p></div></li>' for i, (t, x) in enumerate(ETAPES_DEPANNAGE, 1))
     corps = f"""<section class="hero">
-  <div class="hero-photo">{image("photo-1676210134188-4c05dd172f89", "Plombier resserrant un siphon sous un évier", "100vw", lazy=False, prioritaire=True)}</div>
+  <div class="hero-photo">{image("photo-1676210134050-6f12c6898395", "Plombier posant une plaque de commande sur un mur carrelé", "(min-width:64rem) 50vw, 100vw", lazy=False, prioritaire=True)}</div>
   <div class="conteneur">
     {GOUTTE_SVG}
-    <h1>Plombier chauffagiste à Metz, dépannage 24h/24 · 7j/7</h1>
+    <h1>Plombier chauffagiste à Metz, 24h/24 et 7j/7</h1>
     <p class="sous-titre">Intervention en 1 h environ à Metz, devis gratuit avant chaque travail, artisan assuré en décennale.<span class="suite"> Un plombier décroche, vous donne un prix et vient avec les pièces.</span></p>
     <div class="actions"><a class="bouton bouton-appel bouton-double" href="{TEL_LIEN}"><span>Appel d'urgence</span><span class="tel">{TEL}</span></a><a class="bouton bouton-clair" href="#devis">Devis gratuit</a></div>
     <ul class="mentions"><li>Devis écrit et gratuit</li><li>Dépannage payé après l'intervention</li><li>Garantie décennale</li></ul>
@@ -510,7 +490,7 @@ def accueil():
 
 # ---------- Pages intérieures ----------
 def tete_page(fil, h1, chapo="", photo=None, alt="", actions=True, extra=""):
-    ph = f'<div class="tete-photo">{image(photo, alt, "100vw", lazy=False, prioritaire=True)}</div>' if photo else ""
+    ph = f'<div class="tete-photo">{image(photo, alt, "(min-width:64rem) 50vw, 100vw", lazy=False, prioritaire=True)}</div>' if photo else ""
     act = (f'<div class="actions">{bouton_appel()}<a class="bouton bouton-clair" href="#devis">Devis gratuit</a></div>' if actions == "devis"
            else f'<div class="actions">{bouton_appel()}</div>' if actions else "")
     return f"""<section class="tete-page{" avec-photo" if photo else ""}">{ph}
@@ -636,7 +616,7 @@ def page_a_propos():
     fil = [("Accueil", "index.html"), ("À propos", "")]
     corps = tete_page(fil, f"Une entreprise de plomberie de Metz, depuis {SITE['creation']}", "Une petite équipe, un atelier en ville, et des prix écrits avant de commencer.") + f"""
 <section class="section"><div class="conteneur apropos">
-  <div class="apropos-photo">{image("photo-1676210134188-4c05dd172f89", "Plombier resserrant un siphon sous un évier", "(min-width:64rem) 45vw, 100vw")}</div>
+  <div class="apropos-photo">{image("photo-1676210134050-6f12c6898395", "Plombier posant une plaque de commande sur un mur carrelé", "(min-width:64rem) 45vw, 100vw")}</div>
   <div class="apropos-texte"><h2>Qui sommes-nous</h2>{"".join(f"<p>{E(x)}</p>" for x in C.A_PROPOS)}</div>
 </div></section>
 <section class="section fond-clair"><div class="conteneur"><div class="tete-section"><h2>Nos engagements</h2></div>
