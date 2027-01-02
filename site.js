@@ -159,7 +159,7 @@ function titreHero() {
   const titre = document.querySelector(".hero h1");
   if (!titre || !anime) return;
   const decouper = () => {
-    const origine = titre.innerHTML, mots = titre.textContent.trim().split(/\s+/);
+    const origine = titre.innerHTML, mots = titre.textContent.trim().split(/[ \n\t]+/);
     titre.textContent = "";
     const spans = mots.map((m, i) => { const s = document.createElement("span"); s.textContent = m; titre.append(s); if (i < mots.length - 1) titre.append(" "); return s; });
     const lignes = [];

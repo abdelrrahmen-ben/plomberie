@@ -28,3 +28,95 @@ body{padding-bottom:4.5rem}
 .prospect-goutte{flex:none;width:.95rem;height:1.3rem;fill:var(--accent)}
 .prospect-nom{font:600 1.0625rem/1.15 var(--police-titre);color:var(--blanc);overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 @media(min-width:64rem){.prospect-nom{font-size:1.3rem}}
+
+/* ---------- Habillage : blanc et porcelaine, encre pétrole, cuivre des tuyaux pour les appels. Photos nettes, sans voile. ---------- */
+:root{
+  --marine:#0F2B38; --ardoise:#DCE6E9; --bleu:#0F2B38; --bleu-fonce:#1C4557; --accent:#A8501F;
+  --corail:#A8501F; --corail-fonce:#8A3F16; --sur-corail:#FFFFFF;  /* texte blanc : 5,8 et 7,8 */
+  --fond:#FFFFFF; --surface:#FFFFFF; --remplissage-contour:#E6EEF0; --encre:#14262E; --doux:#4A606A;
+  --bord:#D3DEE2; --bord-champ:#6F858F; --sur-marine:#C3D3DA; --porcelaine:#EFF4F5; --cuivre-clair:#E09A6B;
+  --police-titre:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --graisse-titre:700; --interligne-titre:1.1;
+  --rayon:6px; --rayon-carte:6px; --tuyau:3px; --raccord:40px;
+  --t1:2rem; --t2:1.875rem; --section:4.5rem;
+}
+@media(min-width:40rem){:root{--t1:3rem;--t2:2.25rem;--section:5.5rem}}
+@media(min-width:64rem){:root{--t1:3.125rem;--t2:2.75rem;--section:8rem;--haut:76px;--entete-bouton:46px;--entete-bouton-pad:20px;--nav-ecart:36px}}
+h1,h2{letter-spacing:-.03em}
+h3{letter-spacing:-.015em}
+.entete{background:var(--blanc);color:var(--marine);border-bottom:1px solid var(--bord)}
+.entete :focus-visible,.hero :focus-visible{outline-color:var(--marine)}
+.entete .nav a,.entete .prospect-nom{color:var(--marine)}
+.entete .bouton-menu{color:var(--marine);border-color:var(--bord)}
+.prospect-nom{font-weight:700;letter-spacing:-.015em}
+.panneau-haut .prospect-goutte{fill:var(--cuivre-clair)}
+/* Accueil : la photo d'abord sur téléphone, à droite sur ordinateur */
+.hero{display:block;min-height:0;padding:0;background:var(--blanc);color:var(--encre)}
+.hero::before{display:none}
+.hero-photo{position:relative;inset:auto;z-index:0;height:12.5rem;overflow:hidden}
+.hero-photo img{object-position:50% 27%}
+.hero > .conteneur{padding-block:1.75rem 3.5rem}
+.hero h1{max-width:none;text-wrap:wrap;color:var(--marine);font-size:var(--t1);line-height:1.04}
+.hero .sous-titre{color:var(--doux);max-width:32rem}
+.hero .bouton-clair{border-color:var(--marine);color:var(--marine);--remplissage:var(--remplissage-contour);--onde:var(--onde-sombre)}
+@media(min-width:40rem){.hero-photo{height:26rem}.hero-photo img{object-position:50% 24%}}
+@media(min-width:64rem){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:min(80vh,44rem)}
+  .hero-photo{order:2;height:auto;min-height:100%}
+  .hero-photo img,.hero-photo picture{position:absolute;inset:0}
+  .hero > .conteneur{align-self:center;max-width:none;margin:0;padding:4rem 2rem 4rem max(var(--marge),calc((100vw - var(--largeur-max)) / 2))}
+  .hero .sous-titre{margin-top:1.5rem}
+  .hero .actions{margin-top:2.25rem}
+}
+/* Services : la photo et le texte, sans boîte. En liste sur téléphone, rien n'est caché ni coupé. */
+.carte{border:0;border-radius:0;background:none;box-shadow:none}
+.carte::after{display:none}
+.carte-photo,.carte-photo picture{border-radius:var(--rayon-carte)}
+.carte-photo{background:none;overflow:hidden}
+.carte-corps{padding:0}
+@media(max-width:39.99rem){
+  .cartes{display:grid;grid-auto-flow:row;grid-auto-columns:auto;gap:0;overflow:visible;margin:0;padding:0;border-top:1px solid var(--bord)}
+  .cartes + .indicateur{display:none}
+  .cartes > .carte{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.125rem;align-items:center;padding-block:1.125rem;border-bottom:1px solid var(--bord)}
+  .carte-photo picture{height:6.5rem;aspect-ratio:1}
+  .carte-corps{gap:.3rem}
+  .carte-corps h3{font-size:1.125rem}
+  .carte-corps p:not(.carte-prix){display:block;overflow:visible;font-size:1rem;line-height:1.45}
+}
+@media(min-width:40rem){
+  .cartes{gap:3rem 1.5rem}
+  .carte-photo picture{aspect-ratio:4/3}
+  .carte-corps{padding-top:1.25rem}
+}
+@media(min-width:64rem){
+  .cartes{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .carte{grid-column:span 2}
+  .cartes:has(> :nth-child(4):last-child) > .carte,.cartes:has(> :nth-child(2):last-child) > .carte,.cartes:has(> :nth-child(5):last-child) > .carte:nth-child(-n+2){grid-column:span 3}
+  .cartes:has(> :nth-child(4):last-child) picture,.cartes:has(> :nth-child(2):last-child) picture,.cartes:has(> :nth-child(5):last-child) > :nth-child(-n+2) picture{aspect-ratio:16/9}
+}
+/* Déroulé : un tuyau de cuivre et ses raccords */
+#depannage{background:var(--porcelaine)}
+.parcours > li::before{background:var(--accent)}
+.raccord,.parcours > li:last-child .raccord{border:var(--tuyau) solid var(--accent);border-radius:50%;background:var(--porcelaine);color:var(--marine)}
+/* Urgence */
+.attente{border:0;padding:0}
+#urgence .attente .bouton{min-height:3.5rem;font-size:1.125rem}
+/* Réalisations : une grande photo, trois petites */
+@media(min-width:64rem){
+  .carrousel .piste{grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,auto);gap:1.5rem}
+  .piste > li:nth-child(1){grid-row:span 2}
+  .piste > li:nth-child(4){grid-column:span 2}
+  .piste > li,.piste figure{height:100%}
+  .piste figure{grid-template-rows:minmax(0,1fr) auto}
+  .piste > li:nth-child(1) .vue{aspect-ratio:auto;height:100%}
+  .piste > li:nth-child(4) .vue{aspect-ratio:2/1}
+}
+.piste figcaption{color:var(--marine);font-weight:600}
+/* Coordonnées et devis */
+#zones{background:var(--porcelaine)}
+.delais li,.delais > li:first-child{display:grid;grid-template-columns:6.5rem minmax(0,1fr);padding-block:1rem;border-color:var(--bord)}
+.delais li:first-child{border-top:1px solid var(--bord)}
+.delais a,.delais b{min-height:0;padding:0;justify-content:flex-start;color:var(--marine);font-weight:600;overflow-wrap:anywhere}
+.delais a{font-size:1.375rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--accent)}
+.panneau-devis{box-shadow:none;border:1px solid var(--bord)}
+.panneau-devis h3{font-size:1.625rem}
